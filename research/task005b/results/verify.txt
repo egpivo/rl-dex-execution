@@ -1,0 +1,6 @@
+S0 network rollouts against replay, max bps: 4.999947122996673e-10
+S1 network rollouts against replay, max bps: 4.999947122996673e-10
+S1lo network rollouts against replay, max bps: 4.999947122996673e-10
+S1hi network rollouts against replay, max bps: 4.999947122996673e-10
+S2 network rollouts against replay, max bps: 4.999947122996673e-10
+744 numbers compared; 0 differ
