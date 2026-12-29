@@ -1,0 +1,32 @@
+{
+ "bridge_vs_replay": {
+  "episodes": 180000,
+  "all_dqn_rows": 180000,
+  "max_abs_bps": 5.000089231543825e-10,
+  "same_actions": true
+ },
+ "rebuilt_from_steps_max_abs_bps": {
+  "shortfall_bps": 0.000570139181633067,
+  "slippage_ex_fee_bps": 0.0006836888533072738,
+  "fee_bps": 1.9657216725477156e-06,
+  "gas_bps": 3.552713678800501e-15,
+  "drift_bps": 0.0002511097070314605
+ },
+ "bought_minus_order_max_units": 1.1920928955078125e-06,
+ "inventory_from_actions_max_units": 7.629394573882564e-07,
+ "forced_qty_from_actions_max_units": 2.5003110692978225e-11,
+ "forced_only_last_step": true,
+ "forced_equals_last_step_when_waiting": {
+  "episodes": 84171,
+  "max_abs_bps": 0.0003989831562591917
+ },
+ "oracle_paths_identical_across_cells": true,
+ "statistics_recomputed": {
+  "n": 81,
+  "max_abs_bps": 1.4807710613240488e-11
+ },
+ "crossovers_by_bisection": {
+  "n": 26,
+  "max_abs": 4.3298697960381105e-15
+ }
+}

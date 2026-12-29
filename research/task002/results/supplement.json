@@ -1,0 +1,445 @@
+{
+ "variance_share": {
+  "after": {
+   "dqn_original": {
+    "slippage_ex_fee_bps": 0.005241371121352965,
+    "fee_bps": 0.00016611127240188643,
+    "gas_bps": -0.01670784052170582,
+    "drift_bps": 1.011300358127877
+   },
+   "dqn_s11": {
+    "slippage_ex_fee_bps": 0.01000475922154508,
+    "fee_bps": 0.0287222747652379,
+    "gas_bps": -0.0018596829759847395,
+    "drift_bps": 0.9631326489888775
+   },
+   "dqn_s13": {
+    "slippage_ex_fee_bps": -0.025584096685443865,
+    "fee_bps": -0.018670313173521698,
+    "gas_bps": -0.009735116660347586,
+    "drift_bps": 1.0539895265192332
+   },
+   "dqn_s17": {
+    "slippage_ex_fee_bps": -0.02735409927520926,
+    "fee_bps": 0.04965663764185053,
+    "gas_bps": 0.0008806044533512573,
+    "drift_bps": 0.9768168571803201
+   },
+   "dqn_s19": {
+    "slippage_ex_fee_bps": -0.0052824815559260755,
+    "fee_bps": 0.04407177995236461,
+    "gas_bps": 0.015042593433358177,
+    "drift_bps": 0.9461681081701921
+   },
+   "dqn_s23": {
+    "slippage_ex_fee_bps": 0.03479508032448059,
+    "fee_bps": -0.0019506903801334565,
+    "gas_bps": -0.00919826253022175,
+    "drift_bps": 0.9763538725862131
+   },
+   "lookahead_k16": {
+    "slippage_ex_fee_bps": 0.05699372045241189,
+    "fee_bps": -0.01669540893572629,
+    "gas_bps": 0.00020535342355643114,
+    "drift_bps": 0.9594963350596463
+   },
+   "lookahead_k8": {
+    "slippage_ex_fee_bps": 0.05643512928319767,
+    "fee_bps": -0.01087933497146663,
+    "gas_bps": -0.0007395061609997175,
+    "drift_bps": 0.9551837118492321
+   },
+   "twap": {
+    "slippage_ex_fee_bps": 0.04562461306303515,
+    "fee_bps": -0.03384367443536722,
+    "gas_bps": -2.1449810609646223e-32,
+    "drift_bps": 0.9882190613715611
+   }
+  },
+  "before": {
+   "dqn_original": {
+    "slippage_ex_fee_bps": -0.02421520875118154,
+    "fee_bps": -0.026714461171791017,
+    "gas_bps": -0.006919754494828919,
+    "drift_bps": 1.0578494244180077
+   },
+   "dqn_s11": {
+    "slippage_ex_fee_bps": -0.06155916790655751,
+    "fee_bps": 0.012078941204709811,
+    "gas_bps": 0.008677643534603235,
+    "drift_bps": 1.0408025831671914
+   },
+   "dqn_s13": {
+    "slippage_ex_fee_bps": 0.2952720798932192,
+    "fee_bps": -0.006862770013115157,
+    "gas_bps": -0.03069625788207718,
+    "drift_bps": 0.7422869480021222
+   },
+   "dqn_s17": {
+    "slippage_ex_fee_bps": 0.09516888134701221,
+    "fee_bps": 0.0064978453226960655,
+    "gas_bps": -0.03311379940812,
+    "drift_bps": 0.9314470727385622
+   },
+   "dqn_s19": {
+    "slippage_ex_fee_bps": 0.025671127162852827,
+    "fee_bps": -0.006765752360734203,
+    "gas_bps": -0.012603549725159724,
+    "drift_bps": 0.9936981749228183
+   },
+   "dqn_s23": {
+    "slippage_ex_fee_bps": -0.01667245571454102,
+    "fee_bps": -0.06931487992705701,
+    "gas_bps": -0.019881959465949225,
+    "drift_bps": 1.1058692951072475
+   },
+   "lookahead_k16": {
+    "slippage_ex_fee_bps": -0.03687472660090978,
+    "fee_bps": -0.012006153021281447,
+    "gas_bps": 0.0016074664062349045,
+    "drift_bps": 1.0472734132163986
+   },
+   "lookahead_k8": {
+    "slippage_ex_fee_bps": -0.045025412259568756,
+    "fee_bps": -0.014177885050054717,
+    "gas_bps": 0.0033065170105990556,
+    "drift_bps": 1.055896780299254
+   },
+   "twap": {
+    "slippage_ex_fee_bps": -0.05285241175707022,
+    "fee_bps": -0.025228968475620835,
+    "gas_bps": -3.3657009064448514e-31,
+    "drift_bps": 1.0780813802328513
+   }
+  },
+  "random": {
+   "dqn_original": {
+    "slippage_ex_fee_bps": 0.14703445210926397,
+    "fee_bps": -0.007825757489460064,
+    "gas_bps": -0.018057081410708685,
+    "drift_bps": 0.8788483867906854
+   },
+   "dqn_s11": {
+    "slippage_ex_fee_bps": 0.024644567086907924,
+    "fee_bps": 0.036858650019411424,
+    "gas_bps": -0.0005545610288498609,
+    "drift_bps": 0.9390513439228453
+   },
+   "dqn_s13": {
+    "slippage_ex_fee_bps": -0.006764807120209775,
+    "fee_bps": 0.02197397881755697,
+    "gas_bps": 0.0418370943131403,
+    "drift_bps": 0.9429537339896732
+   },
+   "dqn_s17": {
+    "slippage_ex_fee_bps": 0.054550016835716614,
+    "fee_bps": -0.007936784030421102,
+    "gas_bps": -0.03721585378031948,
+    "drift_bps": 0.9906026209749672
+   },
+   "dqn_s19": {
+    "slippage_ex_fee_bps": -0.00017235263374159064,
+    "fee_bps": -0.04009733818927759,
+    "gas_bps": 0.005704744597413382,
+    "drift_bps": 1.0345649462254338
+   },
+   "dqn_s23": {
+    "slippage_ex_fee_bps": -0.03372943220025744,
+    "fee_bps": 0.0001819581541222151,
+    "gas_bps": 0.0008165119689748481,
+    "drift_bps": 1.0327309620770215
+   },
+   "lookahead_k16": {
+    "slippage_ex_fee_bps": -0.0008629499261572301,
+    "fee_bps": -0.02108198348825132,
+    "gas_bps": 0.0017527026074819114,
+    "drift_bps": 1.0201922308070748
+   },
+   "lookahead_k8": {
+    "slippage_ex_fee_bps": -0.005398552250728253,
+    "fee_bps": -0.018575391874609146,
+    "gas_bps": 0.002468740883828228,
+    "drift_bps": 1.0215052032414846
+   },
+   "twap": {
+    "slippage_ex_fee_bps": 0.043218976991923425,
+    "fee_bps": -0.02225623405212079,
+    "gas_bps": -2.9819990616583483e-31,
+    "drift_bps": 0.9790372570599726
+   }
+  }
+ },
+ "forced_cost_by_size": {
+  "after": {
+   "0-0.01": {
+    "share_of_paths": 0.28962,
+    "bps_of_forced_notional_vs_current_oracle": 206.26483562662423,
+    "bps_of_forced_notional_vs_arrival": 201.8179568982035
+   },
+   "0.01-0.05": {
+    "share_of_paths": 0.60902,
+    "bps_of_forced_notional_vs_current_oracle": 121.74018852766717,
+    "bps_of_forced_notional_vs_arrival": 124.85192173495057
+   },
+   "0.05-0.1": {
+    "share_of_paths": 0.0672,
+    "bps_of_forced_notional_vs_current_oracle": 115.02286155948859,
+    "bps_of_forced_notional_vs_arrival": 127.71062267482519
+   },
+   "0.1-0.25": {
+    "share_of_paths": 0.02988,
+    "bps_of_forced_notional_vs_current_oracle": 136.94484390154642,
+    "bps_of_forced_notional_vs_arrival": 197.88045194107158
+   },
+   "0.25-1": {
+    "share_of_paths": 0.00428,
+    "bps_of_forced_notional_vs_current_oracle": 181.30002402444933,
+    "bps_of_forced_notional_vs_arrival": 264.07478709567624
+   }
+  },
+  "before": {
+   "0-0.01": {
+    "share_of_paths": 0.1205,
+    "bps_of_forced_notional_vs_current_oracle": 229.87020957403928,
+    "bps_of_forced_notional_vs_arrival": 207.80235326197263
+   },
+   "0.01-0.05": {
+    "share_of_paths": 0.57834,
+    "bps_of_forced_notional_vs_current_oracle": 125.18890981888593,
+    "bps_of_forced_notional_vs_arrival": 117.8028293411837
+   },
+   "0.05-0.1": {
+    "share_of_paths": 0.18616,
+    "bps_of_forced_notional_vs_current_oracle": 125.93096621668941,
+    "bps_of_forced_notional_vs_arrival": 152.544256128775
+   },
+   "0.1-0.25": {
+    "share_of_paths": 0.09698,
+    "bps_of_forced_notional_vs_current_oracle": 151.91285258241595,
+    "bps_of_forced_notional_vs_arrival": 191.06599868953316
+   },
+   "0.25-1": {
+    "share_of_paths": 0.01802,
+    "bps_of_forced_notional_vs_current_oracle": 186.345640266552,
+    "bps_of_forced_notional_vs_arrival": 274.1489964475566
+   }
+  },
+  "random": {
+   "0-0.01": {
+    "share_of_paths": 0.38674,
+    "bps_of_forced_notional_vs_current_oracle": 348.22445163889904,
+    "bps_of_forced_notional_vs_arrival": 338.2116365973048
+   },
+   "0.01-0.05": {
+    "share_of_paths": 0.48846,
+    "bps_of_forced_notional_vs_current_oracle": 126.32021670744996,
+    "bps_of_forced_notional_vs_arrival": 129.65550942563326
+   },
+   "0.05-0.1": {
+    "share_of_paths": 0.09244,
+    "bps_of_forced_notional_vs_current_oracle": 126.4706449416461,
+    "bps_of_forced_notional_vs_arrival": 150.62650707191324
+   },
+   "0.1-0.25": {
+    "share_of_paths": 0.02738,
+    "bps_of_forced_notional_vs_current_oracle": 153.62743872852616,
+    "bps_of_forced_notional_vs_arrival": 174.69188409351705
+   },
+   "0.25-1": {
+    "share_of_paths": 0.00498,
+    "bps_of_forced_notional_vs_current_oracle": 186.02965845151476,
+    "bps_of_forced_notional_vs_arrival": 268.6614295430025
+   }
+  }
+ },
+ "cross_run": {
+  "after": {
+   "corr_cvar_with_forced_over_10pct": 0.8389374872181794,
+   "corr_cvar_with_mean_squared_remaining": 0.9125444664443996,
+   "corr_cvar_with_sd": 0.9476091730909323,
+   "corr_cvar_with_mean": 0.9032270863563815
+  },
+  "before": {
+   "corr_cvar_with_forced_over_10pct": 0.4803553357784395,
+   "corr_cvar_with_mean_squared_remaining": 0.5751152728339005,
+   "corr_cvar_with_sd": 0.9713365526334675,
+   "corr_cvar_with_mean": 0.8331336153997749
+  },
+  "random": {
+   "corr_cvar_with_forced_over_10pct": 0.8484261007595681,
+   "corr_cvar_with_mean_squared_remaining": 0.9443580921111628,
+   "corr_cvar_with_sd": 0.9700513166401042,
+   "corr_cvar_with_mean": 0.6735197529172076
+  }
+ },
+ "price_risk": {
+  "after": {
+   "dqn_original": {
+    "mean_squared_remaining": 0.3970291490295633,
+    "sd_implied_by_price_risk": 30.72829932719006,
+    "sd_drift": 29.776815192796924,
+    "sd_shortfall": 28.51549280177536
+   },
+   "dqn_s11": {
+    "mean_squared_remaining": 0.2982665292761106,
+    "sd_implied_by_price_risk": 26.633582559052535,
+    "sd_drift": 25.627429552563367,
+    "sd_shortfall": 24.94024558726167
+   },
+   "dqn_s13": {
+    "mean_squared_remaining": 0.2447418176299899,
+    "sd_implied_by_price_risk": 24.12578308590536,
+    "sd_drift": 23.086605598965242,
+    "sd_shortfall": 20.214102685564665
+   },
+   "dqn_s17": {
+    "mean_squared_remaining": 0.44966418343582243,
+    "sd_implied_by_price_risk": 32.70178632655175,
+    "sd_drift": 31.815689141983942,
+    "sd_shortfall": 29.387540619112976
+   },
+   "dqn_s19": {
+    "mean_squared_remaining": 0.38331119084336557,
+    "sd_implied_by_price_risk": 30.192778267359166,
+    "sd_drift": 29.17969658720629,
+    "sd_shortfall": 28.988481818304397
+   },
+   "dqn_s23": {
+    "mean_squared_remaining": 0.3974368289000022,
+    "sd_implied_by_price_risk": 30.744071588404783,
+    "sd_drift": 29.742697733975287,
+    "sd_shortfall": 28.524209540853054
+   },
+   "lookahead_k16": {
+    "mean_squared_remaining": 0.3292148627993395,
+    "sd_implied_by_price_risk": 27.981245706719335,
+    "sd_drift": 27.1693915724935,
+    "sd_shortfall": 25.337773246732194
+   },
+   "lookahead_k8": {
+    "mean_squared_remaining": 0.6121226749022395,
+    "sd_implied_by_price_risk": 38.15456986688709,
+    "sd_drift": 37.17731181910352,
+    "sd_shortfall": 33.47788802668476
+   },
+   "twap": {
+    "mean_squared_remaining": 0.10525251165037604,
+    "sd_implied_by_price_risk": 15.821350883068225,
+    "sd_drift": 14.353808564930487,
+    "sd_shortfall": 13.927199429190964
+   }
+  },
+  "before": {
+   "dqn_original": {
+    "mean_squared_remaining": 0.36692175376167063,
+    "sd_implied_by_price_risk": 29.540242660776336,
+    "sd_drift": 28.554034976148074,
+    "sd_shortfall": 25.995768417354498
+   },
+   "dqn_s11": {
+    "mean_squared_remaining": 0.4361726417608122,
+    "sd_implied_by_price_risk": 32.207464669596895,
+    "sd_drift": 31.199401563117732,
+    "sd_shortfall": 28.596451561447203
+   },
+   "dqn_s13": {
+    "mean_squared_remaining": 0.3842393336962035,
+    "sd_implied_by_price_risk": 30.22931029252105,
+    "sd_drift": 29.395859938209952,
+    "sd_shortfall": 37.01516409988926
+   },
+   "dqn_s17": {
+    "mean_squared_remaining": 0.22228374024967676,
+    "sd_implied_by_price_risk": 22.992234283596297,
+    "sd_drift": 21.83323473684459,
+    "sd_shortfall": 21.797412074210065
+   },
+   "dqn_s19": {
+    "mean_squared_remaining": 0.38282626445533874,
+    "sd_implied_by_price_risk": 30.173673804908695,
+    "sd_drift": 29.238700182774398,
+    "sd_shortfall": 27.93939441648728
+   },
+   "dqn_s23": {
+    "mean_squared_remaining": 0.27749589186219425,
+    "sd_implied_by_price_risk": 25.68949737825666,
+    "sd_drift": 24.595548985713247,
+    "sd_shortfall": 21.573980687071323
+   },
+   "lookahead_k16": {
+    "mean_squared_remaining": 0.3922064297984552,
+    "sd_implied_by_price_risk": 30.54110054942845,
+    "sd_drift": 29.695049819138802,
+    "sd_shortfall": 27.163457899017363
+   },
+   "lookahead_k8": {
+    "mean_squared_remaining": 0.6604747799360213,
+    "sd_implied_by_price_risk": 39.6328631462836,
+    "sd_drift": 38.676038315203684,
+    "sd_shortfall": 34.28879481739013
+   },
+   "twap": {
+    "mean_squared_remaining": 0.10525251165037604,
+    "sd_implied_by_price_risk": 15.821350883068225,
+    "sd_drift": 14.353808564930487,
+    "sd_shortfall": 12.844908573427414
+   }
+  },
+  "random": {
+   "dqn_original": {
+    "mean_squared_remaining": 0.5351013336281135,
+    "sd_implied_by_price_risk": 35.673469111773905,
+    "sd_drift": 34.84114487341388,
+    "sd_shortfall": 37.182099042847014
+   },
+   "dqn_s11": {
+    "mean_squared_remaining": 0.6144485959204448,
+    "sd_implied_by_price_risk": 38.22699029614435,
+    "sd_drift": 37.26040428902008,
+    "sd_shortfall": 37.41242102658103
+   },
+   "dqn_s13": {
+    "mean_squared_remaining": 0.26138519033662055,
+    "sd_implied_by_price_risk": 24.932614202903423,
+    "sd_drift": 23.887964348822265,
+    "sd_shortfall": 24.326389617328257
+   },
+   "dqn_s17": {
+    "mean_squared_remaining": 0.3597584117595611,
+    "sd_implied_by_price_risk": 29.250467177429677,
+    "sd_drift": 28.219254113692607,
+    "sd_shortfall": 27.269253724568905
+   },
+   "dqn_s19": {
+    "mean_squared_remaining": 0.3257544767286545,
+    "sd_implied_by_price_risk": 27.833801431235166,
+    "sd_drift": 26.785712987283944,
+    "sd_shortfall": 24.578650991307615
+   },
+   "dqn_s23": {
+    "mean_squared_remaining": 0.3420398075276113,
+    "sd_implied_by_price_risk": 28.521059517750345,
+    "sd_drift": 27.556948509120378,
+    "sd_shortfall": 25.77094833486156
+   },
+   "lookahead_k16": {
+    "mean_squared_remaining": 0.35797834886890073,
+    "sd_implied_by_price_risk": 29.17801266877726,
+    "sd_drift": 28.3558375461764,
+    "sd_shortfall": 26.250155669541865
+   },
+   "lookahead_k8": {
+    "mean_squared_remaining": 0.6340540966170636,
+    "sd_implied_by_price_risk": 38.832064885395475,
+    "sd_drift": 37.9081996781387,
+    "sd_shortfall": 33.99609335468539
+   },
+   "twap": {
+    "mean_squared_remaining": 0.10525251165037604,
+    "sd_implied_by_price_risk": 15.821350883068225,
+    "sd_drift": 14.353808564930487,
+    "sd_shortfall": 13.820761354106432
+   }
+  }
+ }
+}
