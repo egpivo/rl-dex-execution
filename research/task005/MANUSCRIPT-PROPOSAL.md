@@ -1,5 +1,8 @@
 # Proposed manuscript additions (not applied)
 
+**Status:** superseded by the fifth manuscript round (2026-12-29), which also uses Task 006.
+
+
 Aim: about half a page of net text. Two paragraphs, one small table; the figure and full tables can go to the appendix or the repository.
 
 ## Already applied to the draft, as instructed
