@@ -1,0 +1,48 @@
+{
+ "checked": "2026-12-29",
+ "baseline": {
+  "repo": "egpivo/amm-lab",
+  "commit": "f37ee93b80ac6e19088180f3ce3393e3fb68ecbd",
+  "visibility_when_checked": "private",
+  "cargo_lock_sha256": "d44ad5327518854d8643d4c44c9d8a466d75b9af9f909c1fc534e8fe12f05af3"
+ },
+ "environment": {
+  "python": "3.10.13",
+  "torch": "2.5.1",
+  "numpy": "1.26.4",
+  "rustc": "1.92.0"
+ },
+ "files_sha256": {
+  "data/rl_equilibrium/dqn_completion_aware.pt": "422d7007c0f7a805c81899ee898520b45fe209368e7ba53100db6020f6d65bd2",
+  "data/rl_equilibrium/dqn_constant_duopoly.pt": "119672fb98f02e03c335e2544bd3ea2db0d5bf1076ae73876374985dcd31043c",
+  "data/rl_equilibrium/dqn_dynamic_duopoly.pt": "73788a7169a72e1f504eefb5fc57be898d452d7229b38aca5c4846df15bcb59b",
+  "data/rl_equilibrium/dqn_dynamic_monopoly.pt": "dd5e98dc371e4ffd8358d1dd987d1f8f9d1294a8a67a07de3ca49ad3df4acb2d",
+  "data/rl_equilibrium/dqn_order_after.pt": "ec63995f1160e3de3e260429a019be74b9c6314e8b7610be063600bbe2a7ce23",
+  "data/rl_equilibrium/dqn_order_random.pt": "7d8d243d0d32ecc2677fcbc57657c7b86e93196c4e6585014fc9ed103345b695",
+  "data/rl_equilibrium/dqn_trainseed_11.pt": "0ddc325193c4ceb8bbdc3d2af0527123c7cba0cc3b44485b3b7db1efc6450e74",
+  "data/rl_equilibrium/dqn_trainseed_13.pt": "e6e2f9029037a00942593ad7451bc4305ea0773920cf672e9d47d35e80eb5520",
+  "data/rl_equilibrium/dqn_trainseed_17.pt": "1a301f2379ed6f6a8470ee6bb2855214266a0904481849ec49d7d673ccaa1e45",
+  "data/rl_equilibrium/dqn_trainseed_19.pt": "3519175a3c496656465996f11505db99f99f82ddba8560fe65e8810a09891549",
+  "data/rl_equilibrium/dqn_trainseed_23.pt": "255e65cca9de7834934fb829732575b4ad2aa8ed11b7a0a6e30f5ea86cbbea31",
+  "data/rl_equilibrium/m3_dqn_actions.csv": "3712d11aaa91a4839816407536ceeed2c409332db5b9d2f28e6be0e621ecb257",
+  "data/rl_equilibrium/m3r_completion.csv": "3ffbc5f46d04e47fa3dd5dc5e4729831bf238d5d3e196d1902c7d735e8ad2d45",
+  "data/rl_equilibrium/m3r_dynamic_fee_ablation.csv": "0d8f5b78cd6904fc5125a72f17a682671af8f0eb5387bc4434a87c63abf679e9",
+  "data/rl_equilibrium/m3r_final_paper_seeds.csv": "411e772be446d4ac149984886eaf31cdf064fee32e7adf778affe29893291adc",
+  "data/rl_equilibrium/m3r_priority.csv": "33eed9b58eaa3348e2e19f056278b0d868168372fcd1665e60716262ed7d1961",
+  "data/rl_equilibrium/m3r_reference.csv": "83f04b13fd770ad83bba48e63fd11625bac70b1ae8059a739acf0e3f2531ed98",
+  "data/rl_equilibrium/m3r_reference_final.csv": "3dcd73082ae800035edee5cf4eebfb8b001f2ab61900b1bf0b0cadb76b402c16",
+  "data/rl_equilibrium/m3r_run_manifest.json": "a7658c8854b5fca63a0866d48e6de91c729ad7e952d4bf2c32eaa130d54e7332",
+  "data/rl_equilibrium/train_seed_stability/summary.csv": "204f83201aa84bd7604565c3ab534ffcb4011547fee943ad92c590714f191e33"
+ },
+ "related": {
+  "amm-lab PR 8": "e29b8f67659d5a65e9622cd2fbf762b64c968170",
+  "research-kb PR 69": "ce807657959c3e3fe10ac270ac54648ce6c16587",
+  "research-kb PR 80": "4b4c1ed4e5c423f003c7d4a2d8a851adcc7428c1",
+  "research-kb PR 81": "f59521d127647507375f775a21620cb5f52972e3"
+ },
+ "arxiv": {
+  "id": "2607.10960v1",
+  "posted": "2026-07-12",
+  "pdf_sha256": "36b8f6784661654102d6820307faacaa7c68f432ee7afd3576cd0ffff74190c4"
+ }
+}

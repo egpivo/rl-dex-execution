@@ -1,0 +1,122 @@
+{
+ "torch": "2.5.1",
+ "python": "3.10.13",
+ "seeds": [
+  30000,
+  30019
+ ],
+ "checkpoints": {
+  "dynamic_duopoly": {
+   "sha256_matches_manifest": true,
+   "params": 5768
+  },
+  "order_random": {
+   "sha256_matches_manifest": true,
+   "params": 5768
+  },
+  "order_after": {
+   "sha256_matches_manifest": true,
+   "params": 5768
+  },
+  "constant_duopoly": {
+   "sha256_matches_manifest": true,
+   "params": 5768
+  },
+  "dynamic_monopoly": {
+   "sha256_matches_manifest": true,
+   "params": 5768
+  },
+  "completion_aware": {
+   "sha256_matches_manifest": true,
+   "params": 5768
+  }
+ },
+ "inference": {
+  "dynamic_duopoly": {
+   "mode": "dynamic_duopoly",
+   "order": "before",
+   "recorded_equals_original_evaluator": "20/20",
+   "matches_committed_csv_4dp": "20/20",
+   "max_identity_residual_bps": 3.879563337250147e-12,
+   "max_reward_vs_shortfall_residual_bps": 3.879563337250147e-12,
+   "max_basis_plus_impact_residual_bps_from_decision_state": 6.039613253960852e-13,
+   "initial_q_implied_cost_bps": 69.57713961601257,
+   "mean_realized_shortfall_bps": 86.46100241821608,
+   "mean_realized_standard_rule_bps": 87.60305316652565
+  },
+  "order_random": {
+   "mode": "dynamic_duopoly",
+   "order": "random",
+   "recorded_equals_original_evaluator": "20/20",
+   "matches_committed_csv_4dp": "20/20",
+   "max_identity_residual_bps": 3.694822225952521e-12,
+   "max_reward_vs_shortfall_residual_bps": 3.723243935382925e-12,
+   "max_basis_plus_impact_residual_bps_from_decision_state": 15.294633129700038,
+   "initial_q_implied_cost_bps": 81.9268524646759,
+   "mean_realized_shortfall_bps": 94.53813687977934,
+   "mean_realized_standard_rule_bps": 96.14684655414196
+  },
+  "order_after": {
+   "mode": "dynamic_duopoly",
+   "order": "after",
+   "recorded_equals_original_evaluator": "20/20",
+   "matches_committed_csv_4dp": "20/20",
+   "max_identity_residual_bps": 4.575895218295045e-12,
+   "max_reward_vs_shortfall_residual_bps": 4.320099833421409e-12,
+   "max_basis_plus_impact_residual_bps_from_decision_state": 28.517689457101113,
+   "initial_q_implied_cost_bps": 75.59595704078674,
+   "mean_realized_shortfall_bps": 97.67726039376902,
+   "mean_realized_standard_rule_bps": 98.56346476107373
+  },
+  "constant_duopoly": {
+   "mode": "constant_duopoly",
+   "order": "before",
+   "recorded_equals_original_evaluator": "20/20",
+   "matches_committed_csv_4dp": "20/20",
+   "max_identity_residual_bps": 2.6574298317427747e-12,
+   "max_reward_vs_shortfall_residual_bps": 2.7284841053187847e-12,
+   "max_basis_plus_impact_residual_bps_from_decision_state": 5.115907697472721e-13,
+   "initial_q_implied_cost_bps": 88.38199973106384,
+   "mean_realized_shortfall_bps": 116.03581241268607,
+   "mean_realized_standard_rule_bps": 114.15832832595046
+  },
+  "dynamic_monopoly": {
+   "mode": "dynamic_monopoly",
+   "order": "before",
+   "recorded_equals_original_evaluator": "20/20",
+   "matches_committed_csv_4dp": "20/20",
+   "max_identity_residual_bps": 3.922195901395753e-12,
+   "max_reward_vs_shortfall_residual_bps": 3.922195901395753e-12,
+   "max_basis_plus_impact_residual_bps_from_decision_state": 5.400124791776761e-13,
+   "initial_q_implied_cost_bps": 70.46079635620117,
+   "mean_realized_shortfall_bps": 90.91958049161599,
+   "mean_realized_standard_rule_bps": 94.0525596369085
+  },
+  "completion_aware": {
+   "mode": "dynamic_duopoly",
+   "order": "before",
+   "recorded_equals_original_evaluator": "20/20",
+   "matches_committed_csv_4dp": "20/20",
+   "max_identity_residual_bps": 2.7995383788947947e-12,
+   "max_reward_vs_shortfall_residual_bps": 3.126388037344441e-12,
+   "max_basis_plus_impact_residual_bps_from_decision_state": 5.826450433232822e-13,
+   "initial_q_implied_cost_bps": 68.62918734550476,
+   "mean_realized_shortfall_bps": 89.01720328296949,
+   "mean_realized_standard_rule_bps": 89.33102158059317
+  }
+ },
+ "lookahead_port_matches_committed": {
+  "before": "20/20",
+  "random": "20/20",
+  "after": "20/20"
+ },
+ "prefix_replay": {
+  "branches": 96,
+  "branch_state_identical": 96,
+  "oracle_path_identical": 96,
+  "states": 12,
+  "greedy_action_was_hindsight_best": 5
+ },
+ "episodes": 520,
+ "seconds": 1.7
+}
