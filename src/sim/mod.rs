@@ -7,6 +7,7 @@
 pub mod amm;
 pub mod arbitrage;
 pub mod charge_forms;
+pub mod continuation;
 pub mod env;
 pub mod execution_agent;
 pub mod fee;

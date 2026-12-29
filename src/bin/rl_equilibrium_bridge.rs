@@ -87,6 +87,9 @@ fn main() {
                 if let Some(gas) = req["gas"].as_f64() {
                     cfg.agent_gas_cost = gas;
                 }
+                if let Some(q) = req["quantity"].as_f64() {
+                    cfg.order.quantity = q;
+                }
                 if let Some(order) = req["agent_order"].as_str() {
                     cfg.agent_order = match order {
                         "after" => amm_lab::sim::env::AgentOrder::After,

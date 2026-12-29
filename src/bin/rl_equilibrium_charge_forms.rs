@@ -1,10 +1,12 @@
-//! Task 005 driver. Rules are FORM:kappa:eta (see `sim::charge_forms`), plus `twap`.
+//! Task 005 driver. Rules are FORM:kappa:eta (see `sim::charge_forms`), CL:alpha:chi
+//! (see `sim::continuation`), plus `twap`. Order size and gas can be changed (Task 007).
 //!   tune: ORDER:FORM:kappa:eta lines -> summary per candidate
 //!   run:  NAME:ORDER:FORM:kappa:eta (or NAME:ORDER:twap) and/or replayed action
 //!         strings -> the same episode and step records as exec_diagnostics,
 //!         under an optional per-seed volatility file
 
 use amm_lab::sim::charge_forms::{ChargedLookahead, Form};
+use amm_lab::sim::continuation::ContinuationLookahead;
 use amm_lab::sim::env::{
     AgentOrder, CompletionRule, EnvConfig, EpisodeSummary, ExecEnv, MarketMode, Observation,
 };
@@ -37,9 +39,19 @@ struct Args {
     out_steps: Option<String>,
     #[arg(long, default_value_t = 14)]
     threads: usize,
+    /// Order size in Y (one pool holds 1000)
+    #[arg(long, default_value_t = 50.0)]
+    quantity: f64,
+    /// Gas per pool touched, in X
+    #[arg(long, default_value_t = 2.0)]
+    gas: f64,
 }
 
-type Sigmas = Option<HashMap<u64, f64>>;
+struct Market {
+    sigma: Option<HashMap<u64, f64>>,
+    quantity: f64,
+    gas: f64,
+}
 
 fn order_of(s: &str) -> AgentOrder {
     match s {
@@ -50,11 +62,13 @@ fn order_of(s: &str) -> AgentOrder {
     }
 }
 
-fn env(seed: u64, order: AgentOrder, rule: CompletionRule, sig: &Sigmas) -> ExecEnv {
+fn env(seed: u64, order: AgentOrder, rule: CompletionRule, sig: &Market) -> ExecEnv {
     let mut cfg = EnvConfig::baseline(MarketMode::DynamicDuopoly, seed);
     cfg.agent_order = order;
     cfg.completion_rule = rule;
-    if let Some(m) = sig {
+    cfg.order.quantity = sig.quantity;
+    cfg.agent_gas_cost = sig.gas;
+    if let Some(m) = &sig.sigma {
         cfg.sigma = m[&seed];
     }
     ExecEnv::new(cfg)
@@ -72,6 +86,12 @@ fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
     if f[0] == "twap" {
         return Box::new(TwapPolicy { horizon: 50 });
     }
+    if f[0] == "CL" {
+        return Box::new(ContinuationLookahead::new(
+            f[1].parse().unwrap(),
+            f[2].parse().unwrap(),
+        ));
+    }
     Box::new(ChargedLookahead::new(
         Form::parse(f[0]),
         f[1].parse().unwrap(),
@@ -79,7 +99,7 @@ fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
     ))
 }
 
-fn tune(a: &Args, sig: &Sigmas) {
+fn tune(a: &Args, sig: &Market) {
     let jobs = lines(&a.rules);
     let next = AtomicUsize::new(0);
     let mut rows: Vec<(usize, String)> = std::thread::scope(|s| {
@@ -103,7 +123,7 @@ fn tune(a: &Args, sig: &Sigmas) {
                             expo += e
                                 .logs()
                                 .iter()
-                                .map(|l| (l.remaining_after / 50.0).powi(2))
+                                .map(|l| (l.remaining_after / sig.quantity).powi(2))
                                 .sum::<f64>()
                                 / 50.0;
                             let m = e.summary("r");
@@ -145,7 +165,7 @@ fn tune(a: &Args, sig: &Sigmas) {
 fn episode(
     seed: u64,
     order: AgentOrder,
-    sig: &Sigmas,
+    sig: &Market,
     mut act: impl FnMut(&Observation, usize) -> usize,
 ) -> (EpisodeSummary, EpisodeSummary, String, Vec<f32>) {
     let mut e = env(seed, order, CompletionRule::ForcedTerminal, sig);
@@ -180,9 +200,12 @@ fn episode(
     (e.summary("ft"), s.summary("std"), acts, steps)
 }
 
-fn run(a: &Args, sig: &Sigmas) {
+fn run(a: &Args, sig: &Market) {
     let mut ep = BufWriter::new(std::fs::File::create(&a.out).unwrap());
-    let mut st = BufWriter::new(std::fs::File::create(a.out_steps.as_ref().unwrap()).unwrap());
+    let mut st = a
+        .out_steps
+        .as_ref()
+        .map(|p| BufWriter::new(std::fs::File::create(p).unwrap()));
     writeln!(
         ep,
         "policy,agent_order,seed,shortfall_bps,slippage_ex_fee_bps,fee_bps,gas_bps,drift_bps,terminal_penalty_bps,forced_total_bps,forced_qty_frac,completion_rate,actions"
@@ -207,8 +230,10 @@ fn run(a: &Args, sig: &Sigmas) {
             f.completion_rate
         )
         .unwrap();
-        for x in steps {
-            st.write_all(&x.to_le_bytes()).unwrap();
+        if let Some(st) = &mut st {
+            for x in steps {
+                st.write_all(&x.to_le_bytes()).unwrap();
+            }
         }
     };
     if let Some(p) = &a.actions {
@@ -237,7 +262,7 @@ fn run(a: &Args, sig: &Sigmas) {
 
 fn main() {
     let a = Args::parse();
-    let sig: Sigmas = a.sigmas.as_ref().map(|p| {
+    let sigma = a.sigmas.as_ref().map(|p| {
         lines(p)
             .iter()
             .skip(1)
@@ -247,6 +272,11 @@ fn main() {
             })
             .collect()
     });
+    let sig = Market {
+        sigma,
+        quantity: a.quantity,
+        gas: a.gas,
+    };
     match a.mode.as_str() {
         "tune" => tune(&a, &sig),
         "run" => run(&a, &sig),
@@ -258,13 +288,21 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn market(sigma: Option<HashMap<u64, f64>>) -> Market {
+        Market {
+            sigma,
+            quantity: 50.0,
+            gas: 2.0,
+        }
+    }
+
     /// With the same shocks, the first observation is identical whatever sigma
     /// is: nothing the policy sees reveals the episode's volatility in advance.
     #[test]
     fn sigma_is_not_observed_in_advance() {
         for seed in 30_000..30_020u64 {
             let obs = |s: f64| {
-                let m: Sigmas = Some(HashMap::from([(seed, s)]));
+                let m = market(Some(HashMap::from([(seed, s)])));
                 let e = env(seed, AgentOrder::After, CompletionRule::ForcedTerminal, &m);
                 e.observe().to_vec()
             };
@@ -276,15 +314,15 @@ mod tests {
     #[test]
     fn baseline_sigma_file_changes_nothing_and_scenarios_share_shocks() {
         for seed in 30_000..30_020u64 {
-            let path = |m: &Sigmas| {
+            let path = |m: &Market| {
                 let mut e = env(seed, AgentOrder::After, CompletionRule::ForcedTerminal, m);
                 while !e.is_done() {
                     e.step(1);
                 }
                 e.logs().iter().map(|l| l.oracle_price).collect::<Vec<_>>()
             };
-            let at = |s: f64| path(&Some(HashMap::from([(seed, s)])));
-            assert_eq!(path(&None), at(0.5));
+            let at = |s: f64| path(&market(Some(HashMap::from([(seed, s)]))));
+            assert_eq!(path(&market(None)), at(0.5));
             let dt = 1.0 / 525_600.0f64;
             let z = |p: &[f64], s: f64| -> Vec<f64> {
                 p.windows(2)
