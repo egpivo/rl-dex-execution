@@ -1,0 +1,14 @@
+{
+ "days": 948,
+ "e1_eligible": 940,
+ "recomputed_eligible": 940,
+ "eligibility_agrees": true,
+ "e1_valid": 885,
+ "recomputed_valid": 885,
+ "valid_sets_agree": true,
+ "max_relative_rv_difference": 6.835643162617089e-13,
+ "days_differing_over_1e-6": 0,
+ "sigma_rms_e1": 0.6776645280941023,
+ "sigma_rms_recomputed": 0.6776645280941026,
+ "source_sha256": "8715e84c1a7c072f55af119d29616b7537e5c6e25b97027b2255a001fbb5824e"
+}
