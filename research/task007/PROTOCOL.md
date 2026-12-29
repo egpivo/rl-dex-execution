@@ -49,6 +49,8 @@ The networks see order size only through three quoted-slippage inputs and gas. O
 
 **Tuning.** Seeds 620,000-629,999, forced completion, objectives mean and J_0.25. alpha = 0: chi = 50 x 1.1^k, k = 0..57 (50 to about 11,400). Full rule: alpha in 0, 10, ..., 120 by chi in 0 and 50 x 1.35^k, k = 0..16. An optimum at the top of a grid is recorded and that grid extended by the same step before selection. Ties: smaller chi, then smaller alpha. Selection is committed before evaluation.
 
+**Extension, made after the first tuning pass and before evaluation.** The full rule hit the top of its grid (2.5%, agent-last, J_0.25), so four chi values were added above it, for every cell. The alpha = 0 rule hit the *bottom* of its grid at 0.5% (chi = 50), which this protocol had not foreseen; left alone, "retuned" would not be the best available and regrets would be too small. Eleven values from 1 to 45 were added for every cell, and chi = 0 (already run) was admitted. The first pass already shows P2 failing at small sizes; P3 is still evaluated as written.
+
 **Evaluation.** Seeds 630,000-639,999, once.
 
 - Main quantity: regret of each unretuned rule, its criterion minus that of the retuned rule in the same cell. Primary: mean objective, proportional gas, agent-last, proportional against intercept scaling at 0.5, 1, 2.5 and 10%.

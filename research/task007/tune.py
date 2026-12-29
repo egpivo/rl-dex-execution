@@ -8,18 +8,21 @@ O, OBJ = ["before", "random", "after"], {"mean": 0., "J": .25}
 CELLS = {f"{g}_{q}": (q, 2. if g == "fixed" else 2. * q / 50) for q in (5, 10, 25, 50, 100) for g in ("fixed", "prop") if not (g == "prop" and q == 50)}
 C5 = {"mean": {"before": 384, "random": 384, "after": 240}, "J": {"before": 600, "random": 480, "after": 480}}
 C = 5.753333333333333  # Form::QuadraticInverse.scale(50) in charge_forms.rs
-QI, QL = [50 * 1.1 ** k for k in range(58)], [0] + [50 * 1.35 ** k for k in range(17)]
+QI0, QL0 = [50 * 1.1 ** k for k in range(58)], [0] + [50 * 1.35 ** k for k in range(17)]
+LOW, HIGH = [0, 1, 2, 5, 10, 15, 20, 25, 30, 35, 40, 45], [50 * 1.35 ** k for k in range(17, 21)]  # extension, see PROTOCOL.md
+QI, QL = LOW + QI0, QL0 + HIGH
 
 if __name__ == "__main__":
     D = Path(sys.argv[2])
     if sys.argv[1] == "grid":
-        (D / "grid.txt").write_text("".join(f"{o}:CL:{a}:{c:.8g}\n" for o in O for a, c in [(0, c) for c in QI] + [(a, c) for a in range(0, 121, 10) for c in QL]))
+        (D / "grid.txt").write_text("".join(f"{o}:CL:{a}:{c:.8g}\n" for o in O for a, c in [(0, c) for c in QI0] + [(a, c) for a in range(0, 121, 10) for c in QL0]))
+        (D / "grid2.txt").write_text("".join(f"{o}:CL:{a}:{c:.8g}\n" for o in O for a, c in [(0, c) for c in LOW[1:]] + [(a, c) for a in range(0, 121, 10) for c in HIGH]))
         (D / "cells.txt").write_text("".join(f"{n} {q} {g:g}\n" for n, (q, g) in CELLS.items()))
         sys.exit()
     sel, edge, nc = {}, [], 0
     qi, ql = {f"{c:.8g}" for c in QI}, {f"{c:.8g}" for c in QL}
     for n in CELLS:
-        t = pd.read_csv(D / f"tune_{n}.csv", dtype={"eta": str})
+        t = pd.concat([pd.read_csv(D / f"{f}_{n}.csv", dtype={"eta": str}) for f in ("tune", "tune2")], ignore_index=True)
         assert (t.failed_paths == 0).all()
         nc += len(t)
         t["chi"] = t.eta.astype(float)
