@@ -1,6 +1,6 @@
 # Rules
 
-- The original research is immutable. Never write into `.baseline/` data or change `amm-lab` artifacts.
+- The original research is immutable. Never write into `.baseline/` data or change `amm-lab` artifacts. The code listed in [IMPORT.md](IMPORT.md) defines the published baseline: new behaviour goes in new modules or behind defaults that reproduce it exactly.
 - Without separate owner authorization: no training, no new experiments, no data purchases, no manuscript edits, no merges.
 - New models carry a distinct version identifier. The published DQN stays the baseline.
 - Never overwrite an output. Every new result records code commit, config, seeds, checkpoint hash and environment.
