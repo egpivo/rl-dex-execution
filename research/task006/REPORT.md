@@ -46,3 +46,12 @@ The planner was proposed to ask whether the remaining advantage is learning or b
 ## Checks
 
 `verify.py`: 360 numbers rebuilt from step records, with path intervals from influence functions instead of the bootstrap; 0 differ. Rollouts and replay agree to 1e-9 bps, and all policies face identical oracle paths. No separate model review was done for this step.
+
+## Added for the manuscript: intervals against TWAP and the published rule
+
+`rules_vs.py`, results in `results/rules_vs.json`. Same paths, bootstrap seed and 4,000 draws; endpoints agree with influence-function intervals to within 7% of a half-width. Descriptive, not in the protocol.
+
+- The J-tuned rule beats TWAP on mean (-19.1 to -23.9 bps) and CVaR95 (-4.8 to -9.7) in every ordering at volatility 0.5, and on both at 0.678.
+- **The mean-tuned rule has a worse tail than TWAP** in every ordering: CVaR95 +13.3 agent-last, +2.3 agent-first, +1.6 randomized.
+
+The manuscript that uses these results was reviewed by a separate model on 2026-12-29. It found no wrong number and eight wording or disclosure problems, all corrected.

@@ -30,6 +30,14 @@ for i, (o, n) in enumerate(O):
         rows.append(f"{l} & " + " & ".join(c) + " \\\\")
 (out / "bestrule.tex").write_text("\n".join(rows) + "\n")
 
+V = json.load(open(H / "results/rules_vs.json"))
+rows = []
+for i, (o, n) in enumerate(O):
+    rows.append(("\\midrule\n" if i else "") + f"\\multicolumn{{5}}{{l}}{{\\emph{{{n}}}}} \\\\")
+    for q, l in (("published", r"Lookahead ($\kappa = 16$)"), ("QI_mean", "Quadratic, mean"), ("QI_J", r"Quadratic, $J_{0.25}$"), ("average_network", "DQN, average of five")):
+        rows.append(f"{l} & " + " & ".join(f"{sg(V[s][o][q + '-twap'][k]['d'])} {iv(V[s][o][q + '-twap'][k]['path_ci95'])}" for s in ("S0", "S1") for k in ("mean", "cvar95")) + " \\\\")
+(out / "twap.tex").write_text("\n".join(rows) + "\n")
+
 INK, MUTED, GRID, BLUE, ORANGE = "#191919", "#666666", "#e4e4e4", "#257de0", "#f47230"
 plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans", "axes.edgecolor": "#bbbbbb", "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
                      "axes.grid": True, "axes.grid.axis": "x", "grid.color": GRID, "grid.linewidth": .6, "axes.axisbelow": True})
