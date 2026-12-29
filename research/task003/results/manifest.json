@@ -1,0 +1,38 @@
+{
+ "task": "003",
+ "protocol_and_source_commit": "d55b68d766416cc583d3844c9db848b11fb84fd8",
+ "selection_commit": "9a283da96a49fcd0d424fd5b665b2c435256bfa8",
+ "host": "deepfrk (Apple M1 Ultra, CPU only)",
+ "environment": [
+  "2026-12-29T12:27:29Z",
+  "d55b68d766416cc583d3844c9db848b11fb84fd8",
+  "selection 9a283da96a49fcd0d424fd5b665b2c435256bfa8",
+  "58af28ea9a3f4f9aa3173343e688968b15c779da3b2d1f77db4a1453b3b5ee6a  ../results/selection.json",
+  "41e39872f0a22470f858b72b7104d7ae6b710e95bdc9823e257d4700cf4c2dbf  target/release/rl_equilibrium_bridge",
+  "d7f4648e5fb27f39937f52d8034e14df85476c217408b11c140e66d03d370bfa  target/release/rl_equilibrium_exec_diagnostics",
+  "caa577ec438fd3a8eac40d48e9385a7c3f1dca6b80f19cb69243e038d958d2db  target/release/rl_equilibrium_risk_lookahead",
+  "Python 3.10.13",
+  "rustc 1.95.0 (59807616e 2026-04-14)"
+ ],
+ "validation_seeds": [
+  510000,
+  519999
+ ],
+ "evaluation_seeds": [
+  520000,
+  529999
+ ],
+ "evaluations_run": 1,
+ "data_sha256": {
+  "steps.f32": "7884ec600b739dea198cbcb6de849cf35e0c98b61a4e26a8802f868676b071cc",
+  "episodes.csv": "a131938010d43abea1d37770b6efe054c8063030ed70a74a5d165b2d39883ad2",
+  "actions.csv": "d00db1ec2d07a76ed584c0c064559c79e14439344be768109975669bd1390432",
+  "dqn_actions.csv": "dae0c900b7927d60bbfa2136618e7494974f3f8612c50d86518dc3dd88146bc0"
+ },
+ "notes": [
+  "steps.f32 (1.2 GB) is not archived; it is rebuilt from actions.csv and the diagnostics binary",
+  "analyze.py and choose.py ran unchanged from the source commit; verify.py, figures.py, latex_tables.py and the documents were added later",
+  "checkpoint hashes: checkpoints.sha256"
+ ],
+ "cold_archive_id": "2026-12-29-task003-inventory-risk"
+}

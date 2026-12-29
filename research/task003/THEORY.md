@@ -65,7 +65,7 @@ error is small when inventory is not extremely price-sensitive: it comes from
 The rule adds `(eta/1e4) Q S_t (R'/Q)^2 w(l)`, `w(l) = (l+1)(2l+1)/(6 l H)`:
 eta times the part of m still to accrue if R' is run down linearly over the l
 remaining increments. Given that run-down, `2378 (R'/Q)^2 w(l)` is approximately the variance
-of the drift still to come, so `eta/2378` is a price of variance, in bps per bps^2.
+of the drift still to come, so `eta/2378` is a price of variance, in bps per bps^2. For normal costs, `J_lambda` puts that price at `2.063 lambda / (2 SD)`, or eta of about 30 at lambda = 0.25 and SD 20.
 
 **Is it just another kappa?** The urgency term is linear in R' and grows like
 1/l. The risk term is quadratic in R' and shrinks like l. For one state and one

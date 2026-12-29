@@ -1,5 +1,7 @@
 # Proposed model: inventory-risk regularization
 
+> Update after Task 003: step 0 has been run, with a slightly different penalty weight. See `research/task003/REPORT.md`, which recommends not training this model now. Its validation and evaluation blocks (510,000-529,999) are used.
+
 **Status: design only. Nothing here has been trained or authorized.** Version prefix `dqn-ir`; the published DQN stays the baseline.
 
 Minimize `E[ IS + (eta/H) * sum_t (R_t/Q)^2 ]`, with IS in bps of order notional and `R_t` the inventory left **after** the action at step t.
