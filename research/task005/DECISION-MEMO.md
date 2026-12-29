@@ -1,5 +1,7 @@
 # Task 005: scientific decision memo
 
+> **Update, 2026-12-29:** step 1 below was run. The agent-last mean advantage over the best simple rule is 3.6 bps at volatility 0.5 and not established at 0.678; the rule is better on the mean in the other orderings. This changes the recommendation from A to D. See [Task 006](../task006/REPORT.md).
+
 ## What we now know
 
 1. **The Task 003 rule's gain does not depend on its Proposition 1 form.** Adding a quadratic charge or the w profile captures almost the whole gain either way; together they add nothing. Better pacing is consistent with the evidence but not identified. A simpler rule with one parameter (quadratic remaining inventory over remaining time, no original urgency term) is better on J_0.25 in every ordering, by 1.2 to 2.8 bps. ([005A](../task005a/REPORT.md))
