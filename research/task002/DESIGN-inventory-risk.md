@@ -8,16 +8,16 @@ Minimize `E[ IS + (eta/H) * sum_t (R_t/Q)^2 ]`, with IS in bps of order notional
 
 The published objective is risk-neutral, so nothing in training controls the spread of outcomes. Task 002 shows three things:
 
-1. **The spread is price risk on unbought inventory.** With zero-drift prices, a policy with mean squared remaining share `m` has a drift standard deviation of about `sqrt(2378 * m)` bps (volatility 0.5, 50 one-minute steps). Measured values are within about 1.5 bps of that for every policy. Price drift accounts for 74% to 111% of path-level cost variance (covariance shares; other terms can offset), above 90% in all but two DQN cells.
+1. **The spread is price risk on unbought inventory.** With zero-drift prices, a policy with mean squared remaining share `m` has a drift standard deviation of about `sqrt(2378 * m)` bps (volatility 0.5, 50 one-minute steps). Measured values are within 0.4 bps of that for every policy. Price drift accounts for 74% to 111% of path-level cost variance (covariance shares; other terms can offset), above 90% in all but two DQN cells.
 2. **Retraining does not control it.** Across five runs, CVaR95 varies by 53 bps agent-first, 41 randomized and 30 agent-last, while the mean varies by 2 to 5.
-3. **Runs with more exposure tend to have worse tails.** The correlation between a run's CVaR95 and its `m` is 0.58, 0.94 and 0.91 (first, randomized, last). Five points each: descriptive only.
+3. **The worst tails also involve the deadline.** In the worst 5% of paths the forced purchase costs 2 to 119 bps, depending on the network. Runs with more exposure tend to have worse tails: the correlation between a run's CVaR95 and its `m` is 0.58, 0.94 and 0.91 (first, randomized, last). Five points each: descriptive only.
 
-So the penalty targets the main source of dispersion. It does not directly target the second source, a large forced purchase at the deadline.
+So the penalty targets the main source of dispersion. It does not directly target a large forced purchase at the deadline, which dominates the worst tail seen (agent-first seed 13).
 
 ## Units and scale
 
-- `R_t/Q` is dimensionless and the average is in [0, 1], so **eta is in bps**: the charge for holding the whole order throughout. Current DQNs have `m` between 0.22 and 0.61; lookahead 0.33 to 0.39 with kappa 16; TWAP 0.11.
-- For a roughly normal cost, `J_lambda = mean + 2.06 * lambda * SD`. Linearizing at SD 27 bps gives `eta ~ 91 * lambda` bps. Grid: **eta = 0, 25, 50, 100**, matching tail weights of about 0, 0.27, 0.55 and 1.1.
+- `R_t/Q` is dimensionless and the average is in [0, 1], so **eta is in bps**: the charge for holding the whole order throughout. Retrained DQNs have `m` between 0.20 and 0.59; lookahead 0.31 to 0.37 with kappa 16; TWAP 0.09.
+- For a roughly normal cost, `J_lambda = mean + 2.06 * lambda * SD`. Linearizing at SD 27 bps gives `eta ~ 91 * lambda` bps. This is a local slope near `m = 0.31` and assumes normal costs; near TWAP's exposure the slope is about 170. It sets the order of magnitude only. Grid: **eta = 0, 25, 50, 100**.
 - Per step the training reward gets `-(eta / 1e4 / H) * (R_t/Q)^2`, before the existing x100 scaling. Reported shortfall never includes it.
 
 ## Interaction with the terminal rule
@@ -26,14 +26,15 @@ Training charges 200 bps on any unfilled share (Standard rule). Evaluation force
 
 | Residual, share of order | Against the current oracle | Against arrival |
 |---|---:|---:|
+| below 1% | 206-348 | 202-338 |
 | 1-5% | 122-126 | 118-130 |
 | 5-10% | 115-126 | 128-153 |
 | 10-25% | 137-154 | 175-198 |
 | above 25% | 181-186 | 264-274 |
 
-bps of the forced quantity. The arrival column includes price moves, and large residuals occur more often after prices rise, so it is not a cost curve. The flat 200 overcharges small residuals and undercharges large ones that follow a price rise.
+bps of the forced quantity, pooled over the five runs of each ordering; the ranges are across orderings. Below 1%, the figure is mostly the fixed gas of two pool transactions (0.8 bps of the order). The arrival column includes price moves, and large residuals occur more often after prices rise, so it is not a cost curve. The flat 200 overcharges small residuals and undercharges large ones that follow a price rise.
 
-**Recommendation: train and evaluate under forced completion.** Two reasons: the network then learns the cost it is scored on, and eta keeps a single meaning. With the Standard rule, eta and the 200 bps penalty would both push toward finishing early and could not be told apart. The rule change must be its own cell (eta = 0, forced), or its effect would be credited to eta.
+**Recommendation: train and evaluate under forced completion.** Two reasons: the network then learns the cost it is scored on, and eta keeps a single meaning. With the Standard rule, eta would also be tuned to offset a terminal charge that is not the one evaluated. The rule change must be its own cell (eta = 0, forced), or its effect would be credited to eta.
 
 ## Fair comparator
 
@@ -57,7 +58,13 @@ A DQN with a risk term should face a rule with one. **Risk-aware lookahead**: ad
 
 Task 002 trained ten networks in ten minutes in parallel. Scoring checkpoints on 2,000 paths instead of 50 adds roughly 24 x 2,000 episodes a run, about 10 minutes each.
 
-**Stop after step 0** if the risk-aware lookahead already matches the DQN average on both mean and CVaR95. **Success at step 2:** lower `J_lambda` than both the baseline DQN and the risk-aware lookahead, with the 95% t interval over five runs excluding zero, and lower between-run spread of CVaR95.
+**Rules, all fixed before step 0:**
+
+- **Primary criterion:** `J_lambda` at the owner's single tail weight. The sensitivity weight is reported, never used to select.
+- **Stop after step 0**, judged on the new validation block only, if the risk-aware lookahead matches or beats the five-run average of the existing DQNs on both mean and CVaR95.
+- **Baseline for eta:** the forced-rule network with eta = 0, not the published DQN. The published DQN is reported alongside.
+- **Success at step 2**, judged on the fresh final block: average `J_lambda` below both the eta = 0 network and the risk-aware lookahead. Against eta = 0, use a 95% t interval on differences paired by framework seed; against lookahead, a one-sample t interval over the five runs. Both must exclude zero.
+- **Between-run spread is descriptive.** With five runs against five, the standard deviation would have to fall by about 60% to be detectable.
 
 ## How it could fail
 

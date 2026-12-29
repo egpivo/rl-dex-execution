@@ -15,8 +15,10 @@ for o, g in ep.groupby("agent_order"):
     for p, d in g.groupby("policy"):
         x = d.shortfall_bps.to_numpy()
         V[p] = {c: float(np.cov(d[c], x)[0, 1] / x.var(ddof=1)) for c in COMP}
-        msr = an[o]["inventory"][p]["mean_squared_remaining"]
-        P[p] = {"mean_squared_remaining": msr, "sd_implied_by_price_risk": float((K * msr) ** .5), "sd_drift": float(d.drift_bps.std()), "sd_shortfall": float(x.std(ddof=1))}
+        # Price moves act on inventory left AFTER each step's trades. analyze.py averages the share before each action;
+        # shifting by one step replaces the initial 1 by the final 0, i.e. subtracts 1/50.
+        msr = an[o]["inventory"][p]["mean_squared_remaining"] - 1 / 50
+        P[p] = {"mean_squared_remaining_after_action": msr, "sd_implied_by_price_risk": float((K * msr) ** .5), "sd_drift": float(d.drift_bps.std()), "sd_shortfall": float(x.std(ddof=1))}
     r = g[g.policy.isin(RUNS)]
     B = out["forced_cost_by_size"][o] = {}
     for a, b in ((0, .01), (.01, .05), (.05, .1), (.1, .25), (.25, 1.01)):
@@ -26,7 +28,7 @@ for o, g in ep.groupby("agent_order"):
         B[f"{a}-{min(b, 1)}"] = {"share_of_paths": len(m) / len(r), "bps_of_forced_notional_vs_current_oracle": cost / q if len(m) else None,
                          "bps_of_forced_notional_vs_arrival": m.forced_total_bps.sum() / q if len(m) else None}
     c = lambda f: float(np.corrcoef([f(p) for p in RUNS], [an[o]["policies"][p]["cvar95"] for p in RUNS])[0, 1])
-    out["cross_run"][o] = {"corr_cvar_with_forced_over_10pct": c(lambda p: an[o]["policies"][p]["forced_over_0.1"]), "corr_cvar_with_mean_squared_remaining": c(lambda p: P[p]["mean_squared_remaining"]),
+    out["cross_run"][o] = {"corr_cvar_with_forced_over_10pct": c(lambda p: an[o]["policies"][p]["forced_over_0.1"]), "corr_cvar_with_mean_squared_remaining": c(lambda p: P[p]["mean_squared_remaining_after_action"]),
                            "corr_cvar_with_sd": c(lambda p: an[o]["policies"][p]["sd"]), "corr_cvar_with_mean": c(lambda p: an[o]["policies"][p]["mean"])}
 json.dump(out, open(sys.argv[3], "w"), indent=1)
 for k in ("forced_cost_by_size", "cross_run"):

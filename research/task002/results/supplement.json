@@ -255,13 +255,13 @@
  "cross_run": {
   "after": {
    "corr_cvar_with_forced_over_10pct": 0.8389374872181794,
-   "corr_cvar_with_mean_squared_remaining": 0.9125444664443996,
+   "corr_cvar_with_mean_squared_remaining": 0.9125444664443998,
    "corr_cvar_with_sd": 0.9476091730909323,
    "corr_cvar_with_mean": 0.9032270863563815
   },
   "before": {
    "corr_cvar_with_forced_over_10pct": 0.4803553357784395,
-   "corr_cvar_with_mean_squared_remaining": 0.5751152728339005,
+   "corr_cvar_with_mean_squared_remaining": 0.5751152728339004,
    "corr_cvar_with_sd": 0.9713365526334675,
    "corr_cvar_with_mean": 0.8331336153997749
   },
@@ -275,168 +275,168 @@
  "price_risk": {
   "after": {
    "dqn_original": {
-    "mean_squared_remaining": 0.3970291490295633,
-    "sd_implied_by_price_risk": 30.72829932719006,
+    "mean_squared_remaining_after_action": 0.3770291490295633,
+    "sd_implied_by_price_risk": 29.944343231497704,
     "sd_drift": 29.776815192796924,
     "sd_shortfall": 28.51549280177536
    },
    "dqn_s11": {
-    "mean_squared_remaining": 0.2982665292761106,
-    "sd_implied_by_price_risk": 26.633582559052535,
+    "mean_squared_remaining_after_action": 0.27826652927611056,
+    "sd_implied_by_price_risk": 25.725143963721962,
     "sd_drift": 25.627429552563367,
     "sd_shortfall": 24.94024558726167
    },
    "dqn_s13": {
-    "mean_squared_remaining": 0.2447418176299899,
-    "sd_implied_by_price_risk": 24.12578308590536,
+    "mean_squared_remaining_after_action": 0.2247418176299899,
+    "sd_implied_by_price_risk": 23.119012122764033,
     "sd_drift": 23.086605598965242,
     "sd_shortfall": 20.214102685564665
    },
    "dqn_s17": {
-    "mean_squared_remaining": 0.44966418343582243,
-    "sd_implied_by_price_risk": 32.70178632655175,
+    "mean_squared_remaining_after_action": 0.4296641834358224,
+    "sd_implied_by_price_risk": 31.96626567135736,
     "sd_drift": 31.815689141983942,
     "sd_shortfall": 29.387540619112976
    },
    "dqn_s19": {
-    "mean_squared_remaining": 0.38331119084336557,
-    "sd_implied_by_price_risk": 30.192778267359166,
+    "mean_squared_remaining_after_action": 0.36331119084336555,
+    "sd_implied_by_price_risk": 29.39454322703908,
     "sd_drift": 29.17969658720629,
     "sd_shortfall": 28.988481818304397
    },
    "dqn_s23": {
-    "mean_squared_remaining": 0.3974368289000022,
-    "sd_implied_by_price_risk": 30.744071588404783,
+    "mean_squared_remaining_after_action": 0.3774368289000022,
+    "sd_implied_by_price_risk": 29.96052819723496,
     "sd_drift": 29.742697733975287,
     "sd_shortfall": 28.524209540853054
    },
    "lookahead_k16": {
-    "mean_squared_remaining": 0.3292148627993395,
-    "sd_implied_by_price_risk": 27.981245706719335,
+    "mean_squared_remaining_after_action": 0.30921486279933946,
+    "sd_implied_by_price_risk": 27.117990768568237,
     "sd_drift": 27.1693915724935,
     "sd_shortfall": 25.337773246732194
    },
    "lookahead_k8": {
-    "mean_squared_remaining": 0.6121226749022395,
-    "sd_implied_by_price_risk": 38.15456986688709,
+    "mean_squared_remaining_after_action": 0.5921226749022395,
+    "sd_implied_by_price_risk": 37.52607778267696,
     "sd_drift": 37.17731181910352,
     "sd_shortfall": 33.47788802668476
    },
    "twap": {
-    "mean_squared_remaining": 0.10525251165037604,
-    "sd_implied_by_price_risk": 15.821350883068225,
+    "mean_squared_remaining_after_action": 0.08525251165037603,
+    "sd_implied_by_price_risk": 14.239046870823794,
     "sd_drift": 14.353808564930487,
     "sd_shortfall": 13.927199429190964
    }
   },
   "before": {
    "dqn_original": {
-    "mean_squared_remaining": 0.36692175376167063,
-    "sd_implied_by_price_risk": 29.540242660776336,
+    "mean_squared_remaining_after_action": 0.3469217537616706,
+    "sd_implied_by_price_risk": 28.72387941211812,
     "sd_drift": 28.554034976148074,
     "sd_shortfall": 25.995768417354498
    },
    "dqn_s11": {
-    "mean_squared_remaining": 0.4361726417608122,
-    "sd_implied_by_price_risk": 32.207464669596895,
+    "mean_squared_remaining_after_action": 0.4161726417608122,
+    "sd_implied_by_price_risk": 31.460389261223153,
     "sd_drift": 31.199401563117732,
     "sd_shortfall": 28.596451561447203
    },
    "dqn_s13": {
-    "mean_squared_remaining": 0.3842393336962035,
-    "sd_implied_by_price_risk": 30.22931029252105,
+    "mean_squared_remaining_after_action": 0.3642393336962035,
+    "sd_implied_by_price_risk": 29.432066063833712,
     "sd_drift": 29.395859938209952,
     "sd_shortfall": 37.01516409988926
    },
    "dqn_s17": {
-    "mean_squared_remaining": 0.22228374024967676,
-    "sd_implied_by_price_risk": 22.992234283596297,
+    "mean_squared_remaining_after_action": 0.20228374024967677,
+    "sd_implied_by_price_risk": 21.933493779517523,
     "sd_drift": 21.83323473684459,
     "sd_shortfall": 21.797412074210065
    },
    "dqn_s19": {
-    "mean_squared_remaining": 0.38282626445533874,
-    "sd_implied_by_price_risk": 30.173673804908695,
+    "mean_squared_remaining_after_action": 0.3628262644553387,
+    "sd_implied_by_price_risk": 29.37491962387959,
     "sd_drift": 29.238700182774398,
     "sd_shortfall": 27.93939441648728
    },
    "dqn_s23": {
-    "mean_squared_remaining": 0.27749589186219425,
-    "sd_implied_by_price_risk": 25.68949737825666,
+    "mean_squared_remaining_after_action": 0.25749589186219424,
+    "sd_implied_by_price_risk": 24.746425753466077,
     "sd_drift": 24.595548985713247,
     "sd_shortfall": 21.573980687071323
    },
    "lookahead_k16": {
-    "mean_squared_remaining": 0.3922064297984552,
-    "sd_implied_by_price_risk": 30.54110054942845,
+    "mean_squared_remaining_after_action": 0.3722064297984552,
+    "sd_implied_by_price_risk": 29.752212267235723,
     "sd_drift": 29.695049819138802,
     "sd_shortfall": 27.163457899017363
    },
    "lookahead_k8": {
-    "mean_squared_remaining": 0.6604747799360213,
-    "sd_implied_by_price_risk": 39.6328631462836,
+    "mean_squared_remaining_after_action": 0.6404747799360213,
+    "sd_implied_by_price_risk": 39.02818408786653,
     "sd_drift": 38.676038315203684,
     "sd_shortfall": 34.28879481739013
    },
    "twap": {
-    "mean_squared_remaining": 0.10525251165037604,
-    "sd_implied_by_price_risk": 15.821350883068225,
+    "mean_squared_remaining_after_action": 0.08525251165037603,
+    "sd_implied_by_price_risk": 14.239046870823794,
     "sd_drift": 14.353808564930487,
     "sd_shortfall": 12.844908573427414
    }
   },
   "random": {
    "dqn_original": {
-    "mean_squared_remaining": 0.5351013336281135,
-    "sd_implied_by_price_risk": 35.673469111773905,
+    "mean_squared_remaining_after_action": 0.5151013336281135,
+    "sd_implied_by_price_risk": 35.00045300411182,
     "sd_drift": 34.84114487341388,
     "sd_shortfall": 37.182099042847014
    },
    "dqn_s11": {
-    "mean_squared_remaining": 0.6144485959204448,
-    "sd_implied_by_price_risk": 38.22699029614435,
+    "mean_squared_remaining_after_action": 0.5944485959204447,
+    "sd_implied_by_price_risk": 37.599708763843736,
     "sd_drift": 37.26040428902008,
     "sd_shortfall": 37.41242102658103
    },
    "dqn_s13": {
-    "mean_squared_remaining": 0.26138519033662055,
-    "sd_implied_by_price_risk": 24.932614202903423,
+    "mean_squared_remaining_after_action": 0.24138519033662056,
+    "sd_implied_by_price_risk": 23.959769677840697,
     "sd_drift": 23.887964348822265,
     "sd_shortfall": 24.326389617328257
    },
    "dqn_s17": {
-    "mean_squared_remaining": 0.3597584117595611,
-    "sd_implied_by_price_risk": 29.250467177429677,
+    "mean_squared_remaining_after_action": 0.33975841175956106,
+    "sd_implied_by_price_risk": 28.425783052050544,
     "sd_drift": 28.219254113692607,
     "sd_shortfall": 27.269253724568905
    },
    "dqn_s19": {
-    "mean_squared_remaining": 0.3257544767286545,
-    "sd_implied_by_price_risk": 27.833801431235166,
+    "mean_squared_remaining_after_action": 0.30575447672865447,
+    "sd_implied_by_price_risk": 26.965826783871876,
     "sd_drift": 26.785712987283944,
     "sd_shortfall": 24.578650991307615
    },
    "dqn_s23": {
-    "mean_squared_remaining": 0.3420398075276113,
-    "sd_implied_by_price_risk": 28.521059517750345,
+    "mean_squared_remaining_after_action": 0.3220398075276113,
+    "sd_implied_by_price_risk": 27.67464811048933,
     "sd_drift": 27.556948509120378,
     "sd_shortfall": 25.77094833486156
    },
    "lookahead_k16": {
-    "mean_squared_remaining": 0.35797834886890073,
-    "sd_implied_by_price_risk": 29.17801266877726,
+    "mean_squared_remaining_after_action": 0.3379783488689007,
+    "sd_implied_by_price_risk": 28.351221055250505,
     "sd_drift": 28.3558375461764,
     "sd_shortfall": 26.250155669541865
    },
    "lookahead_k8": {
-    "mean_squared_remaining": 0.6340540966170636,
-    "sd_implied_by_price_risk": 38.832064885395475,
+    "mean_squared_remaining_after_action": 0.6140540966170636,
+    "sd_implied_by_price_risk": 38.2147167369839,
     "sd_drift": 37.9081996781387,
     "sd_shortfall": 33.99609335468539
    },
    "twap": {
-    "mean_squared_remaining": 0.10525251165037604,
-    "sd_implied_by_price_risk": 15.821350883068225,
+    "mean_squared_remaining_after_action": 0.08525251165037603,
+    "sd_implied_by_price_risk": 14.239046870823794,
     "sd_drift": 14.353808564930487,
     "sd_shortfall": 13.820761354106432
    }

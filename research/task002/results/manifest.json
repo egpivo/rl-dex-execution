@@ -12,7 +12,7 @@
   "28ebb4daf127819bb5ab2190dbabf87f849b5868eddcecf68b1fa9939d2886a9  target/release/rl_equilibrium_bridge",
   "37618aae91fd0494a2ad79e56ff3d1cbe5f2b92b52569c4b41a5f072572493c6  target/release/rl_equilibrium_exec_diagnostics"
  ],
- "note": "verify.py, supplement.py, figures.py and latex_tables.py were added after the source commit; training, evaluation, diagnostics and analyze.py ran from it unchanged",
+ "note": "verify.py, supplement.py, figures.py and latex_tables.py were added after the source commit; training, evaluation, diagnostics and analyze.py ran from it unchanged. supplement.json was recomputed with post-action inventory after review; the copy in the cold archive is the superseded first version",
  "training_runs": [
   {
    "tag": "order_after_s23",
