@@ -27,6 +27,8 @@ Validation paths 540,000-549,999. For each ordering:
 
 Every form gets the same number of candidates. If a coarse optimum lies at the top of the eta or kappa grid, that axis is doubled before the fine step and this is recorded. Failed candidates (non-finite or incomplete) are excluded and listed. Ties: smaller eta, then smaller kappa.
 
+**Extension, made during tuning and before evaluation.** The coarse optimum of QI, agent-first, J_0.25, fell at the top of the grid (eta = 640). The eta axis was extended with 800, 960 and 1280 for all three two-parameter forms and all orderings, and LI received the same number of new candidates (kappa 174.25 to 204.75), so every form has 820 coarse candidates.
+
 Objectives: **J_0.25 (primary)** and the mean (secondary). Each form is tuned separately for each.
 
 ## Evaluation

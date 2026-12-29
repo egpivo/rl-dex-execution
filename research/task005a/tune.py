@@ -1,5 +1,5 @@
 """Candidates and selection. Rules: PROTOCOL.md.
-tune.py coarse OUT.txt | fine COARSE.csv OUT.txt | select COARSE.csv FINE.csv OUT.json POLICIES.txt"""
+tune.py coarse OUT.txt | extend OUT.txt | fine COARSE.csv OUT.txt | select COARSE.csv FINE.csv OUT.json POLICIES.txt"""
 import json, sys
 import numpy as np
 import pandas as pd
@@ -27,6 +27,8 @@ def edges(t):
 cmd = sys.argv[1]
 if cmd == "coarse":
     open(sys.argv[2], "w").writelines(f"{o}:{f}:{k:g}:{e:g}\n" for o in O for f in F for k, e in ([(x / 4, 0) for x in range(697)] if f == "LI" else [(k, e) for k in K for e in E]))
+elif cmd == "extend":  # eta axis doubled for every form; LI gets the same number of new candidates
+    open(sys.argv[2], "w").writelines(f"{o}:{f}:{k:g}:{e:g}\n" for o in O for f in F for k, e in ([(x / 4, 0) for x in range(697, 820)] if f == "LI" else [(k, e) for k in K for e in (800, 960, 1280)]))
 elif cmd == "fine":
     t, L = pd.read_csv(sys.argv[2]), []
     print("at upper edge:", edges(t))
