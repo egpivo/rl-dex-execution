@@ -6,6 +6,8 @@
 2. **Agent-last, the networks' mean advantage survives higher volatility, smaller against the inventory-aware rule (8.2 to 5.9 bps). Their tail does not hold up.** At the empirical volatility scale their tail grows about three times as much as the rules' agent-last. The agent-last advantage on J_0.25 is then unresolved against every lookahead rule tested. Against the published rule this reading is close to the threshold. ([005B](../task005b/REPORT.md))
 3. **What is left of the case for learning** is a mean saving of 6 to 8 bps agent-last over the Task 003 rule. That rule is now known not to be the best simple one, and the networks have not been compared with the best one on matched paths.
 
+4. **Real fees respond to price deviation, but on a much smaller scale.** Swap data already in the lake show one live pool with such a rule. Its fee is 3.5 to 4.6 bps in most weeks against a base of 30 in the simulator, and its response to deviation is less than a tenth of the simulated one. This limits any practical reading of the savings. ([on-chain fee note](onchain-fee/REPORT.md))
+
 ## Negative results
 
 - Lower inventory exposure is not needed for the gain: at equal exposure the alternative forms have a lower mean (validation paths, exploratory).

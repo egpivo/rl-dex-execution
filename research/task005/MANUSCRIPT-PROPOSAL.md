@@ -25,6 +25,10 @@ Aim: about half a page of net text. Two paragraphs, one small table; the figure 
 
 `research/task005a/results/inventory_by_form.png`: share of the order left, by form. It shows the pacing result at a glance.
 
+## Proposal 5. A real price-responsive fee (limitations or fee-rule section)
+
+Text at the end of [onchain-fee/REPORT.md](onchain-fee/REPORT.md).
+
 ## Open point for the author
 
 If Proposal 1 is accepted, the paper's main benchmark is a rule it reports as second best. Either say so plainly, or compare the networks with the best rule on matched paths first (step 1 of the memo). The second is stronger.
