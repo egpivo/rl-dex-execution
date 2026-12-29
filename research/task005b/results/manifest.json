@@ -1,0 +1,49 @@
+{
+ "task": "005B",
+ "protocol_and_source_commit": "557ab93347868cfbc15b2e20017e9e95c88c6606",
+ "host": "deepfrk (Apple M1 Ultra, CPU only)",
+ "evaluations_run": 1,
+ "cold_archive_id": "2026-12-29-task005-mechanism-volatility",
+ "environment": [
+  "2026-12-29T13:15:07Z",
+  "557ab93347868cfbc15b2e20017e9e95c88c6606",
+  "64030861f478a16f2c8a7ba4ad7d950bed4598ac3abdc6b862aabb07e9ea4a19  target/release/rl_equilibrium_bridge",
+  "b0b7aba1aed6b635e3b46cb393da8cd7779feaa2e8ca665e828f82d047a409d2  target/release/rl_equilibrium_charge_forms",
+  "05ac81ba5dd518a72546c45db191c87f85dcbbd6f605d27c65d386b29a47cd75  ../e1.csv",
+  "Python 3.10.13",
+  "rustc 1.95.0 (59807616e 2026-04-14)"
+ ],
+ "seeds": [
+  600000,
+  609999
+ ],
+ "volatility_draw_seed": 20261231,
+ "e1_source": "research-kb ce807657, work/2026-11-04_e1-amended/out/e1_daily_vol_bybit.csv",
+ "bybit_raw_sha256": "8715e84c1a7c072f55af119d29616b7537e5c6e25b97027b2255a001fbb5824e",
+ "checkpoints": "../../task003/checkpoints.sha256",
+ "data_sha256": {
+  "S0.csv": "c6fd4267ffe52775957b833908566dd1732e7da1c0e1cd8540845e970c567356",
+  "S0_actions.csv": "0a82a0dff6fde9f074571066efcb47f38a6256e96bc998012334ac8b6008b646",
+  "S0_episodes.csv": "8846974c7a7e1fed17bf8205decfd800449dc2df6b3a519b5b8d7757e33a36ca",
+  "S1.csv": "34eef4e1d11524bbe9544726c47f8f5b258508439676a0efda29f500470130e0",
+  "S1_actions.csv": "b608d0c46d1a18158609842f86a2ab468a348f49c0623a39f9f3a941f61e27c0",
+  "S1_episodes.csv": "7938573351b55cbfd74350e5dc8936a566562c3d1d9d2ee45140e10ff7712382",
+  "S1hi.csv": "fc6d5fb4347f39bca4f76ba8ad588563f41393130726bec9d6ce69dfa89effb1",
+  "S1hi_actions.csv": "50b015386f3f5482a939de1718a37a10d00c99e307d3e391b112ec69e7a2d374",
+  "S1hi_episodes.csv": "f8d0a4a97882ed4ccae470877f17f8fd4fbc2d4df49c274ce67a263ef529d25a",
+  "S1lo.csv": "1b6fde93c15961adf2af5a3786c0101a824d08ee87ccb02d0a892e9edf644149",
+  "S1lo_actions.csv": "6d938ceab9ccdef2459f9a466df6c40dcac78393d101ddde1578bf8faef577f7",
+  "S1lo_episodes.csv": "5bf74a68247b69e9fee27afb809087754a876e83a2b3b420ec953f98a8a7298a",
+  "S2.csv": "288394eb4a4b84b04391b3c7f6a16fe6fe7f3da56b3da4920e0099b2d621cc31",
+  "S2_actions.csv": "30c5fc60d74019a4793eaf537340035e6304fd9ea3657ef9289c911fc4b89359",
+  "S2_episodes.csv": "28b057726435610a8d16ecdd33439cf4258b7fbb27c496486b4627dd674f28ac",
+  "S0_steps.f32": "e772652be92e5c40e13c31b0a6fa204152fde5d5b04d817da1e79711aafd04e9",
+  "S1_steps.f32": "d2ab57b6273377bfd8104d1039fad319a1b86bf6b8a45fe3a50bf69c7b3fc5d6",
+  "S1hi_steps.f32": "3a953d0665dbeff7266da9cc246e6fc1f97e658f624a2df7215f3b908337b1ac",
+  "S1lo_steps.f32": "16b48205f1997e6bb7a440f82691bd6a632b5e9a8db0c90c380400aee64dd504",
+  "S2_steps.f32": "0dbf0450e6bbc165dff5ee12571a3da346442a153e5f8f4599c6006e6d78963b"
+ },
+ "notes": [
+  "steps files are not archived; they are rebuilt from the action strings"
+ ]
+}

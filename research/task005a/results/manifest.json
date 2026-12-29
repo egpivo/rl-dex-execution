@@ -1,0 +1,39 @@
+{
+ "task": "005A",
+ "protocol_commit": "557ab93347868cfbc15b2e20017e9e95c88c6606",
+ "grid_extension_commit": "b6127ff4afc45c46e7c5190818f578380d6c5636",
+ "selection_commit": "df82b161660d904d8047d10491b52be3b98c3c89",
+ "host": "deepfrk (Apple M1 Ultra, CPU only)",
+ "evaluations_run": 1,
+ "cold_archive_id": "2026-12-29-task005-mechanism-volatility",
+ "environment": [
+  "2026-12-29T13:17:55Z",
+  "code 557ab93347868cfbc15b2e20017e9e95c88c6606; tuning b6127ff4afc45c46e7c5190818f578380d6c5636; selection df82b161660d904d8047d10491b52be3b98c3c89",
+  "17a241b1302d09383790340930fbca121eba7b3f00ea0d2fb7f7914ffcc340a3  ../a/selection.json",
+  "b703771a2aaac49be05ea7de951de4b11f68a737c75e8d4b604e9fc2d3866a2c  ../a/policies.txt",
+  "b0b7aba1aed6b635e3b46cb393da8cd7779feaa2e8ca665e828f82d047a409d2  target/release/rl_equilibrium_charge_forms",
+  "Python 3.10.13",
+  "rustc 1.95.0 (59807616e 2026-04-14)"
+ ],
+ "validation_seeds": [
+  540000,
+  549999
+ ],
+ "evaluation_seeds": [
+  550000,
+  559999
+ ],
+ "candidates": 11784,
+ "data_sha256": {
+  "coarse.csv": "40cce5eac0f6bf4f2e1552f1bd6e8b5e1c0a430b7136641f02d4367ae297216b",
+  "coarse_initial.csv": "708917d88e1d4d5661541ac5818cdfdf6874bd3e4e6ce6bc3b2f380a0508a3c7",
+  "episodes.csv": "b22598b69550c2adca8d999373f50f7ba5fed891bac38136e5f5cfb412be6488",
+  "extend.csv": "90143756848a30263bfa311e39e1a6f21704c33500fca8a40d597ad10a59dea0",
+  "fine.csv": "46b7e48b27a08cfd1f6f619a23bd915ef6421ca2ca01009da34604f9805d569f",
+  "steps.f32": "9ab5e2965951b7af8aca08e6a52e8a0ecc195a9b509120d98960bf49cf966961"
+ },
+ "notes": [
+  "steps.f32 is not archived; it is rebuilt from episodes.csv action strings with rl_equilibrium_charge_forms",
+  "verify.py was added after the protocol commit; figure.py and the reports after the evaluation"
+ ]
+}
