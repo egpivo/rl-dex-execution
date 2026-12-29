@@ -1,0 +1,299 @@
+//! Task 005 driver. Rules are FORM:kappa:eta (see `sim::charge_forms`), plus `twap`.
+//!   tune: ORDER:FORM:kappa:eta lines -> summary per candidate
+//!   run:  NAME:ORDER:FORM:kappa:eta (or NAME:ORDER:twap) and/or replayed action
+//!         strings -> the same episode and step records as exec_diagnostics,
+//!         under an optional per-seed volatility file
+
+use amm_lab::sim::charge_forms::{ChargedLookahead, Form};
+use amm_lab::sim::env::{
+    AgentOrder, CompletionRule, EnvConfig, EpisodeSummary, ExecEnv, MarketMode, Observation,
+};
+use amm_lab::sim::execution_agent::{ExecutionPolicy, TwapPolicy};
+use clap::Parser;
+use std::collections::HashMap;
+use std::io::{BufRead, BufReader, BufWriter, Write};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+#[derive(Parser)]
+struct Args {
+    /// tune | run
+    mode: String,
+    #[arg(long)]
+    seed_base: u64,
+    #[arg(long)]
+    n_seeds: u64,
+    /// File with one candidate (tune) or policy (run) per line
+    #[arg(long)]
+    rules: String,
+    /// CSV policy,agent_order,seed,actions to replay (run)
+    #[arg(long)]
+    actions: Option<String>,
+    /// CSV seed,sigma (annualized); default is the baseline 0.5
+    #[arg(long)]
+    sigmas: Option<String>,
+    #[arg(long)]
+    out: String,
+    #[arg(long)]
+    out_steps: Option<String>,
+    #[arg(long, default_value_t = 14)]
+    threads: usize,
+}
+
+type Sigmas = Option<HashMap<u64, f64>>;
+
+fn order_of(s: &str) -> AgentOrder {
+    match s {
+        "before" => AgentOrder::Before,
+        "random" => AgentOrder::Random,
+        "after" => AgentOrder::After,
+        _ => panic!("unknown order {s}"),
+    }
+}
+
+fn env(seed: u64, order: AgentOrder, rule: CompletionRule, sig: &Sigmas) -> ExecEnv {
+    let mut cfg = EnvConfig::baseline(MarketMode::DynamicDuopoly, seed);
+    cfg.agent_order = order;
+    cfg.completion_rule = rule;
+    if let Some(m) = sig {
+        cfg.sigma = m[&seed];
+    }
+    ExecEnv::new(cfg)
+}
+
+fn lines(p: &str) -> Vec<String> {
+    BufReader::new(std::fs::File::open(p).unwrap())
+        .lines()
+        .map(|l| l.unwrap().trim().to_string())
+        .filter(|l| !l.is_empty())
+        .collect()
+}
+
+fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
+    if f[0] == "twap" {
+        return Box::new(TwapPolicy { horizon: 50 });
+    }
+    Box::new(ChargedLookahead::new(
+        Form::parse(f[0]),
+        f[1].parse().unwrap(),
+        f[2].parse().unwrap(),
+    ))
+}
+
+fn tune(a: &Args, sig: &Sigmas) {
+    let jobs = lines(&a.rules);
+    let next = AtomicUsize::new(0);
+    let mut rows: Vec<(usize, String)> = std::thread::scope(|s| {
+        let hs: Vec<_> = (0..a.threads)
+            .map(|_| {
+                s.spawn(|| {
+                    let mut out = Vec::new();
+                    loop {
+                        let j = next.fetch_add(1, Ordering::Relaxed);
+                        let Some(job) = jobs.get(j) else { break };
+                        let f: Vec<&str> = job.split(':').collect();
+                        let order = order_of(f[0]);
+                        let (mut x, mut fail, mut expo) = (Vec::new(), 0usize, 0.0);
+                        for seed in a.seed_base..a.seed_base + a.n_seeds {
+                            let mut e = env(seed, order, CompletionRule::ForcedTerminal, sig);
+                            let mut p = rule(&f[1..]);
+                            while !e.is_done() {
+                                let act = p.act(&e.observe());
+                                e.step(act);
+                            }
+                            expo += e
+                                .logs()
+                                .iter()
+                                .map(|l| (l.remaining_after / 50.0).powi(2))
+                                .sum::<f64>()
+                                / 50.0;
+                            let m = e.summary("r");
+                            if !m.shortfall_bps.is_finite()
+                                || (m.completion_rate - 1.0).abs() > 1e-9
+                            {
+                                fail += 1;
+                            }
+                            x.push(m.shortfall_bps);
+                        }
+                        let n = x.len() as f64;
+                        let mean = x.iter().sum::<f64>() / n;
+                        x.sort_by(|p, q| q.total_cmp(p));
+                        let c = (n * 0.05).round() as usize;
+                        let cvar = x[..c].iter().sum::<f64>() / c as f64;
+                        out.push((
+                            j,
+                            format!("{},{mean:.9},{cvar:.9},{:.9},{fail}", f.join(","), expo / n),
+                        ));
+                    }
+                    out
+                })
+            })
+            .collect();
+        hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    rows.sort_by_key(|r| r.0);
+    let mut f = BufWriter::new(std::fs::File::create(&a.out).unwrap());
+    writeln!(
+        f,
+        "agent_order,form,kappa,eta,mean,cvar95,mean_sq_remaining,failed_paths"
+    )
+    .unwrap();
+    for (_, r) in rows {
+        writeln!(f, "{r}").unwrap();
+    }
+}
+
+fn episode(
+    seed: u64,
+    order: AgentOrder,
+    sig: &Sigmas,
+    mut act: impl FnMut(&Observation, usize) -> usize,
+) -> (EpisodeSummary, EpisodeSummary, String, Vec<f32>) {
+    let mut e = env(seed, order, CompletionRule::ForcedTerminal, sig);
+    let mut s = env(seed, order, CompletionRule::Standard, sig);
+    let (mut acts, mut steps, mut t) = (String::new(), Vec::with_capacity(600), 0);
+    while !e.is_done() {
+        let o = e.observe();
+        let a = act(&o, t);
+        acts.push(char::from(b'0' + a as u8));
+        e.step(a);
+        s.step(a);
+        let (l, m) = (e.logs().last().unwrap(), s.logs().last().unwrap());
+        steps.extend(
+            [
+                o.oracle_price,
+                o.remaining_inventory,
+                l.agent_qty_a,
+                l.agent_qty_b,
+                l.agent_cash_flow_x,
+                l.agent_fee_paid_x,
+                l.agent_gas_x,
+                o.pool_a_fee_buy,
+                o.pool_b_fee_buy,
+                o.pool_a_oracle_gap_bps,
+                o.pool_b_oracle_gap_bps,
+                l.agent_qty_a + l.agent_qty_b - m.agent_qty_a - m.agent_qty_b,
+            ]
+            .map(|x| x as f32),
+        );
+        t += 1;
+    }
+    (e.summary("ft"), s.summary("std"), acts, steps)
+}
+
+fn run(a: &Args, sig: &Sigmas) {
+    let mut ep = BufWriter::new(std::fs::File::create(&a.out).unwrap());
+    let mut st = BufWriter::new(std::fs::File::create(a.out_steps.as_ref().unwrap()).unwrap());
+    writeln!(
+        ep,
+        "policy,agent_order,seed,shortfall_bps,slippage_ex_fee_bps,fee_bps,gas_bps,drift_bps,terminal_penalty_bps,forced_total_bps,forced_qty_frac,completion_rate,actions"
+    )
+    .unwrap();
+    let mut emit = |name: &str,
+                    order: &str,
+                    seed: u64,
+                    r: (EpisodeSummary, EpisodeSummary, String, Vec<f32>)| {
+        let (f, s, acts, steps) = r;
+        writeln!(
+            ep,
+            "{name},{order},{seed},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.9},{:.12},{:.9},{acts}",
+            f.shortfall_bps,
+            f.slippage_ex_fee_bps,
+            f.fee_paid_bps,
+            f.gas_paid_bps,
+            f.drift_bps,
+            f.terminal_penalty_bps,
+            f.forced_terminal_cost_bps,
+            f.completion_rate - s.completion_rate,
+            f.completion_rate
+        )
+        .unwrap();
+        for x in steps {
+            st.write_all(&x.to_le_bytes()).unwrap();
+        }
+    };
+    if let Some(p) = &a.actions {
+        for l in lines(p).iter().skip(1) {
+            let f: Vec<&str> = l.split(',').collect();
+            let seed = f[2].parse().unwrap();
+            let b = f[3].as_bytes();
+            assert_eq!(b.len(), 50);
+            let r = episode(seed, order_of(f[1]), sig, |_, t| (b[t] - b'0') as usize);
+            emit(f[0], f[1], seed, r);
+        }
+    }
+    for l in lines(&a.rules) {
+        let f: Vec<&str> = l.split(':').collect();
+        for seed in a.seed_base..a.seed_base + a.n_seeds {
+            let mut p = rule(&f[2..]);
+            emit(
+                f[0],
+                f[1],
+                seed,
+                episode(seed, order_of(f[1]), sig, |o, _| p.act(o)),
+            );
+        }
+    }
+}
+
+fn main() {
+    let a = Args::parse();
+    let sig: Sigmas = a.sigmas.as_ref().map(|p| {
+        lines(p)
+            .iter()
+            .skip(1)
+            .map(|l| {
+                let f: Vec<&str> = l.split(',').collect();
+                (f[0].parse().unwrap(), f[1].parse().unwrap())
+            })
+            .collect()
+    });
+    match a.mode.as_str() {
+        "tune" => tune(&a, &sig),
+        "run" => run(&a, &sig),
+        m => panic!("unknown mode {m}"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// With the same shocks, the first observation is identical whatever sigma
+    /// is: nothing the policy sees reveals the episode's volatility in advance.
+    #[test]
+    fn sigma_is_not_observed_in_advance() {
+        for seed in 30_000..30_020u64 {
+            let obs = |s: f64| {
+                let m: Sigmas = Some(HashMap::from([(seed, s)]));
+                let e = env(seed, AgentOrder::After, CompletionRule::ForcedTerminal, &m);
+                e.observe().to_vec()
+            };
+            assert_eq!(obs(0.5), obs(0.68));
+            assert_eq!(obs(0.5), obs(3.4));
+        }
+    }
+
+    #[test]
+    fn baseline_sigma_file_changes_nothing_and_scenarios_share_shocks() {
+        for seed in 30_000..30_020u64 {
+            let path = |m: &Sigmas| {
+                let mut e = env(seed, AgentOrder::After, CompletionRule::ForcedTerminal, m);
+                while !e.is_done() {
+                    e.step(1);
+                }
+                e.logs().iter().map(|l| l.oracle_price).collect::<Vec<_>>()
+            };
+            let at = |s: f64| path(&Some(HashMap::from([(seed, s)])));
+            assert_eq!(path(&None), at(0.5));
+            let dt = 1.0 / 525_600.0f64;
+            let z = |p: &[f64], s: f64| -> Vec<f64> {
+                p.windows(2)
+                    .map(|w| ((w[1] / w[0]).ln() + 0.5 * s * s * dt) / (s * dt.sqrt()))
+                    .collect()
+            };
+            for (u, v) in z(&at(0.5), 0.5).iter().zip(z(&at(1.0), 1.0)) {
+                assert!((u - v).abs() < 1e-8);
+            }
+        }
+    }
+}
