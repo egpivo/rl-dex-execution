@@ -13,3 +13,4 @@ pub mod noise;
 pub mod oracle;
 pub mod planner;
 pub mod q_learner;
+pub mod risk_lookahead;

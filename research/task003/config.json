@@ -1,0 +1,11 @@
+{
+ "id": "task003-inventory-risk",
+ "market": "dynamic_duopoly", "completion_rule": "forced_terminal",
+ "validation": {"seed_base": 510000, "n_paths": 10000},
+ "evaluation": {"seed_base": 520000, "n_paths": 10000},
+ "lambda_primary": 0.25, "lambda_secondary": [0, 0.5, 0.75, 1],
+ "kappa_grid": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,36,40,44,48,52,56,60,64],
+ "eta_grid": [0,5,10,20,30,40,60,80,100,120,160,200,240,320,400,480,640],
+ "published_kappa": 16,
+ "bootstrap": {"draws": 4000, "seed": 20261230}
+}
