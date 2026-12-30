@@ -69,7 +69,7 @@ References to `amm-lab` and `research-kb` in the records are to the author's pri
 | [IMPORT.md](IMPORT.md) | Where the original code came from and how the copy was checked |
 | [AGENTS.md](AGENTS.md) | Rules for contributors and the table of used seeds |
 
-Protocols and selected coefficients were committed before each evaluation; the reports name the commits.
+Protocols and selected coefficients were committed before each evaluation; the reports name the commits. Commit ids in machine-written records are older ones; [docs/history-map.md](docs/history-map.md) translates them.
 
 ## Citation
 

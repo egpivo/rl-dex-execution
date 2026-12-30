@@ -2,7 +2,7 @@
 
 **Answer.** Scaling the rule's one coefficient in proportion to order size over depth keeps its mean cost within 3.9 bps of a retuned rule from 0.5% to 10% of a pool, when gas scales with the order. It beats the published lookahead and TWAP in every cell, ordering and objective tested. The coefficient is large mainly because the rule leaves out the linear cost of what is still to buy.
 
-Rules and predictions: [PROTOCOL.md](PROTOCOL.md). Selection committed at `4465465` before evaluation. 9,585 candidates, none failed. No training. All results are for one simulator.
+Rules and predictions: [PROTOCOL.md](PROTOCOL.md). Selection committed at `7a8949e` before evaluation. 9,585 candidates, none failed. No training. All results are for one simulator.
 
 ## Predictions
 

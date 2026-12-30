@@ -2,7 +2,7 @@
 
 **Answer.** Agent-last at the design volatility, the networks still have a lower mean, but the gap to the best simple rule is 3.6 bps, not the 15.2 bps against the published lookahead on the same paths. On J_0.25 the comparison is unresolved. At the empirical volatility scale the mean gap is no longer established. In the other two orderings the rule has the lower mean.
 
-Protocol committed at `fa6fc0d` before the run. Seeds 560,000-569,999, 10,000 paths, no tuning or training. QI is the Task 005A form (quadratic inventory over remaining time), a one-parameter rule.
+Protocol committed at `57cbf06` before the run. Seeds 560,000-569,999, 10,000 paths, no tuning or training. QI is the Task 005A form (quadratic inventory over remaining time), a one-parameter rule.
 
 ## Average of five networks minus rule, bps
 

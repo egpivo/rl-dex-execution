@@ -4,7 +4,7 @@
 
 **The 2 x 2 is a comparison of tuned rule families, not a clean factorial.** Every form keeps the published linear 1/l term, and tuning sets its weight: kappa is 2 to 2.5 in LW, 3 to 4 in QW and 0 in QI. LW and QW are therefore mixtures.
 
-Design and rules: [PROTOCOL.md](PROTOCOL.md). Validation seeds 540,000-549,999, evaluation 550,000-559,999, 11,784 candidates, none failed. Selection committed at `df82b16` before the single evaluation.
+Design and rules: [PROTOCOL.md](PROTOCOL.md). Validation seeds 540,000-549,999, evaluation 550,000-559,999, 11,784 candidates, none failed. Selection committed at `ccf2910` before the single evaluation.
 
 ## Results, rules tuned for J_0.25 (bps)
 

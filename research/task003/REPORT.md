@@ -2,7 +2,7 @@
 
 **Bottom line: against a retuned rule with one inventory term, the DQN's mean saving falls from 15.0 to 8.2 bps agent-last, from 11.3 to 1.0 agent-first, and reverses under randomized ordering. The primary comparison (agent-last, lambda = 0.25) is unresolved. Do not train a risk-sensitive DQN now.**
 
-Protocol and code were committed before validation (`d55b68d`), the chosen parameters before evaluation (`9a283da`). One evaluation on 10,000 unused paths (520,000-529,999). No network was trained.
+Protocol and code were committed before validation (`4065024`), the chosen parameters before evaluation (`65afcb9`). One evaluation on 10,000 unused paths (520,000-529,999). No network was trained.
 
 ## Results
 
