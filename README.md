@@ -30,6 +30,20 @@ JOBS=4 scripts/reproduce_rules.sh 009 out/009                 # every market exc
 
 The recorded runs used an ARM Mac. Checked on 2026-12-30: on another ARM Mac the output files are byte-identical; on x86-64 Linux they are not, and the largest difference in any mean or CVaR95 is 0.03 bps, in the two markets with slower arbitrage (below 0.01 bps elsewhere). All cells of both experiments take a few minutes on eight cores.
 
+## Networks and data
+
+Code is on GitHub; trained networks and data are on Hugging Face, pinned by revision and hash in [artifacts.lock.json](artifacts.lock.json).
+
+```bash
+uv run --with huggingface_hub python scripts/fetch_artifacts.py   # 181 MB into data/, every file checked
+export FROZEN_DIR=data/rl_equilibrium                             # the original networks, for the run scripts
+.venv/bin/python research/figures/make.py data/rl_equilibrium out/figs
+```
+
+The download holds all trained networks (with the saved intermediate ones), the original result files, and the recorded actions of every network on every evaluation path. Data that cannot be redistributed comes with a script instead: see [research/raw-data](research/raw-data/README.md).
+
+**Status: the upload is pending**, so no revision is pinned yet and the first command stops with a message.
+
 ## What can be reproduced from this repository
 
 | Part | Status |
@@ -37,11 +51,12 @@ The recorded runs used an ARM Mac. Checked on 2026-12-30: on another ARM Mac the
 | Simulator, rules, schedules, tuning grids | Yes |
 | Rule results in the 17 markets | Yes, by the script above; the Task 009 baseline file also needs the networks |
 | Tables and most figure data | From the committed `results/analysis.json` files |
-| Anything that evaluates a trained network | **Not yet.** The checkpoints are not distributed; their hashes are in `research/task003/checkpoints.sha256` and `research/task010/results/networks.sha256` |
+| Evaluation of the trained networks | Yes, with the download. Checked on 1,920 paths over all 48 networks: actions and costs equal the recorded ones |
 | Training new networks | The code runs, but regenerating the recorded networks bit for bit has not been tested |
 | Exact retraining of the original networks | Not established; see [PROVENANCE.md](research/baseline-audit/PROVENANCE.md) |
-| All figures | `research/figures/make.py` also needs the original result files, which are not distributed |
-| Comparison with exchange and on-chain data | No. The source quotes and swap extraction are not distributed; only daily aggregates are |
+| All figures | Yes, with the download |
+| Daily volatilities and the on-chain fee note | Yes, after fetching the source data with the scripts in `research/raw-data`; the quotes are paid |
+| The remaining comparison with reference data in the paper's appendix | No. That analysis code is not in this repository |
 
 References to `amm-lab` and `research-kb` in the records are to the author's private repositories.
 

@@ -5,5 +5,5 @@ __pycache__/
 .DS_Store
 .env*
 target/
-data/rl_equilibrium/
+/data/
 /out/

@@ -1,4 +1,10 @@
 {
+ "huggingface": {
+  "repo_type": "dataset",
+  "repo_id": "egpivo/d-e243ab45",
+  "revision": null,
+  "manifest_sha256": "c5f55eaa55d249d100c0b35f710f7d680b268ab5358c57b7144c968f53a9a7c4"
+ },
  "checked": "2026-12-29",
  "baseline": {
   "repo": "egpivo/amm-lab",
