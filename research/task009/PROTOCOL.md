@@ -34,3 +34,5 @@ On the tuning paths the free sliced TWAP cost far less than any policy limited t
 - **Route O** for the sliced TWAP: as C with the same cost-minimizing split. Free TWAP is now tuned over four routes, 112 candidates.
 
 All tuned on 640,000-649,999 at baseline (frozen) and in each market (retuned). Added **primary** comparison: free-size quadratic urgency against the free sliced TWAP and the free-size linear lookahead, same criteria, markets and reading rule. The original primary comparison stays. The networks stay limited to the action set; no network with other actions exists.
+
+**Grid extension, before evaluation.** Free-size quadratic urgency, J_0.25, constant 100 bps, was at the top of its grid in all three orderings. The twelve chi values that Task 008 added in that market were added here.

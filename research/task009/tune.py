@@ -17,12 +17,13 @@ if __name__ == "__main__":
     if sys.argv[1] == "grid":
         (D / "grid.txt").write_text("".join(f"{o}:SL:{r}:{n}\n" for o in O for r in "GPSC" for n in N))
         (D / "grid2.txt").write_text("".join(f"{o}:SL:O:{n}\n" for o in O for n in N) + "".join(f"{o}:FL:0:{c:.8g}\n" for o in O for c in G["CL"]) + "".join(f"{o}:FL:{c:.8g}:0\n" for o in O for c in G["LI"][1:]))
+        (D / "grid3.txt").write_text("".join(f"{o}:FL:0:{c:.8g}\n" for o in O for c in t8.EXT["const_100"]))  # see PROTOCOL.md
         (D / "cells.txt").write_text("".join(f"{n} {f}".rstrip() + "\n" for n, f in CELLS.items()))
         sys.exit()
     sel, edge = {}, []
     for c in CELLS:
-        t = pd.concat([pd.read_csv(D / f"{f}_{c}.csv", dtype={"kappa": str}) for f in ("tune", "tune2")], ignore_index=True)
-        assert (t.failed_paths == 0).all() and len(t) == 3 * (5 * len(N) + 139)
+        t = pd.concat([pd.read_csv(D / f"{f}_{c}.csv", dtype={"kappa": str}) for f in ("tune", "tune2", "tune3")[: 3 if c in t8.EXT else 2]], ignore_index=True)
+        assert (t.failed_paths == 0).all() and len(t) == 3 * (5 * len(N) + 139 + len(t8.EXT.get(c, [])))
         fl = t[t.form == "FL"].assign(kappa=lambda d: d.kappa.astype(float))
         sel[c] = {o: {} for o in O}
         for o in O:
@@ -35,7 +36,7 @@ if __name__ == "__main__":
                     d = d[d.agent_order == o]
                     b = d.assign(J=(1 - lam) * d["mean"] + lam * d.cvar95).sort_values(["J", col]).iloc[0]
                     sel[c][o][f"{m}_{k}"] = {"coef": float(b[col]), "value": float(b.J)}
-                    if b[col] >= G["CL" if m == "fquad" else "LI"][-1] * .999:
+                    if b[col] >= (G["CL"] + t8.EXT.get(c, []) if m == "fquad" else G["LI"])[-1] * .999:
                         edge.append([c, o, m, k])
     print("at upper edge:", edge)
     json.dump(sel, open(D / "selection.json", "w"), indent=1)
