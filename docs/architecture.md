@@ -76,3 +76,7 @@ The agent cannot trade on the CEX, although the arbitrageur can at 10 bps.
 | Episodes | 12,000, path seeds 1,000,000 + episode, framework seed 7 |
 | Selection | Lowest mean cost on 50 validation seeds, checked every 500 episodes (24 looks) |
 | Compute | 10-17 minutes per checkpoint, one CPU thread (from `train_seed_stability/summary.csv`) |
+
+## Direction of the fee rule
+
+The comment at the top of `src/sim/fee.rs` calls the rule a first-order approximation of the fees in arXiv:2603.09669. That is wrong about the direction. The rule shares their inputs and linear form, but a pool priced below the outside price lowers its buy fee here, while the cited equilibrium fees raise it to deter arbitrage. The file is left as imported so that its hash still matches the original. [Task 011](../research/task011/REPORT.md) reports the rules under reversed coefficients.

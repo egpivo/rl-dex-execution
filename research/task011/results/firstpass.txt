@@ -1,0 +1,3 @@
+first pass, at upper edge: neg_half []
+first pass, at upper edge: neg_one []
+first pass, at upper edge: neg_double [['quad', 'before', 'J'], ['quad', 'random', 'J'], ['quad', 'after', 'J'], ['fquad', 'before', 'mean'], ['fquad', 'before', 'J'], ['fquad', 'random', 'mean'], ['fquad', 'random', 'J'], ['fquad', 'after', 'J']]

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-30
+- Task 011: rules under reversed fee coefficients (`research/task011/`), with the full output on Hugging Face under `data/task011/`; new pin in `artifacts.lock.json`. No training and no change to the simulator.
 - Networks and data move to Hugging Face: `scripts/fetch_artifacts.py` and a pin in `artifacts.lock.json`. `research/raw-data/`: scripts that fetch the paid quotes and the on-chain swaps. Removed the daily variances derived from the paid quotes; their hash and summary stay.
 - Prepared the repository for release: new README and `research/README.md`, `scripts/reproduce_rules.sh`, shorter AGENTS.md. Removed internal planning notes and PROJECT.md. Machine names and local paths in older notes and manifests were replaced by hardware descriptions; no number, seed, hash or selection changed.
 - Task 010: 30 networks trained on action sets with small and split purchases (`research/task010/`), paired intervals, and all manuscript figures in one script (`research/figures/make.py`).
