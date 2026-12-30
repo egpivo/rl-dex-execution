@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-30
+- Task 008: quadratic-urgency rule against lookahead and TWAP in 17 market settings, including constant fees (`research/task008/`); driver option `--set`. No training.
 - `research/task007/paper.py`: manuscript table rows and the order-size figure from the committed results.
 - Task 007: completion-cost form of the rule, daily-volatility mixture, and order sizes from 0.5% to 10% (`research/task007/`). No training.
 
