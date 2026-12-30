@@ -4,6 +4,7 @@
 //! inventory, dynamic fees, noise routing, and arbitrage response. See
 //! `.local/rl_equilibrium/plan.md` for scope, claims, and boundaries.
 
+pub mod action_sets;
 pub mod amm;
 pub mod arbitrage;
 pub mod charge_forms;

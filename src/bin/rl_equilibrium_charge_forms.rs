@@ -1,11 +1,14 @@
 //! Task 005 driver. Rules are FORM:kappa:eta (see `sim::charge_forms`), CL:alpha:chi
-//! (see `sim::continuation`), SL:route:slices (`SlicedTwap`), FL:kappa:chi (`FreeLookahead`), plus `twap`. Order size and gas can be changed (Task 007),
+//! (see `sim::continuation`), SL:route:slices (`SlicedTwap`), FL:kappa:chi (`FreeLookahead`), AS|AZ:kappa:chi
+//! (`SetLookahead` on the split or sizes action set), plus `twap`. Replayed policies
+//! named split_* or sizes_* use that action set. Order size and gas can be changed (Task 007),
 //! and so can the fee rule and arbitrage speed, with --set KEY=VALUE (Task 008).
 //!   tune: ORDER:FORM:kappa:eta lines -> summary per candidate
 //!   run:  NAME:ORDER:FORM:kappa:eta (or NAME:ORDER:twap) and/or replayed action
 //!         strings -> the same episode and step records as exec_diagnostics,
 //!         under an optional per-seed volatility file
 
+use amm_lab::sim::action_sets::{ActionSet, SetLookahead};
 use amm_lab::sim::charge_forms::{ChargedLookahead, Form};
 use amm_lab::sim::continuation::ContinuationLookahead;
 use amm_lab::sim::env::{
@@ -120,6 +123,18 @@ fn lines(p: &str) -> Vec<String> {
 fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
     if f[0] == "twap" {
         return Box::new(TwapPolicy { horizon: 50 });
+    }
+    if f[0] == "AS" || f[0] == "AZ" {
+        return Box::new(SetLookahead {
+            set: if f[0] == "AS" {
+                ActionSet::Split
+            } else {
+                ActionSet::Sizes
+            },
+            horizon: 50,
+            kappa: f[1].parse().unwrap(),
+            chi: f[2].parse().unwrap(),
+        });
     }
     if f[0] == "FL" {
         return Box::new(FreeLookahead {
@@ -296,8 +311,12 @@ fn run(a: &Args, sig: &Market) {
             let seed = f[2].parse().unwrap();
             let b = f[3].as_bytes();
             assert_eq!(b.len(), 50);
-            let r = episode(seed, order_of(f[1]), sig, |_, t| {
-                action_spec((b[t] - b'0') as usize).1
+            let set = match f[0].split('_').next().unwrap() {
+                n @ ("split" | "sizes") => ActionSet::parse(n),
+                _ => ActionSet::Original,
+            };
+            let r = episode(seed, order_of(f[1]), sig, |o, t| {
+                set.fracs((b[t] - b'0') as usize, o)
             });
             emit(f[0], f[1], seed, r);
         }

@@ -8,10 +8,14 @@
 //!      (when done, a "summary" field is included)
 //!   -> {"cmd": "close"}
 //!
+//! RL_ACTION_SET=original|split|sizes selects the actions (Task 010); the default
+//! is the original eight, and then nothing changes.
+//!
 //! On startup emits {"type": "hello", "n_actions": 8, "obs_dim": D}.
 //! See scripts/rl_equilibrium/gym_env.py for the Python wrapper.
 
-use amm_lab::sim::env::{EnvConfig, ExecEnv, MarketMode, N_ACTIONS};
+use amm_lab::sim::action_sets::ActionSet;
+use amm_lab::sim::env::{EnvConfig, ExecEnv, MarketMode};
 use serde_json::{Value, json};
 use std::io::{BufRead, Write};
 
@@ -43,13 +47,14 @@ fn state_msg(env: &ExecEnv, kind: &str, reward: Option<f64>, done: bool, policy:
 fn main() {
     let stdin = std::io::stdin();
     let mut stdout = std::io::stdout().lock();
+    let set = ActionSet::parse(&std::env::var("RL_ACTION_SET").unwrap_or("original".into()));
 
     let mut env = ExecEnv::new(EnvConfig::baseline(MarketMode::DynamicDuopoly, 0));
     let obs_dim = env.observe().to_vec().len();
     writeln!(
         stdout,
         "{}",
-        json!({"type": "hello", "n_actions": N_ACTIONS, "obs_dim": obs_dim})
+        json!({"type": "hello", "n_actions": set.len(), "obs_dim": obs_dim})
     )
     .unwrap();
     stdout.flush().unwrap();
@@ -129,8 +134,17 @@ fn main() {
                     json!({"type": "error", "message": "episode done; send reset"})
                 } else {
                     let action = req["action"].as_u64().unwrap_or(0) as usize;
-                    let res = env.step(action);
-                    state_msg(&env, "transition", Some(res.reward), res.done, "rl")
+                    if set == ActionSet::Original {
+                        let res = env.step(action);
+                        state_msg(&env, "transition", Some(res.reward), res.done, "rl")
+                    } else {
+                        let res = env.step_fracs(set.fracs(action, &env.observe()));
+                        let mut m = state_msg(&env, "transition", Some(res.reward), res.done, "rl");
+                        // last feature: previous action, scaled as in the original set
+                        *m["obs"].as_array_mut().unwrap().last_mut().unwrap() =
+                            json!(action as f64 / set.len() as f64);
+                        m
+                    }
                 }
             }
             Some("close") => break,
