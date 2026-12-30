@@ -35,12 +35,12 @@ The recorded runs used an ARM Mac. Checked on 2026-12-30: on another ARM Mac the
 Code is on GitHub; trained networks and data are on Hugging Face ([egpivo/rl-dex-execution](https://huggingface.co/datasets/egpivo/rl-dex-execution)), pinned by revision and hash in [artifacts.lock.json](artifacts.lock.json).
 
 ```bash
-uv run --with huggingface_hub python scripts/fetch_artifacts.py   # 181 MB into data/, every file checked
+uv run --with huggingface_hub python scripts/fetch_artifacts.py   # about 280 MB into data/, every file checked
 export FROZEN_DIR=data/rl_equilibrium                             # the original networks, for the run scripts
 .venv/bin/python research/figures/make.py data/rl_equilibrium out/figs
 ```
 
-The download holds all trained networks (with the saved intermediate ones), the original result files, and the recorded actions of every network on every evaluation path. Data that cannot be redistributed comes with a script instead: see [research/raw-data](research/raw-data/README.md).
+The download holds all trained networks (with the saved intermediate ones), the original result files, the recorded actions of every network on every evaluation path, and the complete tuning and evaluation output for the reversed-fee experiment (Table A18, `data/task011/`). Data that cannot be redistributed comes with a script instead: see [research/raw-data](research/raw-data/README.md).
 
 ## What can be reproduced from this repository
 

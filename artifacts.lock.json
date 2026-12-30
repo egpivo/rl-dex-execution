@@ -2,10 +2,10 @@
  "huggingface": {
   "repo_type": "dataset",
   "repo_id": "egpivo/rl-dex-execution",
-  "revision": "33aaa5e7a8a7ae1249578d82d72bffb380e3685c",
-  "manifest_sha256": "c5f55eaa55d249d100c0b35f710f7d680b268ab5358c57b7144c968f53a9a7c4"
+  "revision": "61b5d4b69b8d963456d7a6880d83d0251c59bd1d",
+  "manifest_sha256": "d2b106160dbb6f6609e3754ed11d273d92e3933bc503b7e00ad4d152c37c8465"
  },
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "baseline": {
   "repo": "egpivo/amm-lab",
   "commit": "f37ee93b80ac6e19088180f3ce3393e3fb68ecbd",

@@ -106,4 +106,6 @@ Separate code recomputed 2,592 estimates and interval ends with a different inte
 
 ## Files
 
-`results/` holds tuning tables, selected policies, analysis, and hashes. The three episode files are on the compute host only and have not been archived.
+`results/` holds tuning tables, selected policies, analysis, and hashes. The three episode files, with the tuning files and a provenance record, are in the Hugging Face dataset under `data/task011/`.
+
+Checked again on 2026-12-30: recomputing the analysis from the archived episodes gave an identical `analysis.json`, and rerunning the evaluation from the committed coefficients on another build gave byte-identical episode files.

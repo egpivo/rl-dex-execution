@@ -15,7 +15,7 @@ Each folder holds a protocol, a report, the scripts, and committed results. `res
 | [task008](task008/REPORT.md) | Does the rule hold in 17 market settings? | 650,000-659,999 | Market settings, first run |
 | [task009](task009/REPORT.md) | And against sparse schedules and free trade sizes? | 660,000-669,999 | Main cost tables; market settings |
 | [task010](task010/REPORT.md) | Do networks gain from wider action sets? | 670,000-679,999 | Networks with wider action sets |
-| [task011](task011/REPORT.md) | Does the rule hold when fees deter arbitrage? | 700,000-709,999 | Not yet |
+| [task011](task011/REPORT.md) | Does the rule hold when fees deter arbitrage? | 700,000-709,999 | Reversed fee direction (Table A18) |
 | [revision-2026-12](revision-2026-12/) | Tables from the original results | original | Original comparison |
 | [raw-data](raw-data/README.md) | Scripts that fetch paid or non-redistributable sources | none | Volatility and fee evidence |
 | [figures](figures/make.py) | All figures | none | All figures |
