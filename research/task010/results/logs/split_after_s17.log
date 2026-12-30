@@ -1,0 +1,25 @@
+ep    500  eps 0.93  val IS   184.18 bps  (16s)  <- best
+ep   1000  eps 0.87  val IS   188.23 bps  (37s)
+ep   1500  eps 0.80  val IS   190.83 bps  (58s)
+ep   2000  eps 0.74  val IS   200.00 bps  (81s)
+ep   2500  eps 0.67  val IS   198.19 bps  (104s)
+ep   3000  eps 0.60  val IS   197.23 bps  (129s)
+ep   3500  eps 0.54  val IS   200.00 bps  (155s)
+ep   4000  eps 0.47  val IS   196.75 bps  (182s)
+ep   4500  eps 0.41  val IS   197.52 bps  (210s)
+ep   5000  eps 0.34  val IS   198.90 bps  (239s)
+ep   5500  eps 0.27  val IS   198.07 bps  (267s)
+ep   6000  eps 0.21  val IS   155.91 bps  (296s)  <- best
+ep   6500  eps 0.14  val IS   143.41 bps  (324s)  <- best
+ep   7000  eps 0.08  val IS   160.68 bps  (353s)
+ep   7500  eps 0.05  val IS   105.08 bps  (382s)  <- best
+ep   8000  eps 0.05  val IS    95.96 bps  (411s)  <- best
+ep   8500  eps 0.05  val IS    82.74 bps  (439s)  <- best
+ep   9000  eps 0.05  val IS    82.30 bps  (468s)  <- best
+ep   9500  eps 0.05  val IS   100.48 bps  (497s)
+ep  10000  eps 0.05  val IS    98.59 bps  (526s)
+ep  10500  eps 0.05  val IS    92.01 bps  (554s)
+ep  11000  eps 0.05  val IS    84.03 bps  (583s)
+ep  11500  eps 0.05  val IS    81.05 bps  (612s)  <- best
+ep  12000  eps 0.05  val IS   102.70 bps  (640s)
+selected checkpoint val IS: 81.05
