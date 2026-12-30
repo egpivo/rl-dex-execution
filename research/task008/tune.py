@@ -17,7 +17,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "grid":
         assert len(CELLS) == 17 and all(len(g) == 70 for g in GRID.values())
         (D / "grid.txt").write_text("".join(f"{o}:CL:0:{c:.8g}\n" for o in O for c in GRID["CL"]) + "".join(f"{o}:LI:{c:.8g}:0\n" for o in O for c in GRID["LI"]))
-        (D / "cells.txt").write_text("".join(f"{n} {f}\n" for n, f in CELLS.items()))
+        (D / "cells.txt").write_text("".join(f"{n} {f}".rstrip() + "\n" for n, f in CELLS.items()))
         sys.exit()
     sel, edge = {}, []
     for n in CELLS:
