@@ -1,5 +1,6 @@
 //! Task 005 driver. Rules are FORM:kappa:eta (see `sim::charge_forms`), CL:alpha:chi
-//! (see `sim::continuation`), plus `twap`. Order size and gas can be changed (Task 007).
+//! (see `sim::continuation`), plus `twap`. Order size and gas can be changed (Task 007),
+//! and so can the fee rule and arbitrage speed, with --set KEY=VALUE (Task 008).
 //!   tune: ORDER:FORM:kappa:eta lines -> summary per candidate
 //!   run:  NAME:ORDER:FORM:kappa:eta (or NAME:ORDER:twap) and/or replayed action
 //!         strings -> the same episode and step records as exec_diagnostics,
@@ -45,12 +46,42 @@ struct Args {
     /// Gas per pool touched, in X
     #[arg(long, default_value_t = 2.0)]
     gas: f64,
+    /// Market parameter KEY=VALUE, repeatable; keys in `set`
+    #[arg(long)]
+    set: Vec<String>,
 }
 
 struct Market {
     sigma: Option<HashMap<u64, f64>>,
     quantity: f64,
     gas: f64,
+    set: Vec<(String, f64)>,
+}
+
+/// `constant` switches to constant-fee pools at that fee. `a_all` multiplies
+/// the three dynamic-fee coefficients; `a_*` multiply one. `fees` multiplies
+/// the base fee and the three coefficients together.
+fn set(cfg: &mut EnvConfig, key: &str, v: f64) {
+    let d = &mut cfg.dynamic_fee;
+    match key {
+        "constant" => {
+            cfg.mode = MarketMode::ConstantDuopoly;
+            cfg.constant_fee = v;
+        }
+        "a_own" => d.a_own *= v,
+        "a_rival" => d.a_rival *= v,
+        "a_oracle" => d.a_oracle *= v,
+        "a_all" | "fees" => {
+            d.a_own *= v;
+            d.a_rival *= v;
+            d.a_oracle *= v;
+            if key == "fees" {
+                d.base_fee *= v;
+            }
+        }
+        "arb_speed" => cfg.arb.speed = v,
+        _ => panic!("unknown market parameter {key}"),
+    }
 }
 
 fn order_of(s: &str) -> AgentOrder {
@@ -68,6 +99,9 @@ fn env(seed: u64, order: AgentOrder, rule: CompletionRule, sig: &Market) -> Exec
     cfg.completion_rule = rule;
     cfg.order.quantity = sig.quantity;
     cfg.agent_gas_cost = sig.gas;
+    for (k, v) in &sig.set {
+        set(&mut cfg, k, *v);
+    }
     if let Some(m) = &sig.sigma {
         cfg.sigma = m[&seed];
     }
@@ -276,6 +310,14 @@ fn main() {
         sigma,
         quantity: a.quantity,
         gas: a.gas,
+        set: a
+            .set
+            .iter()
+            .map(|x| {
+                let (k, v) = x.split_once('=').expect("KEY=VALUE");
+                (k.to_string(), v.parse().unwrap())
+            })
+            .collect(),
     };
     match a.mode.as_str() {
         "tune" => tune(&a, &sig),
@@ -293,7 +335,40 @@ mod tests {
             sigma,
             quantity: 50.0,
             gas: 2.0,
+            set: vec![],
         }
+    }
+
+    fn with(set: &[(&str, f64)]) -> Market {
+        let mut m = market(None);
+        m.set = set.iter().map(|(k, v)| (k.to_string(), *v)).collect();
+        m
+    }
+
+    /// Dynamic fees with zero coefficients are the constant-fee market, and
+    /// multiplying by one changes nothing.
+    #[test]
+    fn market_parameters_nest() {
+        let run = |m: &Market, seed| {
+            let mut p = rule(&["CL", "0", "2209"]);
+            episode(seed, AgentOrder::After, m, |o, _| p.act(o))
+        };
+        let mut differs = false;
+        for seed in 30_000..30_040u64 {
+            let (z, c) = (
+                run(&with(&[("a_all", 0.0)]), seed),
+                run(&with(&[("constant", 0.003)]), seed),
+            );
+            assert_eq!((z.0.shortfall_bps, &z.2), (c.0.shortfall_bps, &c.2));
+            let b = run(&market(None), seed);
+            let one = run(
+                &with(&[("fees", 1.0), ("a_own", 1.0), ("arb_speed", 1.0)]),
+                seed,
+            );
+            assert_eq!((b.0.shortfall_bps, &b.2), (one.0.shortfall_bps, &one.2));
+            differs |= b.0.shortfall_bps != c.0.shortfall_bps;
+        }
+        assert!(differs);
     }
 
     /// With the same shocks, the first observation is identical whatever sigma
