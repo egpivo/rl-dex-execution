@@ -2,7 +2,7 @@
 
 This history was copied from the author's private development repository on 2026-12-30. Three files were left out of every commit, so all commit ids changed:
 
-- `research/task005b/results/bybit_rv_recomputed.csv`: daily values derived from paid quotes, whose redistribution terms are not confirmed. See [research/raw-data](../research/raw-data/README.md) for how to rebuild them.
+- `research/task005b/results/bybit_rv_recomputed.csv`: daily values derived from paid quotes, left out because the redistribution terms of the source data are not confirmed, not because of any problem with the results. See [research/raw-data](../research/raw-data/README.md) for how to rebuild them.
 - `PROJECT.md` and `research/quantpedia-2027.md`: internal planning notes.
 
 Order, dates, authors, and all other files are the same in every commit. Documents cite the new ids. Machine-written records (`results/environment.txt`, `results/manifest.json`) are unedited and hold the old ids; look them up here. Dates are those recorded by Git when the work was done.

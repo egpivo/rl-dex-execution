@@ -56,7 +56,7 @@ The download holds all trained networks (with the saved intermediate ones), the 
 | Daily volatilities and the on-chain fee note | Yes, after fetching the source data with the scripts in `research/raw-data`; the quotes are paid |
 | The remaining comparison with reference data in the paper's appendix | No. That analysis code is not in this repository |
 
-References to `amm-lab` and `research-kb` in the records are to the author's private repositories.
+References to `amm-lab` and `research-kb` in the records are to the author's private repositories. They document where the work came from; reproducing the released experiments does not require access to them.
 
 ## Layout
 
