@@ -26,6 +26,7 @@ Every block below has been inspected, unless marked reserved, and cannot confirm
 | 640,000-649,999 | Tasks 008, 009 and 010 tuning |
 | 650,000-659,999, 660,000-669,999, 670,000-679,999 | Tasks 008, 009, 010 evaluation |
 | 680,000-681,999 | Task 010 checkpoint check |
+| 690,000-699,999 / 700,000-709,999 | Task 011 tuning / evaluation, reversed fees |
 | 1,000,000-1,011,999 | Training paths |
 | 150,000-150,199, 170,000-170,199, 190,000-190,999, 200,000-357,999; training from 10,000,000 | **Reserved** for an unrun volatility study. Do not use |
 
