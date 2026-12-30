@@ -726,9 +726,19 @@ impl ExecEnv {
     /// Execute one step. Returns reward (normalized by order notional at
     /// arrival, so -1e-4 == 1 bps of shortfall) and done flag.
     pub fn step(&mut self, action: usize) -> StepResult {
-        assert!(!self.done, "episode finished; call reset()");
         let action = action.min(N_ACTIONS - 1);
-        let (name, mut fracs) = action_spec(action);
+        let (name, fracs) = action_spec(action);
+        self.advance(action, name, fracs)
+    }
+
+    /// A step with any fractions of remaining inventory, outside the action
+    /// set. Only for schedule benchmarks; `prev_action` is recorded as 0.
+    pub fn step_fracs(&mut self, fracs: [f64; 2]) -> StepResult {
+        self.advance(0, "fracs", fracs)
+    }
+
+    fn advance(&mut self, action: usize, name: &str, mut fracs: [f64; 2]) -> StepResult {
+        assert!(!self.done, "episode finished; call reset()");
         if self.cfg.n_live_pools() == 1 {
             // Monopoly: all volume routes to pool A.
             fracs = [fracs[0] + fracs[1], 0.0];

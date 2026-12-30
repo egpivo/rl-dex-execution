@@ -3,7 +3,7 @@
 //! These are the non-RL baselines. An RL agent plugs in through the same
 //! trait (or through the JSON bridge in `export_rl_env`).
 
-use crate::sim::env::{N_ACTIONS, Observation};
+use crate::sim::env::{N_ACTIONS, Observation, action_spec};
 use rand::Rng;
 use rand::SeedableRng;
 use rand::rngs::StdRng;
@@ -12,6 +12,10 @@ pub trait ExecutionPolicy {
     fn name(&self) -> &'static str;
     fn act(&mut self, obs: &Observation) -> usize;
     fn reset(&mut self) {}
+    /// Fractions of remaining inventory to buy in each pool.
+    fn fracs(&mut self, obs: &Observation) -> [f64; 2] {
+        action_spec(self.act(obs)).1
+    }
 }
 
 /// Liquidate as fast as the action set allows: 50% of remaining on the
@@ -55,6 +59,63 @@ impl ExecutionPolicy for TwapPolicy {
         let n_left = (self.horizon - obs.step).max(1) as f64;
         let frac = 1.0 / n_left;
         pick_size(frac, best_pool_is_a(obs))
+    }
+}
+
+/// TWAP with `slices` purchases, at steps floor(k * horizon / slices).
+///   G: the paper's TWAP on this clock: the smallest single-pool action that
+///      keeps pace, in the better-quoted pool. 50 slices is `TwapPolicy`.
+///   P, S, C: exactly equal slices, not limited to the action set. P buys in
+///      the better-quoted pool, S half in each, C whichever of pool A, pool B
+///      and the equal split has the lowest estimated cost including gas.
+pub struct SlicedTwap {
+    pub horizon: usize,
+    pub slices: usize,
+    pub route: char,
+}
+
+impl ExecutionPolicy for SlicedTwap {
+    fn name(&self) -> &'static str {
+        "sliced_twap"
+    }
+    fn act(&mut self, _: &Observation) -> usize {
+        unimplemented!("not in the action set; use fracs")
+    }
+    fn fracs(&mut self, obs: &Observation) -> [f64; 2] {
+        let due = |t: usize| (t * self.slices).div_ceil(self.horizon); // slices with step < t
+        let k = due(obs.step);
+        if due(obs.step + 1) == k || obs.remaining_inventory <= 0.0 {
+            return [0.0, 0.0];
+        }
+        let left = self.slices - k;
+        let a = best_pool_is_a(obs);
+        if self.route == 'G' {
+            return action_spec(pick_size(1.0 / left as f64, a)).1;
+        }
+        let f = if left == 1 {
+            1.0
+        } else {
+            (1.0 / (self.slices as f64 * obs.remaining_frac)).min(1.0)
+        };
+        let one = if a { [f, 0.0] } else { [0.0, f] };
+        let cost = |w: &[f64; 2]| {
+            (0..2)
+                .filter(|&i| w[i] > 0.0)
+                .map(|i| {
+                    pool_cost(obs, i == 0, w[i] * obs.remaining_inventory)
+                        .map_or(f64::INFINITY, |c| c + obs.gas_cost)
+                })
+                .sum::<f64>()
+        };
+        match self.route {
+            'P' => one,
+            'S' => [f / 2.0, f / 2.0],
+            'C' => [[f, 0.0], [0.0, f], [f / 2.0, f / 2.0]]
+                .into_iter()
+                .min_by(|x, y| cost(x).total_cmp(&cost(y)))
+                .unwrap(),
+            r => panic!("unknown route {r}"),
+        }
     }
 }
 

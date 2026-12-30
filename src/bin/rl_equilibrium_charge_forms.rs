@@ -1,5 +1,5 @@
 //! Task 005 driver. Rules are FORM:kappa:eta (see `sim::charge_forms`), CL:alpha:chi
-//! (see `sim::continuation`), plus `twap`. Order size and gas can be changed (Task 007),
+//! (see `sim::continuation`), SL:route:slices (`SlicedTwap`), plus `twap`. Order size and gas can be changed (Task 007),
 //! and so can the fee rule and arbitrage speed, with --set KEY=VALUE (Task 008).
 //!   tune: ORDER:FORM:kappa:eta lines -> summary per candidate
 //!   run:  NAME:ORDER:FORM:kappa:eta (or NAME:ORDER:twap) and/or replayed action
@@ -9,9 +9,10 @@
 use amm_lab::sim::charge_forms::{ChargedLookahead, Form};
 use amm_lab::sim::continuation::ContinuationLookahead;
 use amm_lab::sim::env::{
-    AgentOrder, CompletionRule, EnvConfig, EpisodeSummary, ExecEnv, MarketMode, Observation,
+    AgentOrder, CompletionRule, EnvConfig, EpisodeSummary, ExecEnv, MarketMode, N_ACTIONS,
+    Observation, action_spec,
 };
-use amm_lab::sim::execution_agent::{ExecutionPolicy, TwapPolicy};
+use amm_lab::sim::execution_agent::{ExecutionPolicy, SlicedTwap, TwapPolicy};
 use clap::Parser;
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, BufWriter, Write};
@@ -120,6 +121,13 @@ fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
     if f[0] == "twap" {
         return Box::new(TwapPolicy { horizon: 50 });
     }
+    if f[0] == "SL" {
+        return Box::new(SlicedTwap {
+            horizon: 50,
+            slices: f[2].parse().unwrap(),
+            route: f[1].parse().unwrap(),
+        });
+    }
     if f[0] == "CL" {
         return Box::new(ContinuationLookahead::new(
             f[1].parse().unwrap(),
@@ -151,8 +159,8 @@ fn tune(a: &Args, sig: &Market) {
                             let mut e = env(seed, order, CompletionRule::ForcedTerminal, sig);
                             let mut p = rule(&f[1..]);
                             while !e.is_done() {
-                                let act = p.act(&e.observe());
-                                e.step(act);
+                                let w = p.fracs(&e.observe());
+                                e.step_fracs(w);
                             }
                             expo += e
                                 .logs()
@@ -200,7 +208,7 @@ fn episode(
     seed: u64,
     order: AgentOrder,
     sig: &Market,
-    mut act: impl FnMut(&Observation, usize) -> usize,
+    mut act: impl FnMut(&Observation, usize) -> [f64; 2],
 ) -> (EpisodeSummary, EpisodeSummary, String, Vec<f32>) {
     let mut e = env(seed, order, CompletionRule::ForcedTerminal, sig);
     let mut s = env(seed, order, CompletionRule::Standard, sig);
@@ -208,9 +216,14 @@ fn episode(
     while !e.is_done() {
         let o = e.observe();
         let a = act(&o, t);
-        acts.push(char::from(b'0' + a as u8));
-        e.step(a);
-        s.step(a);
+        // 'x' marks a purchase outside the action set
+        acts.push(
+            (0..N_ACTIONS)
+                .find(|&i| action_spec(i).1 == a)
+                .map_or('x', |i| char::from(b'0' + i as u8)),
+        );
+        e.step_fracs(a);
+        s.step_fracs(a);
         let (l, m) = (e.logs().last().unwrap(), s.logs().last().unwrap());
         steps.extend(
             [
@@ -276,7 +289,9 @@ fn run(a: &Args, sig: &Market) {
             let seed = f[2].parse().unwrap();
             let b = f[3].as_bytes();
             assert_eq!(b.len(), 50);
-            let r = episode(seed, order_of(f[1]), sig, |_, t| (b[t] - b'0') as usize);
+            let r = episode(seed, order_of(f[1]), sig, |_, t| {
+                action_spec((b[t] - b'0') as usize).1
+            });
             emit(f[0], f[1], seed, r);
         }
     }
@@ -288,7 +303,7 @@ fn run(a: &Args, sig: &Market) {
                 f[0],
                 f[1],
                 seed,
-                episode(seed, order_of(f[1]), sig, |o, _| p.act(o)),
+                episode(seed, order_of(f[1]), sig, |o, _| p.fracs(o)),
             );
         }
     }
@@ -345,13 +360,38 @@ mod tests {
         m
     }
 
+    /// 50 slices on the action set is the paper's TWAP; equal slices are equal,
+    /// are counted right and complete the order without a forced purchase.
+    #[test]
+    fn sliced_twap() {
+        let m = market(None);
+        for seed in 30_000..30_020u64 {
+            let go = |r: &[&str]| {
+                let mut p = rule(r);
+                episode(seed, AgentOrder::After, &m, |o, _| p.fracs(o))
+            };
+            let (a, b) = (go(&["twap"]), go(&["SL", "G", "50"]));
+            assert_eq!((a.0.shortfall_bps, a.2), (b.0.shortfall_bps, b.2));
+            for n in [1usize, 3, 7, 25, 50] {
+                for route in ["P", "S", "C"] {
+                    let r = go(&["SL", route, &n.to_string()]);
+                    let q: Vec<f32> = r.3.chunks(12).map(|s| s[2] + s[3]).collect();
+                    let t: Vec<usize> = (0..50).filter(|&i| q[i] > 0.0).collect();
+                    assert_eq!(t, (0..n).map(|k| k * 50 / n).collect::<Vec<_>>());
+                    assert!(t.iter().all(|&i| (q[i] - 50.0 / n as f32).abs() < 1e-3));
+                    assert!((r.1.completion_rate - 1.0).abs() < 1e-9);
+                }
+            }
+        }
+    }
+
     /// Dynamic fees with zero coefficients are the constant-fee market, and
     /// multiplying by one changes nothing.
     #[test]
     fn market_parameters_nest() {
         let run = |m: &Market, seed| {
             let mut p = rule(&["CL", "0", "2209"]);
-            episode(seed, AgentOrder::After, m, |o, _| p.act(o))
+            episode(seed, AgentOrder::After, m, |o, _| p.fracs(o))
         };
         let mut differs = false;
         for seed in 30_000..30_040u64 {
