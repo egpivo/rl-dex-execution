@@ -1,0 +1,1158 @@
+{
+ "base": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 92.499752097
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 20,
+    "value": 86.472728284
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 102.9058910415
+   },
+   "free_J": {
+    "route": "P",
+    "n": 19,
+    "value": 99.466194662
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 102.548944312
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 86.295744494
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 112.6746686445
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 98.57819923699999
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 112.982565435
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 9,
+    "value": 84.082239154
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 122.08724395924999
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 96.33114432025
+   }
+  }
+ },
+ "const_5": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 23,
+    "value": 62.183275738
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 54.26893083
+   },
+   "same_J": {
+    "route": "G",
+    "n": 24,
+    "value": 71.8727930605
+   },
+   "free_J": {
+    "route": "C",
+    "n": 10,
+    "value": 66.74913378675001
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 66.34947032
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 11,
+    "value": 54.213267062
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 75.9920506765
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 66.88939279325
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 71.279766665
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 11,
+    "value": 54.120875039
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 81.88233046574999
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 67.0713625745
+   }
+  }
+ },
+ "const_30": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 23,
+    "value": 109.614952643
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 12,
+    "value": 101.732888112
+   },
+   "same_J": {
+    "route": "G",
+    "n": 24,
+    "value": 119.33030706900001
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 114.18358941775
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 113.836877786
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 11,
+    "value": 101.650201404
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 122.89847157475
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 114.26950935975
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 118.972929427
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 11,
+    "value": 101.591654916
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 128.3885761675
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 114.44989752699999
+   }
+  }
+ },
+ "const_100": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 23,
+    "value": 236.987841511
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 229.601892614
+   },
+   "same_J": {
+    "route": "G",
+    "n": 24,
+    "value": 246.53488220525
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 241.73264578225
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 241.622484691
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 229.502334451
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 250.54721508400002
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 241.74400189275002
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 247.281730398
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 11,
+    "value": 229.47224878
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 256.5271718735
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 241.8772193025
+   }
+  }
+ },
+ "a_all_half": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 102.024798828
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 25,
+    "value": 94.769107676
+   },
+   "same_J": {
+    "route": "G",
+    "n": 23,
+    "value": 112.03902005275
+   },
+   "free_J": {
+    "route": "P",
+    "n": 25,
+    "value": 108.12904636750001
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 106.490998518
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 93.206770521
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 116.0803426305
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 105.89899330349999
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 113.945058942
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 9,
+    "value": 90.577029408
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 123.96995806400001
+   },
+   "free_J": {
+    "route": "C",
+    "n": 8,
+    "value": 103.00775452575
+   }
+  }
+ },
+ "a_all_double": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 17,
+    "value": 89.707443999
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 17,
+    "value": 83.946591056
+   },
+   "same_J": {
+    "route": "G",
+    "n": 17,
+    "value": 100.08848980100001
+   },
+   "free_J": {
+    "route": "P",
+    "n": 17,
+    "value": 96.36373999875
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 17,
+    "value": 101.593650829
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 8,
+    "value": 90.261546336
+   },
+   "same_J": {
+    "route": "G",
+    "n": 17,
+    "value": 112.41282952674999
+   },
+   "free_J": {
+    "route": "C",
+    "n": 8,
+    "value": 102.22632097925
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 112.953466308
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 8,
+    "value": 88.925925526
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 121.88034639725001
+   },
+   "free_J": {
+    "route": "C",
+    "n": 8,
+    "value": 101.03668864775
+   }
+  }
+ },
+ "a_own_half": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 92.553726669
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 20,
+    "value": 86.525864391
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 102.96968915849999
+   },
+   "free_J": {
+    "route": "P",
+    "n": 19,
+    "value": 99.50125223125
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 102.58210288
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 86.321824212
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 112.68149180225001
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 98.61609780525
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 112.979593949
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 9,
+    "value": 84.09223973
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 122.09169053325
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 96.34328325975
+   }
+  }
+ },
+ "a_own_double": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 92.386445495
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 20,
+    "value": 86.375650139
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 102.78751732575
+   },
+   "free_J": {
+    "route": "P",
+    "n": 19,
+    "value": 99.34260045024999
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 102.513462256
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 86.258345901
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 112.64943822975
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 98.56842261074999
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 112.953367544
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 9,
+    "value": 84.083711792
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 122.0617379415
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 96.32384241425001
+   }
+  }
+ },
+ "a_rival_half": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 92.514239093
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 20,
+    "value": 86.488572712
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 102.92448472325
+   },
+   "free_J": {
+    "route": "P",
+    "n": 19,
+    "value": 99.4859409195
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 102.559327713
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 86.281098864
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 112.68906223675
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 98.56507277074999
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 112.977456873
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 9,
+    "value": 84.083507679
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 122.09207700975
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 96.3247242235
+   }
+  }
+ },
+ "a_rival_double": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 92.455237397
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 20,
+    "value": 86.432874134
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 102.8662255985
+   },
+   "free_J": {
+    "route": "P",
+    "n": 19,
+    "value": 99.40573329475001
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 102.538484469
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 86.321824212
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 112.65568853475
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 98.61609780525
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 112.981594166
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 9,
+    "value": 84.09223973
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 122.071378251
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 96.34328325975
+   }
+  }
+ },
+ "a_oracle_half": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 21,
+    "value": 101.921463506
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 25,
+    "value": 94.662866212
+   },
+   "same_J": {
+    "route": "G",
+    "n": 23,
+    "value": 111.94075955950001
+   },
+   "free_J": {
+    "route": "P",
+    "n": 25,
+    "value": 108.01300207700001
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 106.421923905
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 93.160239128
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 116.02299647225
+   },
+   "free_J": {
+    "route": "C",
+    "n": 9,
+    "value": 105.83962298899999
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 113.921227146
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 9,
+    "value": 90.517006999
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 123.93053990125
+   },
+   "free_J": {
+    "route": "C",
+    "n": 8,
+    "value": 102.94971633700001
+   }
+  }
+ },
+ "a_oracle_double": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 17,
+    "value": 89.784507086
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 17,
+    "value": 84.033970229
+   },
+   "same_J": {
+    "route": "G",
+    "n": 17,
+    "value": 100.15146547399999
+   },
+   "free_J": {
+    "route": "P",
+    "n": 17,
+    "value": 96.45952311475
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 17,
+    "value": 101.612779457
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 8,
+    "value": 90.233268751
+   },
+   "same_J": {
+    "route": "G",
+    "n": 17,
+    "value": 112.41708598400001
+   },
+   "free_J": {
+    "route": "C",
+    "n": 8,
+    "value": 102.1932513935
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 112.993053235
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 8,
+    "value": 88.895616457
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 121.91833202400001
+   },
+   "free_J": {
+    "route": "C",
+    "n": 8,
+    "value": 101.00584080275
+   }
+  }
+ },
+ "low_fees": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 60.165664953
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 25,
+    "value": 52.619575933
+   },
+   "same_J": {
+    "route": "G",
+    "n": 24,
+    "value": 69.90785859900001
+   },
+   "free_J": {
+    "route": "C",
+    "n": 11,
+    "value": 65.22981936574999
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 64.973400796
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 52.209900621
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 74.75076363699999
+   },
+   "free_J": {
+    "route": "C",
+    "n": 10,
+    "value": 64.90778761075
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 22,
+    "value": 70.575010791
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 10,
+    "value": 51.758119903
+   },
+   "same_J": {
+    "route": "G",
+    "n": 23,
+    "value": 81.19715075075
+   },
+   "free_J": {
+    "route": "C",
+    "n": 10,
+    "value": 64.65418375600001
+   }
+  }
+ },
+ "gas_0": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 25,
+    "value": 83.254344266
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 50,
+    "value": 75.182214707
+   },
+   "same_J": {
+    "route": "G",
+    "n": 25,
+    "value": 92.89060802125
+   },
+   "free_J": {
+    "route": "P",
+    "n": 40,
+    "value": 88.65216364075
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 90.885544462
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 17,
+    "value": 77.797122991
+   },
+   "same_J": {
+    "route": "G",
+    "n": 40,
+    "value": 99.14074005575
+   },
+   "free_J": {
+    "route": "C",
+    "n": 13,
+    "value": 90.68198859475
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 30,
+    "value": 100.183178853
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 13,
+    "value": 76.170668403
+   },
+   "same_J": {
+    "route": "G",
+    "n": 40,
+    "value": 109.1989171255
+   },
+   "free_J": {
+    "route": "C",
+    "n": 13,
+    "value": 89.11318804449999
+   }
+  }
+ },
+ "gas_10": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 15,
+    "value": 121.756717274
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 13,
+    "value": 111.203076014
+   },
+   "same_J": {
+    "route": "G",
+    "n": 15,
+    "value": 132.80886499175
+   },
+   "free_J": {
+    "route": "C",
+    "n": 12,
+    "value": 123.741093122
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 15,
+    "value": 132.463574363
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 7,
+    "value": 110.370088366
+   },
+   "same_J": {
+    "route": "G",
+    "n": 15,
+    "value": 143.80616920174998
+   },
+   "free_J": {
+    "route": "C",
+    "n": 6,
+    "value": 121.91173712425001
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 15,
+    "value": 143.705523219
+   },
+   "free_mean": {
+    "route": "C",
+    "n": 6,
+    "value": 107.209484585
+   },
+   "same_J": {
+    "route": "G",
+    "n": 15,
+    "value": 155.13979087
+   },
+   "free_J": {
+    "route": "C",
+    "n": 6,
+    "value": 118.538518243
+   }
+  }
+ },
+ "arb_0.2": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 128.678074286
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 25,
+    "value": 119.400974684
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 142.0077050065
+   },
+   "free_J": {
+    "route": "P",
+    "n": 25,
+    "value": 133.94082085225
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 140.892013062
+   },
+   "free_mean": {
+    "route": "S",
+    "n": 6,
+    "value": 126.007281053
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 154.613972704
+   },
+   "free_J": {
+    "route": "S",
+    "n": 6,
+    "value": 140.026373192
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 152.381799135
+   },
+   "free_mean": {
+    "route": "S",
+    "n": 6,
+    "value": 125.847810175
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 166.352097427
+   },
+   "free_J": {
+    "route": "S",
+    "n": 6,
+    "value": 139.95970641075002
+   }
+  }
+ },
+ "arb_0.5": {
+  "before": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 101.830497966
+   },
+   "free_mean": {
+    "route": "P",
+    "n": 25,
+    "value": 94.616180607
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 112.237707201
+   },
+   "free_J": {
+    "route": "P",
+    "n": 25,
+    "value": 107.86935128375
+   }
+  },
+  "random": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 112.570167585
+   },
+   "free_mean": {
+    "route": "S",
+    "n": 9,
+    "value": 100.983222089
+   },
+   "same_J": {
+    "route": "G",
+    "n": 20,
+    "value": 123.45828118899999
+   },
+   "free_J": {
+    "route": "S",
+    "n": 8,
+    "value": 113.37394914225
+   }
+  },
+  "after": {
+   "same_mean": {
+    "route": "G",
+    "n": 20,
+    "value": 122.902347374
+   },
+   "free_mean": {
+    "route": "S",
+    "n": 9,
+    "value": 99.972411571
+   },
+   "same_J": {
+    "route": "G",
+    "n": 30,
+    "value": 133.07158970825
+   },
+   "free_J": {
+    "route": "S",
+    "n": 9,
+    "value": 112.46509635599999
+   }
+  }
+ }
+}

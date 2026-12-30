@@ -68,6 +68,7 @@ impl ExecutionPolicy for TwapPolicy {
 ///   P, S, C: exactly equal slices, not limited to the action set. P buys in
 ///      the better-quoted pool, S half in each, C whichever of pool A, pool B
 ///      and the equal split has the lowest estimated cost including gas.
+///   O: as C, with the cost-minimizing split in place of the equal one.
 pub struct SlicedTwap {
     pub horizon: usize,
     pub slices: usize,
@@ -110,12 +111,91 @@ impl ExecutionPolicy for SlicedTwap {
         match self.route {
             'P' => one,
             'S' => [f / 2.0, f / 2.0],
+            'O' => {
+                let r = obs.remaining_inventory;
+                best_route(obs, f * r).1.map(|q| q / r)
+            }
             'C' => [[f, 0.0], [0.0, f], [f / 2.0, f / 2.0]]
                 .into_iter()
                 .min_by(|x, y| cost(x).total_cmp(&cost(y)))
                 .unwrap(),
             r => panic!("unknown route {r}"),
         }
+    }
+}
+
+/// Cheapest way to buy `x` now, by estimated cost including gas: pool A,
+/// pool B, or both with equal marginal cost. Returns (cost, quantities).
+pub(crate) fn best_route(obs: &Observation, x: f64) -> (f64, [f64; 2]) {
+    let y = [obs.pool_a_inventory_y, obs.pool_b_inventory_y];
+    let root = [
+        (obs.pool_a_mid / (1.0 - obs.pool_a_fee_buy)).sqrt(),
+        (obs.pool_b_mid / (1.0 - obs.pool_b_fee_buy)).sqrt(),
+    ];
+    // marginal cost p y^2 / (y - q)^2 = m^2 in both pools
+    let m = (y[0] * root[0] + y[1] * root[1]) / (y[0] + y[1] - x);
+    let qa = y[0] * (1.0 - root[0] / m);
+    let cost = |w: &[f64; 2]| {
+        (0..2)
+            .filter(|&i| w[i] > 0.0)
+            .map(|i| pool_cost(obs, i == 0, w[i]).map_or(f64::INFINITY, |c| c + obs.gas_cost))
+            .sum::<f64>()
+    };
+    let mut best = (f64::INFINITY, [0.0, 0.0]);
+    for w in [[x, 0.0], [0.0, x], [qa, x - qa]] {
+        if w[0] >= 0.0 && w[1] >= 0.0 {
+            let c = cost(&w);
+            if c < best.0 {
+                best = (c, w);
+            }
+        }
+    }
+    best
+}
+
+/// The one-step rules without the action set: any purchase in steps of 1% of
+/// the order, or all that is left, routed by `best_route`. The charge on the
+/// remaining share x is (chi/1e4) Q S x^2 / l (quadratic urgency) or
+/// kappa * 0.02 Q S x / l (the published lookahead).
+pub struct FreeLookahead {
+    pub horizon: usize,
+    pub kappa: f64,
+    pub chi: f64,
+}
+
+impl ExecutionPolicy for FreeLookahead {
+    fn name(&self) -> &'static str {
+        "free_lookahead"
+    }
+    fn act(&mut self, _: &Observation) -> usize {
+        unimplemented!("not in the action set; use fracs")
+    }
+    fn fracs(&mut self, obs: &Observation) -> [f64; 2] {
+        let r = obs.remaining_inventory;
+        if r <= 1e-9 {
+            return [0.0, 0.0];
+        }
+        let l = self.horizon - obs.step - 1;
+        if l == 0 {
+            return best_route(obs, r).1.map(|q| q / r);
+        }
+        let (q, s) = (r / obs.remaining_frac, obs.oracle_price);
+        let charge = |x: f64| q * s * x * (self.kappa * 0.02 + self.chi / 1e4 * x) / l as f64;
+        let mut best = (charge(obs.remaining_frac), [0.0, 0.0]);
+        let mut k = 1;
+        loop {
+            let share = (k as f64 / 100.0).min(obs.remaining_frac);
+            let (c, w) = best_route(obs, share * q);
+            let v = c - share * q * s + charge(obs.remaining_frac - share);
+            if v < best.0 {
+                best = (v, w);
+            }
+            if share >= obs.remaining_frac {
+                break;
+            }
+            k += 1;
+        }
+        best.1.map(|w| w / r)
     }
 }
 
@@ -295,5 +375,37 @@ impl ExecutionPolicy for RandomPolicy {
     }
     fn reset(&mut self) {
         self.rng = StdRng::seed_from_u64(self.seed);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::sim::env::{EnvConfig, ExecEnv, MarketMode};
+
+    /// The closed-form split is as cheap as the best of a fine grid.
+    #[test]
+    fn best_route_matches_a_grid() {
+        for seed in 0..20 {
+            let mut e = ExecEnv::new(EnvConfig::baseline(MarketMode::DynamicDuopoly, seed));
+            while !e.is_done() {
+                let o = e.observe();
+                for x in [0.5, 5.0, 40.0] {
+                    let (c, w) = best_route(&o, x);
+                    assert!((w[0] + w[1] - x).abs() < 1e-9);
+                    let g = (0..=1000)
+                        .map(|i| [x * i as f64 / 1000.0, x * (1000 - i) as f64 / 1000.0])
+                        .map(|q| {
+                            (0..2)
+                                .filter(|&i| q[i] > 0.0)
+                                .map(|i| pool_cost(&o, i == 0, q[i]).unwrap() + o.gas_cost)
+                                .sum::<f64>()
+                        })
+                        .fold(f64::INFINITY, f64::min);
+                    assert!(c <= g + 1e-9 && c >= g - 0.01, "{c} {g}");
+                }
+                e.step(if e.logs().len() % 7 == 0 { 3 } else { 0 });
+            }
+        }
     }
 }

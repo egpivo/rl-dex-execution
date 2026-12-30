@@ -25,3 +25,12 @@ Gain = benchmark minus quadratic urgency; positive favours quadratic urgency.
 - Secondary: gain over G; CVaR95; cost components; the linear lookahead and the networks against the free sliced TWAP at baseline.
 
 Whatever the sign, the result goes into the paper next to the comparison with the paper's TWAP. Bootstrap, checks and independent recomputation as in Task 008; for the networks, a rule is better or worse only if the path interval and the t interval over five training runs both exclude 0.
+
+## Extension, made after the first tuning pass and before evaluation
+
+On the tuning paths the free sliced TWAP cost far less than any policy limited to the action set, including the quadratic-urgency rule (agent-last mean about 84 against 103 bps). The action set has no small purchase split across both pools: its only split buys half of what is left. So the comparison above mixes two differences, the schedule and the sizes allowed. To separate them, before evaluation:
+
+- **Free-size rules** (`FreeLookahead`): quadratic urgency and the linear lookahead, same charges, but choosing any purchase in steps of 1% of the order and the cheapest route (pool A, pool B, or the split with equal marginal cost). One coefficient each, 70 values, the Task 008 grids. At the last step they buy what is left. An optimum at the top of a grid is recorded and the grid extended before evaluation.
+- **Route O** for the sliced TWAP: as C with the same cost-minimizing split. Free TWAP is now tuned over four routes, 112 candidates.
+
+All tuned on 640,000-649,999 at baseline (frozen) and in each market (retuned). Added **primary** comparison: free-size quadratic urgency against the free sliced TWAP and the free-size linear lookahead, same criteria, markets and reading rule. The original primary comparison stays. The networks stay limited to the action set; no network with other actions exists.

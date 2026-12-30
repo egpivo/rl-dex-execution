@@ -1,5 +1,5 @@
 //! Task 005 driver. Rules are FORM:kappa:eta (see `sim::charge_forms`), CL:alpha:chi
-//! (see `sim::continuation`), SL:route:slices (`SlicedTwap`), plus `twap`. Order size and gas can be changed (Task 007),
+//! (see `sim::continuation`), SL:route:slices (`SlicedTwap`), FL:kappa:chi (`FreeLookahead`), plus `twap`. Order size and gas can be changed (Task 007),
 //! and so can the fee rule and arbitrage speed, with --set KEY=VALUE (Task 008).
 //!   tune: ORDER:FORM:kappa:eta lines -> summary per candidate
 //!   run:  NAME:ORDER:FORM:kappa:eta (or NAME:ORDER:twap) and/or replayed action
@@ -12,7 +12,7 @@ use amm_lab::sim::env::{
     AgentOrder, CompletionRule, EnvConfig, EpisodeSummary, ExecEnv, MarketMode, N_ACTIONS,
     Observation, action_spec,
 };
-use amm_lab::sim::execution_agent::{ExecutionPolicy, SlicedTwap, TwapPolicy};
+use amm_lab::sim::execution_agent::{ExecutionPolicy, FreeLookahead, SlicedTwap, TwapPolicy};
 use clap::Parser;
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, BufWriter, Write};
@@ -120,6 +120,13 @@ fn lines(p: &str) -> Vec<String> {
 fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
     if f[0] == "twap" {
         return Box::new(TwapPolicy { horizon: 50 });
+    }
+    if f[0] == "FL" {
+        return Box::new(FreeLookahead {
+            horizon: 50,
+            kappa: f[1].parse().unwrap(),
+            chi: f[2].parse().unwrap(),
+        });
     }
     if f[0] == "SL" {
         return Box::new(SlicedTwap {
@@ -373,7 +380,7 @@ mod tests {
             let (a, b) = (go(&["twap"]), go(&["SL", "G", "50"]));
             assert_eq!((a.0.shortfall_bps, a.2), (b.0.shortfall_bps, b.2));
             for n in [1usize, 3, 7, 25, 50] {
-                for route in ["P", "S", "C"] {
+                for route in ["P", "S", "C", "O"] {
                     let r = go(&["SL", route, &n.to_string()]);
                     let q: Vec<f32> = r.3.chunks(12).map(|s| s[2] + s[3]).collect();
                     let t: Vec<usize> = (0..50).filter(|&i| q[i] > 0.0).collect();
@@ -382,6 +389,32 @@ mod tests {
                     assert!((r.1.completion_rate - 1.0).abs() < 1e-9);
                 }
             }
+        }
+    }
+
+    /// Free-size rules complete the order, buy in steps of 1%, and at a high
+    /// charge buy everything at once.
+    #[test]
+    fn free_lookahead() {
+        let m = market(None);
+        for seed in 30_000..30_020u64 {
+            let go = |r: &[&str]| {
+                let mut p = rule(r);
+                episode(seed, AgentOrder::After, &m, |o, _| p.fracs(o))
+            };
+            let bought = |r: &[&str]| -> Vec<f32> {
+                let e = go(r);
+                assert!((e.1.completion_rate - 1.0).abs() < 1e-9);
+                e.3.chunks(12).map(|s| s[2] + s[3]).collect()
+            };
+            assert!((bought(&["FL", "0", "1e7"])[0] - 50.0).abs() < 1e-3);
+            let q = bought(&["FL", "0", "1000"]);
+            assert!(
+                q[..49]
+                    .iter()
+                    .all(|x| (x / 0.5 - (x / 0.5).round()).abs() < 1e-3)
+            );
+            assert!(q.iter().filter(|x| **x > 0.0).count() > 3);
         }
     }
 
