@@ -39,7 +39,7 @@ So the advantage over linear urgency does not depend on the direction of the fee
 | -2 | randomized | -1.3 [-1.6, -1.1] | -5.6 [-6.1, -5.0] | +32.0 [+31.3, +32.7] | +29.3 [+27.9, +30.7] |
 | -2 | agent last | -2.9 [-3.1, -2.7] | -8.3 [-8.8, -7.8] | +7.4 [+7.1, +7.7] | +23.2 [+22.4, +23.9] |
 
-Quadratic urgency has the higher CVaR95 than linear urgency in five of nine cells. Against TWAP it is lower in seven and unresolved in two.
+At -2, quadratic urgency also has the higher J_0.25 than linear urgency in all three orderings, although both were tuned for it. It has the higher CVaR95 than linear urgency in five of nine cells. Against TWAP it is lower in seven and unresolved in two.
 
 ## Free trade sizes
 
@@ -56,6 +56,8 @@ Quadratic urgency has the higher CVaR95 than linear urgency in five of nine cell
 | -2 | agent last | -0.9 [-1.5, -0.2] | +0.2 [+0.1, +0.4] | +16.3 [+15.2, +17.4] |
 
 On the mean, free-size quadratic urgency beats equal slices in three of nine cells, loses in four, and is unresolved in two. Its lower CVaR95 than equal slices, found in all 51 cells of Task 009, holds in **eight of nine** here.
+
+Free-size linear urgency has the lower mean in three of nine cells, by 5.3 to 17.1. With both tuned for J_0.25, it has the lower CVaR95 in eight of nine.
 
 ## Baseline coefficients, not retuned
 
@@ -88,8 +90,12 @@ Coefficients tuned under the paper's fees do not carry over reliably: they lose 
 | -2 | agent last | 189.9 | 3.59e+04 | 1.726 | 114.4 |
 
 - Mean cost rises with the size of the multiplier for every tuned eight-action policy.
-- At baseline the mean-tuned chi is 1,381 to 2,209. At -1 it is 5,336 to 5,870. At -2 it is above 22,000 in two orderings and 190 in the third, where both urgency rules make only three to four purchases on average. The relation in the paper for the size of chi was derived without responsive fees and was not tested here.
+- At baseline the mean-tuned chi is 1,381 to 2,209. At -1 it is 5,336 to 5,870. At -2 it is above 22,000 in two orderings and 190 in the third, where both urgency rules make only three to four purchases on average. In that cell much of the order is left to forced completion at the deadline: 55% on average for quadratic urgency, 37% for linear urgency, and 1% for tuned TWAP. In the other eight cells quadratic urgency leaves at most 3%. The lost comparison is therefore mostly between two rules that wait until the deadline. The relation in the paper for the size of chi was derived without responsive fees and was not tested here.
 - Fees at -2 are strong: a 1% price gap moves the fee by about 100 bps before clipping. This cell is a stress test, not an estimate of any venue.
+
+## Reported elsewhere
+
+Cost components and free-size J_0.25 are in `results/analysis.json` and are not tabulated here. So are the frozen lookahead and the every-step TWAP; quadratic urgency tuned for the mean has the lower mean than both in all nine cells.
 
 ## Failures and incomplete cells
 
@@ -98,7 +104,7 @@ Coefficients tuned under the paper's fees do not carry over reliably: they lose 
 
 ## Departure from the protocol
 
-The protocol says the selection is committed before evaluation. A failed file copy meant that commit did not happen, and the evaluation started anyway. The selection was written at 17:19:13, its hash was recorded at 17:19:47 when the evaluation started, and the first results were written at 17:20:19 (Taipei time). Afterwards the hash still matched, and rerunning the selection on the tuning files gave identical files. The selection and results were therefore committed together. Protocol and code were committed before any run (`7517edc`).
+The protocol says the selection is committed before evaluation. A failed file copy meant that commit did not happen, and the evaluation started anyway. The selection was written at 17:19:13, its hash was recorded at 17:19:47 when the evaluation started, and the first results were written at 17:20:19 (Taipei time). Afterwards the hash still matched, and rerunning the selection on the tuning files gave identical files. The selection and results were therefore committed together. Protocol and code were committed before any run (`7517edc`). The `REVISION_PLAN.md` that the protocol cites is a private planning note; the reading rule it fixed is stated in full in the protocol.
 
 ## Checks
 
