@@ -1,6 +1,6 @@
 # Task 010 protocol: networks that can split small purchases
 
-**Status: proposed. No network of this design has been trained beyond a 500-episode speed test, whose files were deleted. Training needs the owner's approval.**
+**Status: approved by the owner on 2026-12-30, before any training. The owner left the choice of machine open; see Compute.** Only 500-episode speed tests existed before this, and their files were deleted.
 
 ## Question
 
@@ -51,7 +51,7 @@ Whatever the result, the 13.3 bps comparison on the reserved block stays as it i
 
 ## Compute, measured
 
-instai (i5-14600KF, 20 threads), everything under `~/.local/rl-dex`, CPU only. With 14 runs in parallel, 500 episodes took 23 s including validation, so 12,000 episodes should take about 10 minutes.
+Training and evaluation run on deepfrk (Apple M1 Ultra, 20 cores, 64 GB), CPU only, under `~/rl-dex-task010`. With 15 runs in parallel, 500 episodes took 18 s there, against 23 s with 14 runs on instai (i5-14600KF). deepfrk is also the dedicated compute host, and the ARM architecture and torch version (2.5.1) are those of the existing networks from Task 002.
 
 | Step | Time |
 |---|---|
@@ -60,7 +60,7 @@ instai (i5-14600KF, 20 threads), everything under `~/.local/rl-dex`, CPU only. W
 | Rule tuning and evaluation | about 5 min |
 | Total | about 40 min |
 
-The machine is a shared desktop with 17 GB of free memory. Runs use low priority and only my own process ids are ever stopped. If the first batch is not done in 25 minutes, the owner is told before the second starts.
+Runs use low priority, and only process ids started here are ever stopped. If the first batch is not done in 25 minutes, the owner is told before the second starts.
 
 ## Checks
 
@@ -68,4 +68,4 @@ Replay of network actions in the rule driver must reproduce the bridge's shortfa
 
 ## Limits
 
-One learner and one architecture; training paths common to all runs; one market, order size and volatility. New networks are trained on x86 and the existing ones on ARM, so the same seed does not give the same initial training path across sets.
+One learner and one architecture; training paths common to all runs; one market, order size and volatility.
