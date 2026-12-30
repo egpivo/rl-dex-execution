@@ -23,7 +23,7 @@ Dynamic fees add to it: after retuning, the gain is 2.4 to 4.9 bps larger at bas
 
 5. **Which settings matter.** The own-imbalance and rival coefficients do not matter at x0.5 or x2 (changes of 0.1 bp). The oracle coefficient does: doubling it raises the mean gain over TWAP to 29 to 35, halving it lowers it to 16 to 21. Gas of 10 X raises the gain over TWAP to 75 to 80 almost mechanically. Slow arbitrage (0.2) raises it to 45 to 71.
 
-6. **When the frozen coefficient is good enough.** Mean regret against retuning is at most 1.5 bps in 45 of 51 cells. It fails at constant 100 bps (2.2 to 9.2) and arbitrage speed 0.2 (5.2 to 25.6; agent-last worst), and is 2.5 at speed 0.5, agent-last.
+6. **When the frozen coefficient is good enough.** Mean regret against retuning is at most 1.5 bps in 44 of 51 cells. It fails at constant 100 bps (2.2 to 9.2) and arbitrage speed 0.2 (5.2 to 25.6; agent-last worst), and is 2.5 at speed 0.5, agent-last.
 
 7. **One reversal against the published lookahead** (kappa 16): arbitrage speed 0.2, agent-last, mean, frozen: 2.1 bps worse. It is the regret in item 6; the retuned rule is ahead.
 
