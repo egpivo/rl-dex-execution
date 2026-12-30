@@ -3,7 +3,7 @@
  "protocol_commit": "557ab93347868cfbc15b2e20017e9e95c88c6606",
  "grid_extension_commit": "b6127ff4afc45c46e7c5190818f578380d6c5636",
  "selection_commit": "df82b161660d904d8047d10491b52be3b98c3c89",
- "host": "deepfrk (Apple M1 Ultra, CPU only)",
+ "host": "Apple M1 Ultra, CPU only",
  "evaluations_run": 1,
  "cold_archive_id": "2026-12-29-task005-mechanism-volatility",
  "environment": [

@@ -1,4 +1,4 @@
-# deepfrk, from the repository root, PY and FROZEN_DIR set: bash run.sh tune|eval RUNDIR (eval only after selection is committed)
+# Usage, from the repository root, PY and FROZEN_DIR set: bash run.sh tune|eval RUNDIR (eval only after selection is committed)
 set -e
 R=$2; B=target/release/rl_equilibrium_charge_forms; T=research/task009
 export B R

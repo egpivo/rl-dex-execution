@@ -32,4 +32,4 @@ A network trained with split purchases of free or finer sizes. Without it the pa
 
 ## Checks
 
-Cost components add to shortfall within 2e-9 bps on 13.4 million episodes; every order completes; replayed network actions reproduce the bridge's shortfall within 1e-9; a separate program recomputed 18,657 numbers and none differed. Unit tests: 50 slices in the action set is the paper's TWAP; the split matches a fine grid search; free-size purchases are multiples of 1% and complete the order. Raw data: deepfrk `~/rl-dex-task009/r`, hashes in `results/data.sha256`; not yet in the cold archive.
+Cost components add to shortfall within 2e-9 bps on 13.4 million episodes; every order completes; replayed network actions reproduce the bridge's shortfall within 1e-9; a separate program recomputed 18,657 numbers and none differed. Unit tests: 50 slices in the action set is the paper's TWAP; the split matches a fine grid search; free-size purchases are multiples of 1% and complete the order. The raw episode files are not distributed; hashes in `results/data.sha256`.

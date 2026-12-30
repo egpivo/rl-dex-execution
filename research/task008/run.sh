@@ -1,4 +1,4 @@
-# deepfrk, from the repository root, PY set: bash run.sh tune|eval RUNDIR (eval only after selection is committed)
+# Usage, from the repository root, PY set: bash run.sh tune|eval RUNDIR (eval only after selection is committed)
 set -e
 R=$2; B=target/release/rl_equilibrium_charge_forms; T=research/task008/tune.py
 if [ $1 = tune ]; then

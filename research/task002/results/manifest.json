@@ -2,7 +2,7 @@
  "task": "002",
  "source_commit": "babb6909b600bf7fbb12c9073010f796c24fb41a",
  "plan_commit": "e8156045a5ffedb29917279c51a0a32eadf0f3a2",
- "host": "deepfrk (Apple M1 Ultra, CPU only)",
+ "host": "Apple M1 Ultra, CPU only",
  "started_utc": "2026-12-29T11:33:45Z",
  "environment": [
   "Python 3.10.13",

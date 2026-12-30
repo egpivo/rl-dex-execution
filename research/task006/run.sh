@@ -1,4 +1,4 @@
-# deepfrk: bash run.sh RUNDIR (from the repository root; FROZEN_DIR and PY set)
+# Usage: bash run.sh RUNDIR (from the repository root; FROZEN_DIR and PY set)
 set -e
 R=$1; B=target/release/rl_equilibrium_charge_forms
 test ! -e $R/S0_episodes.csv

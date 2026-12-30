@@ -14,7 +14,7 @@ Task 009 found that the eight actions cost more than any difference between poli
 | split | the eight, plus 10% and 25% of what is left, half in each pool (10) | smallest change that allows a small split |
 | sizes | 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 50, 100% of the order, or all that is left if less, by the cheapest estimated route (15) | nearly the freedom of the free-size rules. Routing is given, not learned |
 
-Everything else is unchanged: observation, reward, two hidden layers of 64, optimizer, exploration, replay, 12,000 episodes, training paths 1,000,000-1,011,999, terminal penalty in training. The training script is the original file, unmodified; only the simulator's action set differs. The last feature is still the previous action divided by the number of actions. On the original set the new code gives a network identical, bit for bit, to the unmodified script (500-episode test on instai).
+Everything else is unchanged: observation, reward, two hidden layers of 64, optimizer, exploration, replay, 12,000 episodes, training paths 1,000,000-1,011,999, terminal penalty in training. The training script is the original file, unmodified; only the simulator's action set differs. The last feature is still the previous action divided by the number of actions. On the original set the new code gives a network identical, bit for bit, to the unmodified script (500-episode test on an x86 Linux host).
 
 **Runs:** 2 sets x 3 orderings x framework seeds 11, 13, 17, 19, 23 = 30. Every run is kept and reported. No run is repeated, extended or tuned because of its result. A run that crashes for a technical reason is restarted with the same seed and logged.
 
@@ -51,7 +51,7 @@ Whatever the result, the 13.3 bps comparison on the reserved block stays as it i
 
 ## Compute, measured
 
-Training and evaluation run on deepfrk (Apple M1 Ultra, 20 cores, 64 GB), CPU only, under `~/rl-dex-task010`. With 15 runs in parallel, 500 episodes took 18 s there, against 23 s with 14 runs on instai (i5-14600KF). deepfrk is also the dedicated compute host, and the ARM architecture and torch version (2.5.1) are those of the existing networks from Task 002.
+Training and evaluation run on one host (Apple M1 Ultra, 20 cores, 64 GB), CPU only. With 15 runs in parallel, 500 episodes took 18 s there, against 23 s with 14 runs on an i5-14600KF. The ARM architecture and torch version (2.5.1) are those of the existing networks from Task 002.
 
 | Step | Time |
 |---|---|

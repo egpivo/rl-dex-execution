@@ -43,4 +43,4 @@ No selection of a best run, no change to objective or network, no use of the pub
 
 ## Compute estimate (recorded before launch)
 
-deepfrk, Apple M1 Ultra, 20 cores, CPU only. Each training run is single-threaded and previously took 10-17 minutes of wall time; ten run in parallel. Evaluation is 18 networks x 10,000 paths, about 90 core-minutes over 10 processes. Expected total: well under one hour. Before launch, a 40-path development smoke test gave byte-identical action, episode and step files on this host and on the laptop.
+Apple M1 Ultra, 20 cores, CPU only. Each training run is single-threaded and previously took 10-17 minutes of wall time; ten run in parallel. Evaluation is 18 networks x 10,000 paths, about 90 core-minutes over 10 processes. Expected total: well under one hour. Before launch, a 40-path development smoke test gave byte-identical action, episode and step files on this host and on the laptop.

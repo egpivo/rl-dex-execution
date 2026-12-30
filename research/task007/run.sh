@@ -1,4 +1,4 @@
-# deepfrk: bash run.sh RUNDIR E1.csv, from the repository root, PY and FROZEN_DIR set, after selection is committed
+# Usage: bash run.sh RUNDIR E1.csv, from the repository root, PY and FROZEN_DIR set, after selection is committed
 set -e
 R=$1; B=target/release/rl_equilibrium_charge_forms
 test ! -e $R/S1_actions.csv

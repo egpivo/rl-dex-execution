@@ -1,4 +1,4 @@
-# deepfrk, from the repository root, PY and FROZEN_DIR set: bash run.sh select|eval RUNDIR (eval only after the selection is committed)
+# Usage, from the repository root, PY and FROZEN_DIR set: bash run.sh select|eval RUNDIR (eval only after the selection is committed)
 set -e
 R=$2; B=target/release/rl_equilibrium_charge_forms; T=research/task010; export OMP_NUM_THREADS=1
 if [ $1 = select ]; then

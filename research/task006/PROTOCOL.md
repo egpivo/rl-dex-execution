@@ -1,6 +1,6 @@
 # Task 006 protocol: frozen networks against the best one-step rule
 
-Authorized by the owner on 2026-12-29 as step 1 of the Task 005 decision memo. Written before any path in 560,000-569,999 was simulated. No training, no tuning.
+Authorized by the owner on 2026-12-29 as the follow-up to Tasks 005A and 005B. Written before any path in 560,000-569,999 was simulated. No training, no tuning.
 
 - **Policies.** 18 frozen networks (`../task003/checkpoints.sha256`). The best Task 005A form, quadratic inventory over remaining time (QI), with the parameters frozen in `../task005a/results/selection.json`, in its J_0.25-tuned and mean-tuned versions. References: published lookahead, Task 003 inventory-aware rule, TWAP.
 - **Paths.** 560,000-569,999, shared by all policies and by both scenarios: S0 (volatility 0.5) and S1 (0.677664528, constant). All three orderings. Forced completion.

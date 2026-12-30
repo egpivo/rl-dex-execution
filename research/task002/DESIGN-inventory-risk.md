@@ -51,7 +51,7 @@ A DQN with a risk term should face a rule with one. **Risk-aware lookahead**: ad
 
 ## Plan and compute
 
-| Step | Runs | Time on deepfrk |
+| Step | Runs | Time on the M1 Ultra host |
 |---|---|---|
 | 0. Risk-aware lookahead on validation paths | no training | minutes |
 | 1. Forced-rule DQN, eta = 0, agent-last | 5 | about 10 min |

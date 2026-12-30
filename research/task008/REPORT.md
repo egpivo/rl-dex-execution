@@ -46,4 +46,4 @@ One group moves at a time. The networks were not run, so nothing here says what 
 
 ## Checks
 
-Cost components add to shortfall within 2e-9 bps on 5.1 million episodes; every order completes; a separate program using influence functions instead of the bootstrap compared 6,804 numbers and none differed. Constant 30 bps equals the dynamic rule with zero coefficients in a unit test. One tuning grid was extended before evaluation (see the protocol). Raw data (17 episode files): deepfrk `~/rl-dex-task008/r`, hashes in `results/data.sha256`; not yet in the cold archive.
+Cost components add to shortfall within 2e-9 bps on 5.1 million episodes; every order completes; a separate program using influence functions instead of the bootstrap compared 6,804 numbers and none differed. Constant 30 bps equals the dynamic rule with zero coefficients in a unit test. One tuning grid was extended before evaluation (see the protocol). The 17 raw episode files are not distributed; hashes in `results/data.sha256`.

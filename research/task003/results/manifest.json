@@ -2,7 +2,7 @@
  "task": "003",
  "protocol_and_source_commit": "d55b68d766416cc583d3844c9db848b11fb84fd8",
  "selection_commit": "9a283da96a49fcd0d424fd5b665b2c435256bfa8",
- "host": "deepfrk (Apple M1 Ultra, CPU only)",
+ "host": "Apple M1 Ultra, CPU only",
  "environment": [
   "2026-12-29T12:27:29Z",
   "d55b68d766416cc583d3844c9db848b11fb84fd8",

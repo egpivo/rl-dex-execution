@@ -1,37 +1,73 @@
 # rl-dex-execution
 
-Research code for the next stage of *Reinforcement Learning for Execution under Dynamic Fees in a Closed-Loop DEX Simulator* ([arXiv:2607.10960](https://arxiv.org/abs/2607.10960)).
+Code and results for *Inventory-Based Execution and Reinforcement Learning in Automated Market Makers* by Wen-Ting Wang ([arXiv:2607.10960](https://arxiv.org/abs/2607.10960); version 1 was titled *Reinforcement Learning for Execution under Dynamic Fees in a Closed-Loop DEX Simulator*).
 
-**State:** the original simulator, policies and training code, plus a baseline audit. There are no new methods or models yet.
+A trader buys a fixed quantity from two competing automated market makers with dynamic fees. The repository contains the closed-loop simulator (Rust), one-step execution rules, scheduled trading, a deep Q-network (PyTorch), and the protocols, tuned coefficients and results behind the paper.
 
-| Read | For |
-|---|---|
-| [IMPORT.md](IMPORT.md) | Where the code came from and how the copy was checked |
-| [scripts/rl_equilibrium/README.md](scripts/rl_equilibrium/README.md) | Running, training and evaluating the original system |
-| [PROJECT.md](PROJECT.md) | Scope, status, decisions waiting for the owner |
-| [AGENTS.md](AGENTS.md) | Rules, including the evidence policy |
-| [docs/architecture.md](docs/architecture.md) | State, actions, reward, inference and training of the original system |
-| [research/baseline-audit/PROVENANCE.md](research/baseline-audit/PROVENANCE.md) | What the original evidence is and how far it is verified |
-| [research/baseline-audit/REPORT.md](research/baseline-audit/REPORT.md) | Inference, accounting and counterfactual feasibility; risk findings |
-| [research/opportunities.md](research/opportunities.md) | Tracks A, B, C with effort and compute |
-| [research/quantpedia-2027.md](research/quantpedia-2027.md) | Gap assessment for the Quantpedia Awards 2027 |
-| [artifacts.lock.json](artifacts.lock.json) | Pinned commits and hashes |
+The rule the paper proposes minimizes the cost of trading now plus `chi * (R'/Q)^2 / l`, where `R'/Q` is the share of the order left and `l` the number of steps left. It has one coefficient and needs no training. It is `QuadraticInverse` in [src/sim/charge_forms.rs](src/sim/charge_forms.rs).
 
-## Build
+**All results come from a simulated market.** They are not evidence of savings or profit in a live market.
+
+## Build and test
+
+Needs Rust 1.92 (edition 2024).
 
 ```bash
 cargo build --release --locked --bins
 cargo test --release --locked
 ```
 
-## Reproduce the audit
+## Reproduce the rules, without any network
 
-Needs Rust 1.92, `uv`, and read access to `egpivo/amm-lab` (private on 2026-12-29).
+This re-runs the committed rules on the recorded evaluation paths and compares every mean and CVaR95 with the committed results. It passes when no number differs by more than 0.05 bps; the paper reports tenths.
 
 ```bash
-AMM_LAB=/path/to/amm-lab scripts/fetch_baseline.sh      # extracts the pinned commit into .baseline/
-uv venv --python 3.10 .venv && uv pip install --python .venv/bin/python torch==2.5.1 numpy==1.26.4
-.venv/bin/python research/baseline-audit/probe.py              # 520 episodes on development seeds
-.venv/bin/python research/baseline-audit/describe_committed.py # statistics from the original CSVs
-.venv/bin/python research/revision-2026-12/make_tables.py      # numbers for the revised manuscript tables
+uv venv --python 3.10 .venv && uv pip install --python .venv/bin/python -r research/task002/requirements.txt
+export PY=.venv/bin/python
+JOBS=4 scripts/reproduce_rules.sh 008 out/008 base const_30   # two of 17 markets
+JOBS=4 scripts/reproduce_rules.sh 009 out/009                 # every market except the baseline
 ```
+
+The recorded runs used an ARM Mac. Checked on 2026-12-30: on another ARM Mac the output files are byte-identical; on x86-64 Linux they are not, and the largest difference in any mean or CVaR95 is 0.03 bps, in the two markets with slower arbitrage (below 0.01 bps elsewhere). All cells of both experiments take a few minutes on eight cores.
+
+## What can be reproduced from this repository
+
+| Part | Status |
+|---|---|
+| Simulator, rules, schedules, tuning grids | Yes |
+| Rule results in the 17 markets | Yes, by the script above; the Task 009 baseline file also needs the networks |
+| Tables and most figure data | From the committed `results/analysis.json` files |
+| Anything that evaluates a trained network | **Not yet.** The checkpoints are not distributed; their hashes are in `research/task003/checkpoints.sha256` and `research/task010/results/networks.sha256` |
+| Training new networks | The code runs, but regenerating the recorded networks bit for bit has not been tested |
+| Exact retraining of the original networks | Not established; see [PROVENANCE.md](research/baseline-audit/PROVENANCE.md) |
+| All figures | `research/figures/make.py` also needs the original result files, which are not distributed |
+| Comparison with exchange and on-chain data | No. The source quotes and swap extraction are not distributed; only daily aggregates are |
+
+References to `amm-lab` and `research-kb` in the records are to the author's private repositories.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| [src/sim/](src/sim/), [src/bin/](src/bin/) | Simulator, rules, and command-line programs |
+| [scripts/rl_equilibrium/](scripts/rl_equilibrium/README.md) | Original training and evaluation code |
+| [research/](research/README.md) | One folder per experiment, with a map to the paper |
+| [docs/architecture.md](docs/architecture.md) | State, actions, reward, timing, and training |
+| [IMPORT.md](IMPORT.md) | Where the original code came from and how the copy was checked |
+| [AGENTS.md](AGENTS.md) | Rules for contributors and the table of used seeds |
+
+Protocols and selected coefficients were committed before each evaluation; the reports name the commits.
+
+## Citation
+
+```bibtex
+@misc{wang2026inventory,
+  author = {Wang, Wen-Ting},
+  title  = {Inventory-Based Execution and Reinforcement Learning in Automated Market Makers},
+  year   = {2026},
+  eprint = {2607.10960},
+  archivePrefix = {arXiv}
+}
+```
+
+MIT license; see [LICENSE](LICENSE).

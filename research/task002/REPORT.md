@@ -38,12 +38,12 @@ Averaged over runs, the DQN is preferred up to a tail weight of 0.56 agent-first
 | Shortfall and components rebuilt from step cash flows | Within 0.0007 bps (32-bit storage) |
 | Oracle paths identical across policies | Yes |
 | Statistics and crossovers recomputed by separate code (`verify.py`) | Match |
-| 40-path development test, deepfrk against laptop | Byte-identical |
+| 40-path development test, compute host against laptop | Byte-identical |
 | `steps.f32` rebuilt from the action strings | Byte-identical |
 
 ## Independent review
 
-A separate model review (Fable, 2026-12-29) recomputed every table with its own code and found no numerical error. It raised ten points, all applied: consistent lookahead comparator in the abstract, post-action inventory in the price-risk formula, tail and dispersion kept apart, exploratory analyses labelled, and explicit success rules in the design. No human has reviewed this.
+A separate model review (2026-12-29) recomputed every table with its own code and found no numerical error. It raised ten points, all applied: consistent lookahead comparator in the abstract, post-action inventory in the price-risk formula, tail and dispersion kept apart, exploratory analyses labelled, and explicit success rules in the design. No human has reviewed this.
 
 ## Lookahead under randomized ordering
 

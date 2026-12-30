@@ -1,6 +1,6 @@
 # Can checkpoints be selected on a tail-aware criterion? Feasibility only
 
-**Are intermediate checkpoints available? No.** `dqn_train.py` keeps the best state in memory and saves one file per run (line 137). All 23 `.pt` files found locally and on deepfrk are final networks. The public log archive was listed, not opened; its only file besides the README is a log tarball.
+**Are intermediate checkpoints available? No.** `dqn_train.py` keeps the best state in memory and saves one file per run (line 137). All 23 `.pt` files found locally and on the compute host are final networks. The public log archive was listed, not opened; its only file besides the README is a log tarball.
 
 **So risk-aware selection within a run needs that run to be repeated.** The 24 candidate states per run (every 500 of 12,000 episodes) were discarded. Repeating a run is new training and is not authorized. The change itself would be small: save each state, score it afterwards.
 

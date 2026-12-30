@@ -1,4 +1,4 @@
-# deepfrk: bash tune.sh RUNDIR, from the repository root, PY set
+# Usage: bash tune.sh RUNDIR, from the repository root, PY set
 set -e
 R=$1; B=target/release/rl_equilibrium_charge_forms; T=research/task007/tune.py
 test ! -e $R/selection.json

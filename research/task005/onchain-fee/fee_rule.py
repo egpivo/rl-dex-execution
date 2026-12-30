@@ -1,5 +1,5 @@
 """Aerodrome Slipstream WETH/USDC (Base) fees derived from Swap events, and a test of the fee rule across weeks.
-uv run --with duckdb --with numpy python fee_rule.py LAKE_ROOT OUT.json   (read-only on the lake)
+uv run --with duckdb --with numpy python fee_rule.py DATA_ROOT OUT.json   (read-only on the data)
 Fee = 1 - (input implied by the price move at constant liquidity) / (input paid). Swaps whose active liquidity
 differs from the previous swap's are not usable. The rule is fitted on the first week only."""
 import datetime as D, json, sys

@@ -1,6 +1,6 @@
 # Baseline audit: inference, accounting, counterfactuals, risk
 
-2026-12-29. Two scripts produced every number: `probe.py` (520 episodes, development seeds 30,000-30,019) and `describe_committed.py` (statistics from the original CSVs, no simulation). No training. The final block was not re-run; its committed results were read. An independent model review (Fable) checked the numbers on 2026-12-29 and its corrections are included; no human has reviewed this.
+2026-12-29. Two scripts produced every number: `probe.py` (520 episodes, development seeds 30,000-30,019) and `describe_committed.py` (statistics from the original CSVs, no simulation). No training. The final block was not re-run; its committed results were read. An independent language-model review checked the numbers on 2026-12-29 and its corrections are included; no human has reviewed this.
 
 ## Answers
 

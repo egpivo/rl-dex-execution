@@ -1,8 +1,8 @@
 # A real dynamic fee, observed on chain (descriptive)
 
-**Use in the paper: yes, as one calibration paragraph.** Data already held on `wtwang-wsl` show a live ETH/USDC pool whose fee responds to price deviation. It supports the idea of a price-responsive fee. It also shows that the simulator's fee is far higher and reacts far more strongly than this pool's.
+**Use in the paper: yes, as one calibration paragraph.** Data already held show a live ETH/USDC pool whose fee responds to price deviation. It supports the idea of a price-responsive fee. It also shows that the simulator's fee is far higher and reacts far more strongly than this pool's.
 
-Source: Swap events of Aerodrome Slipstream WETH/USDC on Base (`0xb2cc224c...dc59`) in the lake `amm/uniswap_v3_fragmentation/base/raw/pool_events`. Script: `fee_rule.py`. Numbers: `results.json`.
+Source: Swap events of Aerodrome Slipstream WETH/USDC on Base (`0xb2cc224c...dc59`) (own extraction, not distributed). Script: `fee_rule.py`. Numbers: `results.json`.
 
 ## Method
 

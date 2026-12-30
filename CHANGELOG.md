@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-30
+- Prepared the repository for release: new README and `research/README.md`, `scripts/reproduce_rules.sh`, shorter AGENTS.md. Removed internal planning notes and PROJECT.md. Machine names and local paths in older notes and manifests were replaced by hardware descriptions; no number, seed, hash or selection changed.
+- Task 010: 30 networks trained on action sets with small and split purchases (`research/task010/`), paired intervals, and all manuscript figures in one script (`research/figures/make.py`).
 - Task 009: TWAP with a tuned number of purchases, and one-step rules with free purchase sizes, in 17 markets (`research/task009/`); `ExecEnv::step_fracs`, `SlicedTwap`, `FreeLookahead`. No training.
 - Task 008: quadratic-urgency rule against lookahead and TWAP in 17 market settings, including constant fees (`research/task008/`); driver option `--set`. No training.
 - `research/task007/paper.py`: manuscript table rows and the order-size figure from the committed results.
@@ -8,7 +10,7 @@
 
 ## 2026-12-29
 - Task 006: frozen networks against the best one-step rule on 10,000 new paths (`research/task006/`). No training or tuning.
-- Task 005: inventory-charge ablation (`research/task005a/`), volatility stress of frozen policies (`research/task005b/`), decision memo and proposed manuscript text (`research/task005/`). No training.
+- Task 005: inventory-charge ablation (`research/task005a/`), volatility stress of frozen policies (`research/task005b/`), and an on-chain fee note (`research/task005/`). No training.
 - Task 003: inventory-aware lookahead, variance proposition, and evaluation against the frozen networks on 10,000 further paths (`research/task003/`). No training.
 - Task 002: ten retrained DQNs, evaluation on 10,000 fresh paths, cost, inventory and mean-tail diagnostics, and an inventory-risk design (`research/task002/`).
 - Imported the original simulator, policies and training code from `amm-lab@f37ee93` (IMPORT.md).

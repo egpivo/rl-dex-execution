@@ -1,6 +1,6 @@
 # Task 010 report: networks that can split small purchases
 
-30 networks trained on 2026-12-30 on deepfrk in 22.5 minutes; no failures, restarts or exclusions. Protocol: `PROTOCOL.md`. Checkpoints and coefficients were committed (`ab728df`) before the evaluation on 670,000-679,999. Not reviewed by a human.
+30 networks trained on 2026-12-30 on an Apple M1 Ultra in 22.5 minutes; no failures, restarts or exclusions. Protocol: `PROTOCOL.md`. Checkpoints and coefficients were committed (`ab728df`) before the evaluation on 670,000-679,999. Not reviewed by a human.
 
 ## Main result
 
