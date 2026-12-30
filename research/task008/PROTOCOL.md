@@ -35,3 +35,5 @@ Gain = competitor minus quadratic urgency, in bps; positive favours quadratic ur
 Every cell is reported, including reversals. Uncertainty: paired bootstrap of whole paths, 4,000 draws, CVaR recomputed in each; no multiplicity correction across cells. Checks: components add to shortfall, all orders complete, separate code recomputes estimates and intervals.
 
 Known limits: one parameter group moves at a time; TWAP is the paper's, which pays gas at every step, so its gap moves with gas mechanically; retuned results say what the form can do, frozen results what the baseline coefficients do.
+
+**Extension, made after the first tuning pass and before evaluation.** One optimum of 204 was at the top of its grid: quadratic urgency, constant 100 bps, agent-last, J_0.25. Twelve chi values (50 x 1.1^k, k = 58..69) were added in that market for all orderings.
