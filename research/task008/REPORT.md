@@ -2,6 +2,8 @@
 
 17 markets x 3 orderings, 10,000 new paths each (650,000-659,999), rules only. Protocol and tuned coefficients were committed before evaluation. All tables: `results/tables.txt`. Gains are competitor minus quadratic urgency in bps; positive favours quadratic urgency. One simulator; no human review.
 
+**Superseded in part.** The TWAP here trades at every step. Task 009 compares the rule with tuned, sparser schedules; use that comparison.
+
 ## Findings
 
 1. **The advantage over the linear lookahead does not need dynamic fees.** It is positive, with the 95% path interval above 0, in all 51 market-ordering cells on both criteria, with coefficients frozen at baseline and with both rules retuned.

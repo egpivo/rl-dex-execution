@@ -1,0 +1,4 @@
+18657
+numbers compared;
+0
+differ
