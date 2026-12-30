@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30
-- Networks and data move to Hugging Face: `scripts/fetch_artifacts.py` and a pin in `artifacts.lock.json`. `research/raw-data/`: scripts that fetch the paid quotes and the on-chain swaps.
+- Networks and data move to Hugging Face: `scripts/fetch_artifacts.py` and a pin in `artifacts.lock.json`. `research/raw-data/`: scripts that fetch the paid quotes and the on-chain swaps. Removed the daily variances derived from the paid quotes; their hash and summary stay.
 - Prepared the repository for release: new README and `research/README.md`, `scripts/reproduce_rules.sh`, shorter AGENTS.md. Removed internal planning notes and PROJECT.md. Machine names and local paths in older notes and manifests were replaced by hardware descriptions; no number, seed, hash or selection changed.
 - Task 010: 30 networks trained on action sets with small and split purchases (`research/task010/`), paired intervals, and all manuscript figures in one script (`research/figures/make.py`).
 - Task 009: TWAP with a tuned number of purchases, and one-step rules with free purchase sizes, in 17 markets (`research/task009/`); `ExecEnv::step_fracs`, `SlicedTwap`, `FreeLookahead`. No training.
