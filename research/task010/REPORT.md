@@ -45,3 +45,7 @@ This is the protocol's second outcome: for this learner and training budget, a o
 ## Limits
 
 One learner, one architecture and 12,000 episodes, with settings chosen for the original action set. Training paths are common to all runs. One market, order size and volatility. Many secondary comparisons without a multiplicity correction. The result says what this DQN adds, not what learning could add.
+
+## Addendum: paired intervals (no new runs)
+
+`paired.py` recomputes the network-against-network comparisons with intervals paired by training seed, beside the Welch intervals named in the protocol (`results/paired.json`). Added after the results were seen. The manuscript requires both, and the path interval, to exclude zero. One reading changes: ten actions against eight, agent-first, checkpoints chosen on 2,000 paths, mean -2.4 bps (Welch [-4.2, -0.5], paired [-4.9, +0.2]) is unresolved. Two selections of the same runs are compared with the paired interval only. `paper9.py` writes the reorganized main-text tables.

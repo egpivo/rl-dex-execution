@@ -2,6 +2,7 @@
 import json, sys
 from pathlib import Path
 A = json.load(open(Path(__file__).resolve().parent / "results/analysis.json"))["cells"]
+Q = json.load(open(Path(__file__).resolve().parent / "results/paired.json"))
 OUT, O = Path(sys.argv[1]), ("before", "random", "after")
 s = lambda x: f"{x:+.1f}" if abs(x) >= .05 else "0.0"
 R = [("DQN, eight actions", "original"), ("DQN, ten actions", "split"), ("DQN, fifteen sizes", "sizes"), None,
@@ -15,9 +16,9 @@ for r in R:
 (OUT / "wider.tex").write_text("\n".join(L) + "\n")
 
 
-def cell(z):
+def cell(z, ok=True):
     d = s(z["d"])
-    d = f"$\\mathbf{{{d}}}$" if z["reading"] != "unresolved" else f"${d}$"
+    d = f"$\\mathbf{{{d}}}$" if z["reading"] != "unresolved" and ok else f"${d}$"
     return d + " $[{}, {}]$".format(*(s(v) for v in z["run_ci95"]))
 
 
@@ -32,6 +33,6 @@ for k in ("mean", "cvar95", "J_0.25"):
                 if f"{a}{sel}-{b}" in A["after"]["d"]:
                     z = [A[o]["d"][f"{a}{sel}-{b}"][k] for o in O]
                     half[k] = max(half.get(k, 0), *((v["path_ci95"][1] - v["path_ci95"][0]) / 2 for v in z))
-                    L.append(f"\\quad {m} & " + " & ".join(map(cell, z)) + r" \\")
+                    L.append(f"\\quad {m} & " + " & ".join(cell(v, b != "original" or Q[f"{o}|{a}{sel}-{b}|{k}"]["all_exclude_zero"]) for o, v in zip(O, z)) + r" \\")
     (OUT / f"wider_{k}.tex").write_text("\n".join(L) + "\n")
 print("largest path half-width", half)
