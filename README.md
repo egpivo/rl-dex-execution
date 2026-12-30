@@ -32,7 +32,7 @@ The recorded runs used an ARM Mac. Checked on 2026-12-30: on another ARM Mac the
 
 ## Networks and data
 
-Code is on GitHub; trained networks and data are on Hugging Face, pinned by revision and hash in [artifacts.lock.json](artifacts.lock.json).
+Code is on GitHub; trained networks and data are on Hugging Face ([egpivo/rl-dex-execution](https://huggingface.co/datasets/egpivo/rl-dex-execution)), pinned by revision and hash in [artifacts.lock.json](artifacts.lock.json).
 
 ```bash
 uv run --with huggingface_hub python scripts/fetch_artifacts.py   # 181 MB into data/, every file checked
@@ -41,8 +41,6 @@ export FROZEN_DIR=data/rl_equilibrium                             # the original
 ```
 
 The download holds all trained networks (with the saved intermediate ones), the original result files, and the recorded actions of every network on every evaluation path. Data that cannot be redistributed comes with a script instead: see [research/raw-data](research/raw-data/README.md).
-
-**Status: the upload is pending**, so no revision is pinned yet and the first command stops with a message.
 
 ## What can be reproduced from this repository
 

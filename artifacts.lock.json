@@ -1,8 +1,8 @@
 {
  "huggingface": {
   "repo_type": "dataset",
-  "repo_id": "egpivo/d-e243ab45",
-  "revision": null,
+  "repo_id": "egpivo/rl-dex-execution",
+  "revision": "33aaa5e7a8a7ae1249578d82d72bffb380e3685c",
   "manifest_sha256": "c5f55eaa55d249d100c0b35f710f7d680b268ab5358c57b7144c968f53a9a7c4"
  },
  "checked": "2026-12-29",
