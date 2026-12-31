@@ -57,7 +57,7 @@ Checked on 2026-12-31 on an ARM Mac. This covers the free-size policies of Table
 | Tuning of both free-size rules, three markets, three orderings | 690,000-699,999 | Free-size rows of the archived `tune_*.csv` and `tuneext_*.csv` | 1,287 of 1,287 rows identical as text, in the same order; no tolerance |
 | Selection, from the archived tuning files | none | `selection.json`, `policies_*.txt` | Files identical |
 | Evaluation of all 26 policies, nine cells | 700,000-709,999 | SHA-256 of the archived episode files | Three of three identical |
-| Table A19 and its check | none | Task 011 analysis; second route | 198 numbers, none outside tolerance (point estimates 1e-6 bps; interval ends 0.35 standard errors plus 0.01 bps, because the methods differ) |
+| Table A19 and its check | none | Task 011 analysis; second route | 380 comparisons, none differs: point estimates to 1e-6 bps, the mean's intervals to 2e-4 bps, bootstrap interval ends to 0.35 standard errors plus 0.01 bps, average CVaR95 interval width to 5%, readings and counts exactly |
 
 Tuning costs are stored to nine decimals in bps. **Not re-run:** tuning of the eight-action rules, of tuned TWAP and of equal slices, which Table A18 uses.
 

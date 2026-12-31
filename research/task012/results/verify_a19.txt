@@ -1,1 +1,4 @@
-198 numbers compared; 0 differ 
+380
+numbers compared;
+0
+differ

@@ -58,6 +58,7 @@ if __name__ == "__main__":
     T = {c: r for c, _, r in z}; count = {}
     for col in COLS:
         count[col] = {k: {w: sum(T[c][o][col][k] == w for c in CELLS for o in ORD) for w in ("quadratic", "linear", "unresolved")} for k in ("point", "reading_ci95", "reading_bonf9")}
+    Path(sys.argv[2]).parent.mkdir(parents=True, exist_ok=True)
     json.dump({"input_sha256": {c: h for c, h, _ in z}, "counts": count, "cells": T}, open(sys.argv[2], "w"), indent=1, default=lambda v: v.item())
     f = lambda v: f"{v:+.1f}"
     for c, m in CELLS.items():
