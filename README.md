@@ -81,6 +81,7 @@ uv venv --python 3.10 .venv && uv pip install --python .venv/bin/python -r resea
 export PY=.venv/bin/python
 JOBS=4 scripts/reproduce_rules.sh 008 out/008 base const_30   # two of 17 markets
 JOBS=4 scripts/reproduce_rules.sh 009 out/009                 # every market except the baseline
+JOBS=2 scripts/reproduce_rules.sh 011 out/011                 # reversed fees (Tables A18 and A19)
 ```
 
 Trained networks and data are on [Hugging Face](https://huggingface.co/datasets/egpivo/rl-dex-execution):
