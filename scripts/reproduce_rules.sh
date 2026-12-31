@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Re-run the committed rules and compare every mean and CVaR95 with the committed results. No networks needed.
-# Usage, from the repository root: [PY=python3] [JOBS=4] scripts/reproduce_rules.sh 008|009 OUTDIR [CELL ...]   (default: every cell)
+# Usage, from the repository root: [PY=python3] [JOBS=4] scripts/reproduce_rules.sh 008|009|011 OUTDIR [CELL ...]   (default: every cell)
 set -euo pipefail
 if [ "$1" = _cell ]; then
   n=$2; shift 2; f=${n}_episodes.csv
@@ -9,7 +9,7 @@ if [ "$1" = _cell ]; then
   exit
 fi
 export T=$1 D=$2 PY=${PY:-python3}; shift 2
-case $T in 008) SEED=650000;; 009) SEED=660000;; *) echo "task must be 008 or 009" >&2; exit 2;; esac
+case $T in 008) SEED=650000;; 009) SEED=660000;; 011) SEED=700000;; *) echo "task must be 008, 009 or 011" >&2; exit 2;; esac
 export SEED SRC=research/task$T BIN=target/release/rl_equilibrium_charge_forms
 [ -x $BIN ] || { echo "run: cargo build --release --locked --bins" >&2; exit 2; }
 mkdir -p "$D"; "$PY" $SRC/tune.py grid "$D"   # writes cells.txt: cell name and simulator flags

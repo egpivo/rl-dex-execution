@@ -1,0 +1,464 @@
+{
+ "input_sha256": {
+  "neg_half": "8343e41c6bb654c4ee65d04577530077bdd17779ac51a293b596d3d6f83668b3",
+  "neg_one": "d23182a15411bb4b89ab676196054736ca9fe0866c9f9c2b72e171e02c35aafb",
+  "neg_double": "aa9169739d64510e50c526f1f9237cdac7a7b359cbe65d86de84f874a95b8d5b"
+ },
+ "counts": {
+  "mean_tuned_mean": {
+   "point": {
+    "quadratic": 6,
+    "linear": 3,
+    "unresolved": 0
+   },
+   "reading_ci95": {
+    "quadratic": 6,
+    "linear": 3,
+    "unresolved": 0
+   },
+   "reading_bonf9": {
+    "quadratic": 5,
+    "linear": 3,
+    "unresolved": 1
+   }
+  },
+  "J_tuned_mean": {
+   "point": {
+    "quadratic": 4,
+    "linear": 5,
+    "unresolved": 0
+   },
+   "reading_ci95": {
+    "quadratic": 4,
+    "linear": 5,
+    "unresolved": 0
+   },
+   "reading_bonf9": {
+    "quadratic": 4,
+    "linear": 5,
+    "unresolved": 0
+   }
+  },
+  "J_tuned_cvar95": {
+   "point": {
+    "quadratic": 1,
+    "linear": 8,
+    "unresolved": 0
+   },
+   "reading_ci95": {
+    "quadratic": 1,
+    "linear": 8,
+    "unresolved": 0
+   },
+   "reading_bonf9": {
+    "quadratic": 1,
+    "linear": 8,
+    "unresolved": 0
+   }
+  }
+ },
+ "cells": {
+  "neg_half": {
+   "before": {
+    "mean_tuned_mean": {
+     "d": 1.3273034615429002,
+     "path_ci95": [
+      0.5921051116970012,
+      2.0625018113887994
+     ],
+     "ci_bonf9": [
+      0.2871662425492385,
+      2.367440680536562
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_mean": {
+     "d": -0.37243164085889996,
+     "path_ci95": [
+      -0.6340849632495735,
+      -0.11077831846822639
+     ],
+     "ci_bonf9": [
+      -0.7426111429605196,
+      -0.002252138757280364
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_cvar95": {
+     "d": -14.830015619213995,
+     "path_ci95": [
+      -15.597751550567903,
+      -14.07799052845627
+     ],
+     "ci_bonf9": [
+      -15.966682611447483,
+      -13.783538971115135
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   },
+   "random": {
+    "mean_tuned_mean": {
+     "d": 3.2805692838465004,
+     "path_ci95": [
+      3.0152799544897304,
+      3.5458586132032703
+     ],
+     "ci_bonf9": [
+      2.905245664956874,
+      3.655892902736127
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_mean": {
+     "d": 2.4765056007862998,
+     "path_ci95": [
+      2.2322811323573517,
+      2.720730069215248
+     ],
+     "ci_bonf9": [
+      2.130983933803319,
+      2.8220272677692804
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_cvar95": {
+     "d": -5.761333212474028,
+     "path_ci95": [
+      -6.586803141591698,
+      -4.890916587822909
+     ],
+     "ci_bonf9": [
+      -6.945981121446825,
+      -4.542900327438064
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   },
+   "after": {
+    "mean_tuned_mean": {
+     "d": 6.5152308264309005,
+     "path_ci95": [
+      6.042572690866065,
+      6.987888961995736
+     ],
+     "ci_bonf9": [
+      5.8465278583622355,
+      7.183933794499565
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_mean": {
+     "d": 4.0663139387021,
+     "path_ci95": [
+      3.8368391950513363,
+      4.295788682352864
+     ],
+     "ci_bonf9": [
+      3.741659752875624,
+      4.390968124528576
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_cvar95": {
+     "d": -3.1717219364919913,
+     "path_ci95": [
+      -3.9469408849597833,
+      -2.3561237992888815
+     ],
+     "ci_bonf9": [
+      -4.32387169959611,
+      -2.0550954575526976
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   }
+  },
+  "neg_one": {
+   "before": {
+    "mean_tuned_mean": {
+     "d": -10.6476416854338,
+     "path_ci95": [
+      -10.895603399480672,
+      -10.399679971386929
+     ],
+     "ci_bonf9": [
+      -10.998450698701683,
+      -10.296832672165918
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_mean": {
+     "d": -11.096424919762901,
+     "path_ci95": [
+      -11.31987926122004,
+      -10.872970578305763
+     ],
+     "ci_bonf9": [
+      -11.412561615858595,
+      -10.780288223667208
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_cvar95": {
+     "d": -24.69483984070601,
+     "path_ci95": [
+      -25.262055302037993,
+      -24.125433164803614
+     ],
+     "ci_bonf9": [
+      -25.458252028990884,
+      -23.898236604081568
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   },
+   "random": {
+    "mean_tuned_mean": {
+     "d": 3.6419830235649,
+     "path_ci95": [
+      3.3410395712571406,
+      3.9429264758726594
+     ],
+     "ci_bonf9": [
+      3.2162169896458144,
+      4.067749057483986
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_mean": {
+     "d": 4.244692693692099,
+     "path_ci95": [
+      3.94738966495038,
+      4.5419957224338185
+     ],
+     "ci_bonf9": [
+      3.8240770250380254,
+      4.665308362346173
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_cvar95": {
+     "d": -1.5146596684560052,
+     "path_ci95": [
+      -2.5850871394863675,
+      -0.40722926236698737
+     ],
+     "ci_bonf9": [
+      -2.958516906851247,
+      -0.013481818838965794
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   },
+   "after": {
+    "mean_tuned_mean": {
+     "d": 14.5262979985882,
+     "path_ci95": [
+      14.225250636951696,
+      14.827345360224705
+     ],
+     "ci_bonf9": [
+      14.100384956776276,
+      14.952211040400124
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_mean": {
+     "d": 13.4740816074214,
+     "path_ci95": [
+      13.252888536816007,
+      13.695274678026793
+     ],
+     "ci_bonf9": [
+      13.16114409148657,
+      13.787019123356231
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    },
+    "J_tuned_cvar95": {
+     "d": 6.725794281432002,
+     "path_ci95": [
+      5.909516200114437,
+      7.561405372666875
+     ],
+     "ci_bonf9": [
+      5.567718695839992,
+      7.795665157480967
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "quadratic"
+    }
+   }
+  },
+  "neg_double": {
+   "before": {
+    "mean_tuned_mean": {
+     "d": -17.0526444762125,
+     "path_ci95": [
+      -17.241676478690618,
+      -16.86361247373438
+     ],
+     "ci_bonf9": [
+      -17.320081449377096,
+      -16.785207503047904
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_mean": {
+     "d": -17.0526444762125,
+     "path_ci95": [
+      -17.241676478690618,
+      -16.86361247373438
+     ],
+     "ci_bonf9": [
+      -17.320081449377096,
+      -16.785207503047904
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_cvar95": {
+     "d": -35.379967410342005,
+     "path_ci95": [
+      -36.02982869563806,
+      -34.778463102738584
+     ],
+     "ci_bonf9": [
+      -36.25814792765852,
+      -34.48227404550907
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   },
+   "random": {
+    "mean_tuned_mean": {
+     "d": -5.2850530303421,
+     "path_ci95": [
+      -5.487751733964886,
+      -5.082354326719314
+     ],
+     "ci_bonf9": [
+      -5.571825254360307,
+      -4.998280806323893
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_mean": {
+     "d": -6.0543045443736005,
+     "path_ci95": [
+      -6.238451905725614,
+      -5.870157183021587
+     ],
+     "ci_bonf9": [
+      -6.314830869496408,
+      -5.793778219250793
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_cvar95": {
+     "d": -6.433460390028017,
+     "path_ci95": [
+      -7.112876040284945,
+      -5.7535782331648075
+     ],
+     "ci_bonf9": [
+      -7.412536850130691,
+      -5.52072992610121
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   },
+   "after": {
+    "mean_tuned_mean": {
+     "d": 0.23585205213350008,
+     "path_ci95": [
+      0.06437776905371798,
+      0.4073263352132822
+     ],
+     "ci_bonf9": [
+      -0.006744770844844289,
+      0.4784488751118444
+     ],
+     "point": "quadratic",
+     "reading_ci95": "quadratic",
+     "reading_bonf9": "unresolved"
+    },
+    "J_tuned_mean": {
+     "d": -8.4767391252713,
+     "path_ci95": [
+      -8.602064292712562,
+      -8.351413957830037
+     ],
+     "ci_bonf9": [
+      -8.65404552314283,
+      -8.299432727399768
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    },
+    "J_tuned_cvar95": {
+     "d": -5.561304691017938,
+     "path_ci95": [
+      -6.038737618484097,
+      -5.078382162067472
+     ],
+     "ci_bonf9": [
+      -6.258257177006521,
+      -4.904406710213774
+     ],
+     "point": "linear",
+     "reading_ci95": "linear",
+     "reading_bonf9": "linear"
+    }
+   }
+  }
+ }
+}
