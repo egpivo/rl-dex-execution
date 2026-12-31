@@ -94,7 +94,6 @@ uv run --with huggingface_hub python scripts/fetch_artifacts.py   # about 280 MB
 | Document | Contents |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | State, actions, reward, timing, and training |
-| [docs/reproducibility.md](docs/reproducibility.md) | What can be reproduced, and how closely |
 | [research/](research/README.md) | One folder per experiment, with a map to the paper |
 
 ## Citation
