@@ -48,6 +48,19 @@ JOBS=2 scripts/reproduce_rules.sh 011 out/011                          # optiona
 
 The last command also rebuilds the files behind Table A18. `table_a19.py out/011 ...` then works without the download, on a machine where the files come out byte-identical.
 
+## What was re-run
+
+Checked on 2026-12-31 on an ARM Mac. This covers the free-size policies of Table A19 only; it is not a reproduction of the whole study.
+
+| Step | Seeds | Compared with | Result |
+|---|---|---|---|
+| Tuning of both free-size rules, three markets, three orderings | 690,000-699,999 | Free-size rows of the archived `tune_*.csv` and `tuneext_*.csv` | 1,287 of 1,287 rows identical as text, in the same order; no tolerance |
+| Selection, from the archived tuning files | none | `selection.json`, `policies_*.txt` | Files identical |
+| Evaluation of all 26 policies, nine cells | 700,000-709,999 | SHA-256 of the archived episode files | Three of three identical |
+| Table A19 and its check | none | Task 011 analysis; second route | 198 numbers, none outside tolerance (point estimates 1e-6 bps; interval ends 0.35 standard errors plus 0.01 bps, because the methods differ) |
+
+Tuning costs are stored to nine decimals in bps. **Not re-run:** tuning of the eight-action rules, of tuned TWAP and of equal slices, which Table A18 uses.
+
 ## Limits
 
 - The selected coefficients were not committed before the Task 011 evaluation; only their hash was recorded when it started ([report](../task011/REPORT.md)).
