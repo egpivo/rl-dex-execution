@@ -1,0 +1,9 @@
+identical to committed hash: task007 fixed_50_episodes.csv
+identical to committed hash: task009 base_episodes.csv
+identical to committed hash: task009 const_5_episodes.csv
+identical to committed hash: task011 neg_half_episodes.csv
+identical to committed hash: task011 tune_neg_half.csv
+stored originals still match:
+  42 OK
+  53 OK
+   7 OK

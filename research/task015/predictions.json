@@ -1,0 +1,120 @@
+{
+ "relation": "chi(H) = beta + alpha*H/2, bps of order notional",
+ "horizons": [
+  15,
+  30,
+  50,
+  90
+ ],
+ "source": "research/task007/results/selection.json, fixed_50, mean objective",
+ "orderings": {
+  "before": {
+   "alpha": 60.0,
+   "beta": 744.68725,
+   "predicted_registered": [
+    1195,
+    1645,
+    2245,
+    3445
+   ],
+   "unchanged": 2262.9628,
+   "paper_value": 2209.28,
+   "proportional": [
+    678.9,
+    1357.8,
+    2263.0,
+    4073.3
+   ],
+   "range_from_one_grid_step": [
+    [
+     927,
+     1530
+    ],
+    [
+     1302,
+     2055
+    ],
+    [
+     1802,
+     2755
+    ],
+    [
+     2802,
+     4155
+    ]
+   ]
+  },
+  "random": {
+   "alpha": 70.0,
+   "beta": 408.60755,
+   "predicted_registered": [
+    934,
+    1459,
+    2159,
+    3559
+   ],
+   "unchanged": 2262.9628,
+   "paper_value": 2209.28,
+   "proportional": [
+    678.9,
+    1357.8,
+    2263.0,
+    4073.3
+   ],
+   "range_from_one_grid_step": [
+    [
+     753,
+     1152
+    ],
+    [
+     1203,
+     1752
+    ],
+    [
+     1803,
+     2552
+    ],
+    [
+     3003,
+     4152
+    ]
+   ]
+  },
+  "after": {
+   "alpha": 40.0,
+   "beta": 744.68725,
+   "predicted_registered": [
+    1045,
+    1345,
+    1745,
+    2545
+   ],
+   "unchanged": 1700.1974,
+   "paper_value": 1380.8,
+   "proportional": [
+    510.1,
+    1020.1,
+    1700.2,
+    3060.4
+   ],
+   "range_from_one_grid_step": [
+    [
+     777,
+     1380
+    ],
+    [
+     1002,
+     1755
+    ],
+    [
+     1302,
+     2255
+    ],
+    [
+     1902,
+     3255
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use this code or data, please cite the paper.
+title: "Execution in Automated Market Makers: A Quadratic Benchmark for Reinforcement Learning"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: https://github.com/egpivo/rl-dex-execution
+authors:
+  - family-names: Wang
+    given-names: Wen-Ting
+    orcid: https://orcid.org/0000-0003-3051-7302
+preferred-citation:
+  type: article
+  title: "Execution in Automated Market Makers: A Quadratic Benchmark for Reinforcement Learning"
+  authors:
+    - family-names: Wang
+      given-names: Wen-Ting
+  year: 2026
+  journal: arXiv preprint
+  url: https://arxiv.org/abs/2607.10960

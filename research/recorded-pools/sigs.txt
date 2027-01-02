@@ -1,0 +1,15 @@
+factory() 0xc45a0155
+swapFeeModule() 0x23c43a51
+dynamicFeeConfig(address) 0x5bb525ff
+secondsAgo() 0x633dd145
+defaultScalingFactor() 0xba743e38
+defaultFeeCap() 0xdcf4eb27
+liquidity() 0x1a686502
+slot0() 0x3850c7bd
+tickSpacing() 0xd0c93a7c
+tickSpacingToFee(int24) 0x380dc1c2
+ticks(int24) 0xf30dba93
+tickBitmap(int16) 0x5339c296
+aggregate3((address,bool,bytes)[]) 0x82ad56cb
+fee() 0xddca3f43
+customFee(address) 0x4d419abc

@@ -42,6 +42,14 @@ impl ExecutionPolicy for ImmediatePolicy {
     }
 }
 
+/// Steps left after this one, H - t - 1. Stops the program, in release builds
+/// too, if the step lies outside the policy's horizon.
+pub fn steps_left(horizon: usize, step: usize) -> usize {
+    horizon
+        .checked_sub(step + 1)
+        .unwrap_or_else(|| panic!("step {step} is outside a horizon of {horizon}"))
+}
+
 /// Even schedule: with N steps left, execute 1/N of remaining inventory on
 /// the better-quoted pool, using the smallest action size that keeps pace.
 pub struct TwapPolicy {
@@ -83,6 +91,7 @@ impl ExecutionPolicy for SlicedTwap {
         unimplemented!("not in the action set; use fracs")
     }
     fn fracs(&mut self, obs: &Observation) -> [f64; 2] {
+        steps_left(self.horizon, obs.step);
         let due = |t: usize| (t * self.slices).div_ceil(self.horizon); // slices with step < t
         let k = due(obs.step);
         if due(obs.step + 1) == k || obs.remaining_inventory <= 0.0 {
@@ -175,7 +184,7 @@ impl ExecutionPolicy for FreeLookahead {
         if r <= 1e-9 {
             return [0.0, 0.0];
         }
-        let l = self.horizon - obs.step - 1;
+        let l = steps_left(self.horizon, obs.step);
         if l == 0 {
             return best_route(obs, r).1.map(|q| q / r);
         }

@@ -1,0 +1,4 @@
+first pass, at upper edge: h15 []
+first pass, at upper edge: h30 []
+first pass, at upper edge: h50 []
+first pass, at upper edge: h90 []
