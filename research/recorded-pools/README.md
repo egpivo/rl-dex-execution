@@ -17,7 +17,7 @@ Mean cost of the alternative minus that of quadratic urgency, in bps, with 95% t
 
 The criterion fixed before the test weeks were opened is met against linear urgency and not against equal slices. The stability criterion of the original protocol (same sign with no, immediate and estimated recovery) is not met. It had already failed on the tuning weeks; the main setting, the mean as the main tuning objective, and the present criterion were chosen after that.
 
-Outside prices from the test weeks had already been used in the experiment with historical prices (`research/task014`), so the two experiments are not wholly independent. The pool events of these weeks had not been examined in this study before this test. Full output: [results/report_test.txt](results/report_test.txt).
+Outside prices from the test weeks had already been used in the experiment with historical prices (`research/task014`), so the two experiments are not wholly independent. The pool events of these weeks had not been used in this study before this test. Full output: [results/report_test.txt](results/report_test.txt).
 
 ## Files
 
