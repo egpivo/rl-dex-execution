@@ -5,11 +5,12 @@
 //!
 //! This is the minimum cost of buying R' in l equal parts when each trade q
 //! costs alpha*q + beta*q^2. alpha = 0 is the quadratic-urgency rule of the
-//! paper, which leaves the linear part out. At l = 0 the published terminal
-//! charge applies.
+//! paper, which leaves the linear part out. At l = 0 the charge is not
+//! evaluated and the published terminal charge ranks the actions; the market's
+//! forced completion buys what is left after the last action.
 
 use crate::sim::env::{N_ACTIONS, Observation, action_spec};
-use crate::sim::execution_agent::ExecutionPolicy;
+use crate::sim::execution_agent::{ExecutionPolicy, steps_left};
 use crate::sim::risk_lookahead::RiskAwareLookahead;
 
 pub struct ContinuationLookahead {
@@ -19,10 +20,10 @@ pub struct ContinuationLookahead {
 }
 
 impl ContinuationLookahead {
-    pub fn new(alpha: f64, chi: f64) -> Self {
+    pub fn new(horizon: usize, alpha: f64, chi: f64) -> Self {
         Self {
             base: RiskAwareLookahead {
-                horizon: 50,
+                horizon,
                 kappa: 0.0,
                 eta: 0.0,
                 unfinished_penalty: 0.02,
@@ -38,10 +39,10 @@ impl ExecutionPolicy for ContinuationLookahead {
         "continuation_lookahead"
     }
     fn act(&mut self, obs: &Observation) -> usize {
+        let l = steps_left(self.base.horizon, obs.step);
         if obs.remaining_inventory <= 1e-9 {
             return 0;
         }
-        let l = self.base.horizon - obs.step - 1;
         let (a, c) = if l == 0 {
             (0.0, 0.0)
         } else {
@@ -72,8 +73,8 @@ mod tests {
     fn without_the_linear_part_it_is_the_quadratic_urgency_rule() {
         let eta = 480.0;
         let mut old = ChargedLookahead::new(Form::QuadraticInverse, 0.0, eta);
-        let mut new = ContinuationLookahead::new(0.0, eta * Form::QuadraticInverse.scale(50));
-        let mut lin = ContinuationLookahead::new(40.0, 500.0);
+        let mut new = ContinuationLookahead::new(50, 0.0, eta * Form::QuadraticInverse.scale(50));
+        let mut lin = ContinuationLookahead::new(50, 40.0, 500.0);
         let mut differs = false;
         for quantity in [5.0, 50.0, 100.0] {
             for seed in 30_000..30_040 {
@@ -92,6 +93,129 @@ mod tests {
             }
         }
         assert!(differs);
+    }
+
+    const HORIZONS: [usize; 4] = [15, 30, 50, 90];
+
+    fn env(h: usize, order: AgentOrder, seed: u64) -> ExecEnv {
+        let mut c = EnvConfig::baseline(MarketMode::DynamicDuopoly, seed);
+        c.order.horizon = h;
+        c.agent_order = order;
+        c.completion_rule = CompletionRule::ForcedTerminal;
+        ExecEnv::new(c)
+    }
+
+    /// Every action's score, from its definition; the rule takes the lowest.
+    fn by_hand(o: &Observation, h: usize, chi: f64) -> usize {
+        let l = h - 1 - o.step;
+        let v = |i: usize| {
+            let f = action_spec(i).1;
+            let (r, s) = (o.remaining_inventory, o.oracle_price);
+            let pools = [
+                (o.pool_a_inventory_y, o.pool_a_mid, o.pool_a_fee_buy),
+                (o.pool_b_inventory_y, o.pool_b_mid, o.pool_b_fee_buy),
+            ];
+            let now: f64 = (0..2)
+                .filter(|&k| f[k] > 0.0)
+                .map(|k| {
+                    let (y, p, fee) = pools[k];
+                    let q = r * f[k];
+                    p * y * q / (y - q) / (1.0 - fee) - q * s + o.gas_cost
+                })
+                .sum();
+            let left = r * (1.0 - f[0] - f[1]);
+            now + if l == 0 {
+                0.02 * s * left
+            } else {
+                chi / 1e4 * 50.0 * s * (left / 50.0).powi(2) / l as f64
+            }
+        };
+        (0..N_ACTIONS)
+            .min_by(|&a, &b| v(a).total_cmp(&v(b)))
+            .unwrap()
+    }
+
+    /// First to last step at every horizon: the scores are those of the
+    /// definition, the last action does not depend on chi, what it leaves is
+    /// bought by forced completion, and every order is completed.
+    #[test]
+    fn horizons_and_the_final_step() {
+        for h in HORIZONS {
+            let mut left_over = 0;
+            for order in [AgentOrder::Before, AgentOrder::Random, AgentOrder::After] {
+                for seed in 30_000..30_020 {
+                    let chi = 1500.0;
+                    let mut p = ContinuationLookahead::new(h, 0.0, chi);
+                    let mut e = env(h, order, seed);
+                    while !e.is_done() {
+                        let o = e.observe();
+                        let a = p.act(&o);
+                        assert_eq!(a, by_hand(&o, h, chi), "H {h} step {}", o.step);
+                        if o.step == h - 1 {
+                            for c in [0.0, 1.0, 1e9] {
+                                assert_eq!(a, ContinuationLookahead::new(h, 70.0, c).act(&o));
+                            }
+                        }
+                        e.step(a);
+                        let g = e.logs().last().unwrap();
+                        let f = action_spec(a).1;
+                        let rest = o.remaining_inventory * (1.0 - f[0] - f[1]);
+                        if o.step == h - 1 && rest > 1e-9 {
+                            left_over += 1;
+                            assert!(
+                                (g.agent_qty_a - o.remaining_inventory * f[0] - rest / 2.0).abs()
+                                    < 1e-9
+                            );
+                            assert!(g.remaining_after.abs() < 1e-9);
+                        } else if o.step < h - 1 {
+                            assert!((g.remaining_after - rest).abs() < 1e-9);
+                        }
+                    }
+                    let s = e.summary("t");
+                    assert_eq!(e.logs().len(), h);
+                    assert_eq!((s.n_steps, e.logs()[h - 1].step), (h, h - 1));
+                    assert!((s.completion_rate - 1.0).abs() < 1e-9);
+                    assert_eq!(s.terminal_penalty_bps, 0.0);
+                }
+            }
+            assert!(left_over > 0);
+        }
+    }
+
+    /// An order bought completely before the last step stays at zero.
+    #[test]
+    fn nothing_left_means_no_action() {
+        for h in HORIZONS {
+            let mut p = ContinuationLookahead::new(h, 0.0, 1500.0);
+            let mut e = env(h, AgentOrder::Before, 30_000);
+            e.step_fracs([0.5, 0.5]);
+            while !e.is_done() {
+                let a = p.act(&e.observe());
+                assert_eq!(a, 0);
+                e.step(a);
+            }
+            let s = e.summary("t");
+            assert_eq!(s.forced_terminal_cost_bps, 0.0);
+            assert!((s.completion_rate - 1.0).abs() < 1e-9);
+        }
+    }
+
+    /// Run in debug and release builds: a plain subtraction would wrap around.
+    #[test]
+    fn a_step_outside_the_horizon_stops_the_program() {
+        for h in HORIZONS {
+            for (step, ok) in [(0, true), (h - 1, true), (h, false), (h + 40, false)] {
+                for remaining in [50.0, 0.0] {
+                    let r = std::panic::catch_unwind(|| {
+                        let mut o = env(h, AgentOrder::Before, 30_000).observe();
+                        o.step = step;
+                        o.remaining_inventory = remaining;
+                        ContinuationLookahead::new(h, 0.0, 1500.0).act(&o)
+                    });
+                    assert_eq!(r.is_ok(), ok, "H {h} step {step}");
+                }
+            }
+        }
     }
 
     /// The closed form is the best split over a fine grid, for l = 2.

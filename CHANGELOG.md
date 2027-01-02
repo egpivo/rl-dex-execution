@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 (2027-01-02): code for version 3 of the paper
+- New title and README.
+- Task 014: historical outside prices (`research/task014/`). Task 015: other horizons and a fee of the observed form (`research/task015/`). Recorded pools on Base (`research/recorded-pools/`). Per-path output on Hugging Face under `data/task014/`, `data/task015/` and `data/recorded-pools/`.
+- Simulator: options for the horizon, outside prices from a file, and an observed-form fee. Defaults give the earlier results.
+- Machine names and local paths were replaced; no number, seed, selection or result changed.
+
 ## 2026-12-31
 - Table A19: linear against quadratic urgency with free sizes under reversed fees, from the archived Task 011 paths (`research/task012/`). `scripts/reproduce_rules.sh` now also covers Task 011. No new policy, tuning or evaluation block.
 

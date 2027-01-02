@@ -16,7 +16,9 @@
 
 use crate::sim::amm::Pool;
 use crate::sim::arbitrage::{ArbConfig, arbitrage_step};
-use crate::sim::fee::{ConstantFee, FeeInputs, FeeRule, LinearDynamicFee};
+use crate::sim::fee::{
+    ConstantFee, FeeInputs, FeeRule, LinearDynamicFee, ObservedFormFee, TickHistory,
+};
 use crate::sim::noise::{NoiseConfig, NoiseFlows, noise_flows};
 use crate::sim::oracle::{gbm_path, rolling_vol};
 use rand::Rng;
@@ -143,6 +145,9 @@ pub struct EnvConfig {
     pub pool_reserve_y: f64,
     pub constant_fee: f64,
     pub dynamic_fee: LinearDynamicFee,
+    /// If set, both pools use this fee instead of the rule of `mode` (Task 015 B).
+    #[serde(default)]
+    pub observed_fee: Option<ObservedFormFee>,
     // flows
     pub noise: NoiseConfig,
     pub arb: ArbConfig,
@@ -158,6 +163,10 @@ pub struct EnvConfig {
     pub lp_regime: LpRegime,
     /// JIT-searcher JIT/searcher layer (default None = baseline-duopoly semantics).
     pub jit_regime: JitRegime,
+    /// Outside prices for the whole episode (horizon + 2 values), rescaled to
+    /// start at `s0`. `None` simulates them. Other random streams are unaffected.
+    #[serde(skip)]
+    pub price_path: Option<std::sync::Arc<Vec<f64>>>,
     pub seed: u64,
 }
 
@@ -179,6 +188,7 @@ impl EnvConfig {
             pool_reserve_y: 1_000.0,
             constant_fee: 0.003,
             dynamic_fee: LinearDynamicFee::duopoly_default(),
+            observed_fee: None,
             noise: NoiseConfig::default(),
             arb: ArbConfig::default(),
             agent_gas_cost: 2.0,
@@ -187,6 +197,7 @@ impl EnvConfig {
             completion_rule: CompletionRule::Standard,
             lp_regime: LpRegime::Frozen,
             jit_regime: JitRegime::None,
+            price_path: None,
             seed,
         }
     }
@@ -336,6 +347,7 @@ pub struct ExecEnv {
     pub cfg: EnvConfig,
     pools: Vec<Pool>,
     prices: Vec<f64>,
+    ticks: Vec<TickHistory>,
     t: usize,
     remaining: f64,
     filled: f64,
@@ -374,6 +386,7 @@ impl ExecEnv {
         let mut env = Self {
             pools: Vec::new(),
             prices: Vec::new(),
+            ticks: Vec::new(),
             t: 0,
             remaining: 0.0,
             filled: 0.0,
@@ -410,17 +423,30 @@ impl ExecEnv {
 
     pub fn reset(&mut self, seed: u64) {
         self.cfg.seed = seed;
-        self.prices = gbm_path(
-            self.cfg.order.horizon + 1,
-            self.cfg.s0,
-            self.cfg.mu,
-            self.cfg.sigma,
-            self.cfg.dt,
-            seed,
-        );
+        self.prices = match &self.cfg.price_path {
+            Some(p) => {
+                assert_eq!(p.len(), self.cfg.order.horizon + 2, "price path length");
+                assert!(p.iter().all(|x| x.is_finite() && *x > 0.0), "bad price");
+                let scale = self.cfg.s0 / p[0];
+                p.iter().map(|x| x * scale).collect()
+            }
+            None => gbm_path(
+                self.cfg.order.horizon + 1,
+                self.cfg.s0,
+                self.cfg.mu,
+                self.cfg.sigma,
+                self.cfg.dt,
+                seed,
+            ),
+        };
         let fee = self.cfg.constant_fee;
         self.pools = (0..2)
             .map(|_| Pool::new(self.cfg.pool_reserve_x, self.cfg.pool_reserve_y, fee, fee))
+            .collect();
+        self.ticks = self
+            .pools
+            .iter()
+            .map(|p| TickHistory::new(p.mid_price()))
             .collect();
         self.t = 0;
         self.remaining = self.cfg.order.quantity;
@@ -462,6 +488,14 @@ impl ExecEnv {
     }
 
     fn update_fees(&mut self) {
+        if let Some(f) = self.cfg.observed_fee {
+            for (p, h) in self.pools.iter_mut().zip(&mut self.ticks) {
+                h.push(p.mid_price());
+                p.fee_buy = h.fee(&f);
+                p.fee_sell = p.fee_buy;
+            }
+            return;
+        }
         let oracle = self.oracle_now();
         let imb: Vec<f64> = self
             .pools

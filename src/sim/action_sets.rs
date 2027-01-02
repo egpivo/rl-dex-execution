@@ -6,7 +6,7 @@
 //!             less), by the cheapest estimated route (`best_route`).
 
 use crate::sim::env::{N_ACTIONS, Observation, action_spec};
-use crate::sim::execution_agent::{ExecutionPolicy, best_route, pool_cost};
+use crate::sim::execution_agent::{ExecutionPolicy, best_route, pool_cost, steps_left};
 
 pub const SIZES: [f64; 15] = [
     0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12, 0.15, 0.20, 0.30, 0.50, 1.0,
@@ -72,7 +72,7 @@ impl ExecutionPolicy for SetLookahead {
         if r <= 1e-9 {
             return 0;
         }
-        let l = self.horizon - obs.step - 1;
+        let l = steps_left(self.horizon, obs.step);
         let (q, s) = (r / obs.remaining_frac, obs.oracle_price);
         let mut best = (0, f64::INFINITY);
         for a in 0..self.set.len() {
@@ -123,7 +123,7 @@ mod tests {
             kappa: 0.0,
             chi: 2209.0,
         };
-        let mut old = ContinuationLookahead::new(0.0, 2209.0);
+        let mut old = ContinuationLookahead::new(50, 0.0, 2209.0);
         for seed in 30_000..30_040 {
             let mut e = env(seed);
             while !e.is_done() {

@@ -3,6 +3,7 @@
 //! (`SetLookahead` on the split or sizes action set), plus `twap`. Replayed policies
 //! named split_* or sizes_* use that action set. Order size and gas can be changed (Task 007),
 //! and so can the fee rule and arbitrage speed, with --set KEY=VALUE (Task 008).
+//! --horizon changes the number of steps and --observed-fee MIN:SLOPE:CAP (ppm) the fee (Task 015).
 //!   tune: ORDER:FORM:kappa:eta lines -> summary per candidate
 //!   run:  NAME:ORDER:FORM:kappa:eta (or NAME:ORDER:twap) and/or replayed action
 //!         strings -> the same episode and step records as exec_diagnostics,
@@ -16,9 +17,11 @@ use amm_lab::sim::env::{
     Observation, action_spec,
 };
 use amm_lab::sim::execution_agent::{ExecutionPolicy, FreeLookahead, SlicedTwap, TwapPolicy};
+use amm_lab::sim::fee::ObservedFormFee;
 use clap::Parser;
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, BufWriter, Write};
+use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[derive(Parser)]
@@ -38,6 +41,9 @@ struct Args {
     /// CSV seed,sigma (annualized); default is the baseline 0.5
     #[arg(long)]
     sigmas: Option<String>,
+    /// CSV seed,p0,...,p51: outside prices per episode instead of simulated ones (Task 014)
+    #[arg(long, conflicts_with = "sigmas")]
+    paths: Option<String>,
     #[arg(long)]
     out: String,
     #[arg(long)]
@@ -50,6 +56,12 @@ struct Args {
     /// Gas per pool touched, in X
     #[arg(long, default_value_t = 2.0)]
     gas: f64,
+    /// Steps per order; replayed actions and price files need 50
+    #[arg(long, default_value_t = 50)]
+    horizon: usize,
+    /// Fee of the observed form, MIN:SLOPE:CAP in ppm, ppm per tick, ppm
+    #[arg(long, conflicts_with = "set")]
+    observed_fee: Option<String>,
     /// Market parameter KEY=VALUE, repeatable; keys in `set`
     #[arg(long)]
     set: Vec<String>,
@@ -57,8 +69,11 @@ struct Args {
 
 struct Market {
     sigma: Option<HashMap<u64, f64>>,
+    paths: Option<HashMap<u64, Arc<Vec<f64>>>>,
     quantity: f64,
     gas: f64,
+    horizon: usize,
+    observed_fee: Option<ObservedFormFee>,
     set: Vec<(String, f64)>,
 }
 
@@ -103,11 +118,16 @@ fn env(seed: u64, order: AgentOrder, rule: CompletionRule, sig: &Market) -> Exec
     cfg.completion_rule = rule;
     cfg.order.quantity = sig.quantity;
     cfg.agent_gas_cost = sig.gas;
+    cfg.order.horizon = sig.horizon;
+    cfg.observed_fee = sig.observed_fee;
     for (k, v) in &sig.set {
         set(&mut cfg, k, *v);
     }
     if let Some(m) = &sig.sigma {
         cfg.sigma = m[&seed];
+    }
+    if let Some(m) = &sig.paths {
+        cfg.price_path = Some(m[&seed].clone());
     }
     ExecEnv::new(cfg)
 }
@@ -120,9 +140,9 @@ fn lines(p: &str) -> Vec<String> {
         .collect()
 }
 
-fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
+fn rule(f: &[&str], horizon: usize) -> Box<dyn ExecutionPolicy> {
     if f[0] == "twap" {
-        return Box::new(TwapPolicy { horizon: 50 });
+        return Box::new(TwapPolicy { horizon });
     }
     if f[0] == "AS" || f[0] == "AZ" {
         return Box::new(SetLookahead {
@@ -131,31 +151,34 @@ fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
             } else {
                 ActionSet::Sizes
             },
-            horizon: 50,
+            horizon,
             kappa: f[1].parse().unwrap(),
             chi: f[2].parse().unwrap(),
         });
     }
     if f[0] == "FL" {
         return Box::new(FreeLookahead {
-            horizon: 50,
+            horizon,
             kappa: f[1].parse().unwrap(),
             chi: f[2].parse().unwrap(),
         });
     }
     if f[0] == "SL" {
         return Box::new(SlicedTwap {
-            horizon: 50,
+            horizon,
             slices: f[2].parse().unwrap(),
             route: f[1].parse().unwrap(),
         });
     }
     if f[0] == "CL" {
         return Box::new(ContinuationLookahead::new(
+            horizon,
             f[1].parse().unwrap(),
             f[2].parse().unwrap(),
         ));
     }
+    // LI, LW, QI, QW: their common scale is defined at 50 steps
+    assert_eq!(horizon, 50, "{} needs 50 steps", f[0]);
     Box::new(ChargedLookahead::new(
         Form::parse(f[0]),
         f[1].parse().unwrap(),
@@ -179,7 +202,7 @@ fn tune(a: &Args, sig: &Market) {
                         let (mut x, mut fail, mut expo) = (Vec::new(), 0usize, 0.0);
                         for seed in a.seed_base..a.seed_base + a.n_seeds {
                             let mut e = env(seed, order, CompletionRule::ForcedTerminal, sig);
-                            let mut p = rule(&f[1..]);
+                            let mut p = rule(&f[1..], sig.horizon);
                             while !e.is_done() {
                                 let w = p.fracs(&e.observe());
                                 e.step_fracs(w);
@@ -189,7 +212,7 @@ fn tune(a: &Args, sig: &Market) {
                                 .iter()
                                 .map(|l| (l.remaining_after / sig.quantity).powi(2))
                                 .sum::<f64>()
-                                / 50.0;
+                                / sig.horizon as f64;
                             let m = e.summary("r");
                             if !m.shortfall_bps.is_finite()
                                 || (m.completion_rate - 1.0).abs() > 1e-9
@@ -324,7 +347,7 @@ fn run(a: &Args, sig: &Market) {
     for l in lines(&a.rules) {
         let f: Vec<&str> = l.split(':').collect();
         for seed in a.seed_base..a.seed_base + a.n_seeds {
-            let mut p = rule(&f[2..]);
+            let mut p = rule(&f[2..], sig.horizon);
             emit(
                 f[0],
                 f[1],
@@ -347,10 +370,34 @@ fn main() {
             })
             .collect()
     });
+    let paths = a.paths.as_ref().map(|p| {
+        lines(p)
+            .iter()
+            .skip(1)
+            .map(|l| {
+                let (s, r) = l.split_once(',').unwrap();
+                let v = r.split(',').map(|x| x.parse().unwrap()).collect();
+                (s.parse().unwrap(), Arc::new(v))
+            })
+            .collect()
+    });
     let sig = Market {
         sigma,
+        paths,
         quantity: a.quantity,
         gas: a.gas,
+        horizon: a.horizon,
+        observed_fee: a.observed_fee.as_ref().map(|x| {
+            let v: Vec<f64> = x.split(':').map(|y| y.parse().unwrap()).collect();
+            let [min_ppm, ppm_per_tick, cap_ppm] = v[..] else {
+                panic!("MIN:SLOPE:CAP")
+            };
+            ObservedFormFee {
+                min_ppm,
+                ppm_per_tick,
+                cap_ppm,
+            }
+        }),
         set: a
             .set
             .iter()
@@ -371,11 +418,72 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn rule(f: &[&str]) -> Box<dyn ExecutionPolicy> {
+        super::rule(f, 50)
+    }
+
+    /// Slope zero is the constant-fee market. Otherwise the fees in the records
+    /// are those of the definition, from the pool prices before each step.
+    #[test]
+    fn observed_form_fee_in_the_market() {
+        let fee = |a, b, c| {
+            let mut m = market(None);
+            m.observed_fee = Some(ObservedFormFee {
+                min_ppm: a,
+                ppm_per_tick: b,
+                cap_ppm: c,
+            });
+            m
+        };
+        let (mut low, mut cap) = (0, 0);
+        for seed in 30_000..30_020u64 {
+            for order in [AgentOrder::Before, AgentOrder::Random, AgentOrder::After] {
+                for r in RULES {
+                    let go = |m: &Market| {
+                        let mut p = rule(r);
+                        episode(seed, order, m, |o, _| p.fracs(o))
+                    };
+                    let (a, b) = (
+                        go(&fee(500.0, 0.0, 550.0)),
+                        go(&with(&[("constant", 0.0005)])),
+                    );
+                    assert_eq!((a.0.shortfall_bps, a.2, a.3), (b.0.shortfall_bps, b.2, b.3));
+                }
+                let m = fee(325.0, 3.0, 550.0);
+                let mut e = env(seed, order, CompletionRule::ForcedTerminal, &m);
+                let mut p = rule(&["FL", "0", "2000"]);
+                let mut k: Vec<[f64; 2]> = Vec::new();
+                while !e.is_done() {
+                    let o = e.observe();
+                    k.push([o.pool_a_mid, o.pool_b_mid].map(|x| x.ln() / 1.0001f64.ln()));
+                    let t = k.len() - 1;
+                    for (i, f) in [(0, o.pool_a_fee_buy), (1, o.pool_b_fee_buy)] {
+                        let mean = (0..10).map(|j| k[t.saturating_sub(j)][i]).sum::<f64>() / 10.0;
+                        let want = (325.0 + 3.0 * (k[t][i] - mean).abs()).min(550.0);
+                        assert!((f * 1e6 - want).abs() < 1e-6);
+                        low += (want < 400.0) as i32;
+                        cap += (want == 550.0) as i32;
+                    }
+                    assert_eq!(
+                        (o.pool_a_fee_buy, o.pool_b_fee_buy),
+                        (o.pool_a_fee_sell, o.pool_b_fee_sell)
+                    );
+                    let w = p.fracs(&o);
+                    e.step_fracs(w);
+                }
+            }
+        }
+        assert!(low > 0 && cap > 0);
+    }
+
     fn market(sigma: Option<HashMap<u64, f64>>) -> Market {
         Market {
             sigma,
+            paths: None,
             quantity: 50.0,
             gas: 2.0,
+            horizon: 50,
+            observed_fee: None,
             set: vec![],
         }
     }
@@ -384,6 +492,83 @@ mod tests {
         let mut m = market(None);
         m.set = set.iter().map(|(k, v)| (k.to_string(), *v)).collect();
         m
+    }
+
+    fn on_path(seed: u64, p: Vec<f64>) -> Market {
+        let mut m = market(None);
+        m.paths = Some(HashMap::from([(seed, Arc::new(p))]));
+        m
+    }
+
+    const RULES: [&[&str]; 5] = [
+        &["CL", "0", "2209"],
+        &["LI", "16", "0"],
+        &["SL", "G", "20"],
+        &["FL", "0", "3000"],
+        &["SL", "O", "20"],
+    ];
+
+    /// The simulated prices, supplied as a path, give the stored results exactly.
+    #[test]
+    fn supplied_gaussian_path_changes_nothing() {
+        for seed in 30_000..30_020u64 {
+            let c = EnvConfig::baseline(MarketMode::DynamicDuopoly, seed);
+            let g = amm_lab::sim::oracle::gbm_path(51, c.s0, c.mu, c.sigma, c.dt, seed);
+            for order in [AgentOrder::Before, AgentOrder::Random, AgentOrder::After] {
+                for r in RULES {
+                    let go = |m: &Market| {
+                        let mut p = rule(r);
+                        episode(seed, order, m, |o, _| p.fracs(o))
+                    };
+                    let (a, b) = (go(&market(None)), go(&on_path(seed, g.clone())));
+                    assert_eq!((a.0.shortfall_bps, a.2, a.3), (b.0.shortfall_bps, b.2, b.3));
+                }
+            }
+        }
+    }
+
+    /// Paths that agree up to step k give the same observations and purchases up to k.
+    #[test]
+    fn future_prices_are_not_observed() {
+        for seed in 30_000..30_010u64 {
+            let c = EnvConfig::baseline(MarketMode::DynamicDuopoly, seed);
+            let g = amm_lab::sim::oracle::gbm_path(51, c.s0, c.mu, c.sigma, c.dt, seed);
+            for k in [0usize, 10, 30, 49] {
+                let h: Vec<f64> = g
+                    .iter()
+                    .enumerate()
+                    .map(|(i, x)| if i > k { x * 1.05 } else { *x })
+                    .collect();
+                for order in [AgentOrder::Before, AgentOrder::Random, AgentOrder::After] {
+                    for r in RULES {
+                        let go = |p: &Vec<f64>| {
+                            let (mut q, mut seen) = (rule(r), Vec::new());
+                            episode(seed, order, &on_path(seed, p.clone()), |o, _| {
+                                let a = q.fracs(o);
+                                seen.push((o.to_vec(), a));
+                                a
+                            });
+                            seen
+                        };
+                        let (a, b) = (go(&g), go(&h));
+                        assert_eq!(a[..=k], b[..=k]);
+                        assert!(k == 49 || a[k + 1].0 != b[k + 1].0);
+                    }
+                }
+            }
+        }
+    }
+
+    /// Only relative prices matter: the level of the input is rescaled away.
+    #[test]
+    fn price_level_is_rescaled() {
+        let p: Vec<f64> = (0..52).map(|i| 1.0 + 0.001 * (i % 7) as f64).collect();
+        let q: Vec<f64> = p.iter().map(|x| x * 2048.0).collect();
+        let go = |v: Vec<f64>| {
+            let mut r = rule(RULES[0]);
+            episode(1, AgentOrder::After, &on_path(1, v), |o, _| r.fracs(o))
+        };
+        assert_eq!(go(p).0.shortfall_bps, go(q).0.shortfall_bps);
     }
 
     /// 50 slices on the action set is the paper's TWAP; equal slices are equal,

@@ -1,0 +1,15 @@
+O:before:CL:0:4008.9766
+P:before:CL:0:3445
+U:before:CL:0:2262.9628
+S:before:CL:0:4073.33304
+F:before:CL:0:2209.28
+O:random:CL:0:2489.2591
+P:random:CL:0:3559
+U:random:CL:0:2262.9628
+S:random:CL:0:4073.33304
+F:random:CL:0:2209.28
+O:after:CL:0:1700.1974
+P:after:CL:0:2545
+U:after:CL:0:1700.1974
+S:after:CL:0:3060.35532
+F:after:CL:0:1380.8

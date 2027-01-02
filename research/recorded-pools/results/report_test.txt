@@ -1,0 +1,428 @@
+WEEKS ['2025-06-16', '2025-10-13', '2026-01-12', '2026-02-09', '2026-04-20', '2026-05-11', '2026-05-25']  
+
+DATA: every swap replayed from the events; exchange prices
+   2025-06-16 Uniswap: 192138 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 192138; Slipstream: 148967 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 148967; seconds without a candle: ETHUSDT 0, USDCUSDT 0 of 606920; new contract False, fee changes 0
+   2025-10-13 Uniswap: 457529 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 457529; Slipstream: 298157 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 298157; seconds without a candle: ETHUSDT 0, USDCUSDT 0 of 606920; new contract False, fee changes 0
+   2026-01-12 Uniswap: 317478 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 317478; Slipstream: 210033 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 210033; seconds without a candle: ETHUSDT 0, USDCUSDT 0 of 606920; new contract False, fee changes 0
+   2026-02-09 Uniswap: 390916 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 390916; Slipstream: 245148 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 245148; seconds without a candle: ETHUSDT 0, USDCUSDT 0 of 606920; new contract False, fee changes 0
+   2026-04-20 Uniswap: 143296 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 143296; Slipstream: 133722 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 133722; seconds without a candle: ETHUSDT 0, USDCUSDT 0 of 606920; new contract True, fee changes 0
+   2026-05-11 Uniswap: 147864 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 147864; Slipstream: 192441 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 192441; seconds without a candle: ETHUSDT 0, USDCUSDT 0 of 606920; new contract True, fee changes 1
+   2026-05-25 Uniswap: 153637 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 153637; Slipstream: 246171 swaps, 0 not reproduced ($0 in the first 200), liquidity equal in 246171; seconds without a candle: ETHUSDT 0, USDCUSDT 0 of 606920; new contract True, fee changes 0
+
+PART A: cost of the second trade after one minute, predicted minus real (bps)
+  uniswap         none       n 504 (failed 0) mean +2.98 [2.56, 3.43] MAE 3.83 RMSE 5.82 | moves 1-3 bps: mean +1.59 MAE 2.73 | 3 bps and more: mean +6.26 MAE 6.45
+  uniswap         immediate  n 504 (failed 0) mean -0.33 [-0.71, 0.05] MAE 2.64 RMSE 3.21 | moves 1-3 bps: mean +0.02 MAE 2.57 | 3 bps and more: mean -1.15 MAE 2.79
+  uniswap         estimated  n 504 (failed 0) mean -0.45 [-0.81, -0.10] MAE 2.64 RMSE 3.20 | moves 1-3 bps: mean -0.22 MAE 2.59 | 3 bps and more: mean -0.97 MAE 2.74
+  slipstream_old  none       n 320 (failed 0) mean +3.06 [2.41, 3.84] MAE 3.96 RMSE 5.89 | moves 1-3 bps: mean +1.33 MAE 2.46 | 3 bps and more: mean +6.88 MAE 7.24
+  slipstream_old  immediate  n 320 (failed 0) mean -0.06 [-0.52, 0.38] MAE 2.43 RMSE 3.22 | moves 1-3 bps: mean -0.27 MAE 2.23 | 3 bps and more: mean +0.40 MAE 2.87
+  slipstream_old  estimated  n 320 (failed 0) mean +0.06 [-0.40, 0.48] MAE 2.43 RMSE 3.21 | moves 1-3 bps: mean -0.17 MAE 2.22 | 3 bps and more: mean +0.58 MAE 2.89
+  slipstream_new  none       n 177 (failed 0) mean +2.34 [1.77, 2.78] MAE 2.64 RMSE 3.59 | moves 1-3 bps: mean +1.73 MAE 2.05 | 3 bps and more: mean +6.62 MAE 6.76
+  slipstream_new  immediate  n 177 (failed 0) mean +0.35 [-0.17, 0.65] MAE 1.29 RMSE 1.73 | moves 1-3 bps: mean +0.25 MAE 1.20 | 3 bps and more: mean +1.09 MAE 1.92
+  slipstream_new  estimated  n 177 (failed 0) mean +0.35 [-0.17, 0.65] MAE 1.29 RMSE 1.73 | moves 1-3 bps: mean +0.25 MAE 1.20 | 3 bps and more: mean +1.09 MAE 1.92
+  error used in the stability criterion: 0.446 bps (Uniswap 0.446, Slipstream 0.166)
+
+=== MAIN: ['2025-06-16', '2025-10-13', '2026-01-12', '2026-02-09', '2026-04-20']
+MAIN COMPARISONS: other rule minus quadratic, bps
+   linear   25 first +1.06  weekly t [0.56, 1.56]  days [0.75, 1.36]  weeks +1.40 +1.14 +0.53 +1.46 +0.76  positive 5/5  tail +16.5
+   linear   25 last  +1.33  weekly t [0.54, 2.12]  days [0.97, 1.70]  weeks +1.53 +2.11 +0.69 +1.68 +0.66  positive 5/5  tail +17.7
+   linear  100 first +1.78  weekly t [0.30, 3.26]  days [1.22, 2.28]  weeks +0.37 +0.87 +1.73 +3.12 +2.82  positive 5/5  tail -9.9
+   linear  100 last  +2.05  weekly t [0.61, 3.50]  days [1.49, 2.54]  weeks +0.40 +1.66 +2.02 +3.54 +2.63  positive 5/5  tail -9.5
+   -> linear: CONFIRMED
+   equal    25 first +1.32  weekly t [0.04, 2.60]  days [0.89, 1.76]  weeks +2.65 +1.73 +0.91 +1.46 -0.15  positive 4/5  tail +6.6
+   equal    25 last  +0.33  weekly t [-0.57, 1.23]  days [-0.02, 0.70]  weeks +1.43 +0.27 +0.33 +0.21 -0.60  positive 4/5  tail +4.1
+   equal   100 first +0.24  weekly t [-0.61, 1.09]  days [-0.09, 0.58]  weeks +1.03 +0.67 +0.10 +0.17 -0.77  positive 4/5  tail -2.8
+   equal   100 last  -0.67  weekly t [-1.24, -0.11]  days [-1.00, -0.32]  weeks +0.04 -0.86 -0.49 -1.04 -1.01  positive 1/5  tail -5.1
+   -> equal: NOT CONFIRMED (not evidence that there is no gain)
+   twap     25 first +2.32  weekly t [0.77, 3.87]  days [1.84, 2.81]  weeks +3.67 +3.21 +1.69 +2.49 +0.54  positive 5/5  tail -19.6
+   twap     25 last  +1.43  weekly t [0.32, 2.55]  days [1.04, 1.82]  weeks +2.51 +1.93 +1.25 +1.37 +0.09  positive 5/5  tail -22.0
+   twap    100 first +3.21  weekly t [1.67, 4.75]  days [2.77, 3.65]  weeks +3.96 +4.79 +2.33 +3.30 +1.68  positive 5/5  tail -26.0
+   twap    100 last  +2.54  weekly t [1.40, 3.67]  days [2.17, 2.91]  weeks +3.11 +3.71 +2.14 +2.42 +1.32  positive 5/5  tail -35.4
+   mean cost / CVaR95
+    25 first quadratic 3.38 / 81.4 linear 4.44 / 97.9 equal 4.70 / 88.0 twap 5.70 / 61.8
+    25 last quadratic 4.60 / 84.5 linear 5.94 / 102.2 equal 4.93 / 88.5 twap 6.03 / 62.5
+    100 first quadratic 5.44 / 92.1 linear 7.22 / 82.2 equal 5.68 / 89.3 twap 8.65 / 66.1
+    100 last quadratic 6.63 / 95.0 linear 8.69 / 85.5 equal 5.96 / 89.9 twap 9.17 / 59.6
+TUNED FOR MEAN AND TAIL: other rule minus quadratic, bps
+   linear   25 first +2.94  weekly t [1.18, 4.70]  days [2.48, 3.42]  weeks +1.63 +1.72 +2.46 +4.53 +4.37  positive 5/5  tail +3.0
+   linear   25 last  +1.85  weekly t [0.68, 3.03]  days [1.47, 2.24]  weeks +1.18 +0.76 +1.92 +3.20 +2.19  positive 5/5  tail +3.7
+   linear  100 first -0.10  weekly t [-0.84, 0.65]  days [-0.50, 0.32]  weeks -0.37 +0.01 +0.06 +0.72 -0.90  positive 3/5  tail +17.1
+   linear  100 last  +1.75  weekly t [0.90, 2.61]  days [1.36, 2.19]  weeks +0.92 +1.74 +1.82 +2.82 +1.48  positive 5/5  tail +10.7
+   equal    25 first -2.85  weekly t [-5.18, -0.52]  days [-3.44, -2.29]  weeks -1.03 -1.37 -2.99 -3.11 -5.76  positive 0/5  tail +60.1
+   equal    25 last  -2.86  weekly t [-4.43, -1.28]  days [-3.37, -2.36]  weeks -0.82 -2.47 -3.38 -3.66 -3.96  positive 0/5  tail +51.7
+   equal   100 first -4.07  weekly t [-7.69, -0.46]  days [-4.99, -3.17]  weeks -1.13 -1.36 -4.08 -5.88 -7.90  positive 0/5  tail +44.9
+   equal   100 last  -3.61  weekly t [-6.09, -1.14]  days [-4.37, -2.88]  weeks -0.72 -2.58 -4.04 -5.65 -5.08  positive 0/5  tail +36.4
+   twap     25 first -1.82  weekly t [-4.49, 0.86]  days [-2.49, -1.17]  weeks +0.05 +0.17 -2.12 -2.04 -5.14  positive 2/5  tail +22.5
+   twap     25 last  -1.72  weekly t [-3.55, 0.11]  days [-2.27, -1.16]  weeks +0.31 -0.73 -2.40 -2.46 -3.32  positive 1/5  tail +14.3
+   twap    100 first -1.07  weekly t [-5.33, 3.19]  days [-2.15, -0.00]  weeks +1.86 +2.82 -1.71 -2.75 -5.57  positive 2/5  tail +10.3
+   twap    100 last  -0.37  weekly t [-3.39, 2.65]  days [-1.21, 0.47]  weeks +2.39 +2.08 -1.38 -2.16 -2.77  positive 2/5  tail +2.0
+   mean cost / CVaR95
+    25 first quadratic 7.55 / 27.9 linear 10.49 / 30.8 equal 4.70 / 88.0 twap 5.73 / 50.4
+    25 last quadratic 7.79 / 36.8 linear 9.64 / 40.5 equal 4.93 / 88.5 twap 6.07 / 51.1
+    100 first quadratic 9.75 / 44.4 linear 9.65 / 61.5 equal 5.68 / 89.3 twap 8.68 / 54.7
+    100 last quadratic 9.58 / 53.6 linear 11.33 / 64.3 equal 5.96 / 89.9 twap 9.20 / 55.6
+
+=== WITHOUT 2026-04-20 (descriptive): ['2025-06-16', '2025-10-13', '2026-01-12', '2026-02-09']
+MAIN COMPARISONS: other rule minus quadratic, bps
+   linear   25 first +1.13  weekly t [0.46, 1.81]  days [0.75, 1.49]  weeks +1.40 +1.14 +0.53 +1.46  positive 4/4  tail +18.7
+   linear   25 last  +1.50  weekly t [0.55, 2.45]  days [1.07, 1.91]  weeks +1.53 +2.11 +0.69 +1.68  positive 4/4  tail +20.3
+   linear  100 first +1.52  weekly t [-0.39, 3.44]  days [0.88, 2.11]  weeks +0.37 +0.87 +1.73 +3.12  positive 4/4  tail -10.8
+   linear  100 last  +1.91  weekly t [-0.15, 3.96]  days [1.26, 2.50]  weeks +0.40 +1.66 +2.02 +3.54  positive 4/4  tail -10.5
+   equal    25 first +1.69  weekly t [0.53, 2.84]  days [1.27, 2.10]  weeks +2.65 +1.73 +0.91 +1.46  positive 4/4  tail +5.3
+   equal    25 last  +0.56  weekly t [-0.36, 1.49]  days [0.17, 0.95]  weeks +1.43 +0.27 +0.33 +0.21  positive 4/4  tail +2.4
+   equal   100 first +0.49  weekly t [-0.21, 1.19]  days [0.14, 0.85]  weeks +1.03 +0.67 +0.10 +0.17  positive 4/4  tail -4.8
+   equal   100 last  -0.59  weekly t [-1.35, 0.17]  days [-0.98, -0.16]  weeks +0.04 -0.86 -0.49 -1.04  positive 1/4  tail -7.4
+   twap     25 first +2.77  weekly t [1.38, 4.15]  days [2.32, 3.21]  weeks +3.67 +3.21 +1.69 +2.49  positive 4/4  tail -22.5
+   twap     25 last  +1.76  weekly t [0.85, 2.68]  days [1.37, 2.13]  weeks +2.51 +1.93 +1.25 +1.37  positive 4/4  tail -25.2
+   twap    100 first +3.60  weekly t [1.95, 5.25]  days [3.15, 4.02]  weeks +3.96 +4.79 +2.33 +3.30  positive 4/4  tail -29.5
+   twap    100 last  +2.84  weekly t [1.72, 3.97]  days [2.45, 3.22]  weeks +3.11 +3.71 +2.14 +2.42  positive 4/4  tail -39.9
+   mean cost / CVaR95
+    25 first quadratic 3.02 / 88.5 linear 4.15 / 107.2 equal 4.71 / 93.8 twap 5.79 / 66.0
+    25 last quadratic 4.23 / 91.9 linear 5.73 / 112.2 equal 4.79 / 94.3 twap 6.00 / 66.7
+    100 first quadratic 5.22 / 100.0 linear 6.74 / 89.2 equal 5.71 / 95.2 twap 8.81 / 70.6
+    100 last quadratic 6.46 / 103.1 linear 8.37 / 92.7 equal 5.87 / 95.8 twap 9.30 / 63.2
+TUNED FOR MEAN AND TAIL: other rule minus quadratic, bps
+   linear   25 first +2.59  weekly t [0.44, 4.74]  days [2.12, 3.11]  weeks +1.63 +1.72 +2.46 +4.53  positive 4/4  tail +1.8
+   linear   25 last  +1.77  weekly t [0.06, 3.47]  days [1.30, 2.24]  weeks +1.18 +0.76 +1.92 +3.20  positive 4/4  tail +3.8
+   linear  100 first +0.11  weekly t [-0.62, 0.83]  days [-0.35, 0.57]  weeks -0.37 +0.01 +0.06 +0.72  positive 3/4  tail +19.3
+   linear  100 last  +1.82  weekly t [0.59, 3.06]  days [1.33, 2.35]  weeks +0.92 +1.74 +1.82 +2.82  positive 4/4  tail +12.3
+   equal    25 first -2.12  weekly t [-3.84, -0.41]  days [-2.51, -1.73]  weeks -1.03 -1.37 -2.99 -3.11  positive 0/4  tail +64.2
+   equal    25 last  -2.58  weekly t [-4.62, -0.54]  days [-3.19, -2.02]  weeks -0.82 -2.47 -3.38 -3.66  positive 0/4  tail +55.0
+   equal   100 first -3.11  weekly t [-6.74, 0.52]  days [-3.96, -2.31]  weeks -1.13 -1.36 -4.08 -5.88  positive 0/4  tail +47.8
+   equal   100 last  -3.25  weekly t [-6.59, 0.09]  days [-4.15, -2.44]  weeks -0.72 -2.58 -4.04 -5.65  positive 0/4  tail +38.4
+   twap     25 first -0.99  weekly t [-3.00, 1.03]  days [-1.44, -0.52]  weeks +0.05 +0.17 -2.12 -2.04  positive 2/4  tail +24.1
+   twap     25 last  -1.32  weekly t [-3.47, 0.83]  days [-1.94, -0.73]  weeks +0.31 -0.73 -2.40 -2.46  positive 1/4  tail +15.0
+   twap    100 first +0.05  weekly t [-4.24, 4.35]  days [-0.94, 1.03]  weeks +1.86 +2.82 -1.71 -2.75  positive 2/4  tail +10.6
+   twap    100 last  +0.23  weekly t [-3.49, 3.95]  days [-0.72, 1.15]  weeks +2.39 +2.08 -1.38 -2.16  positive 2/4  tail +1.5
+   mean cost / CVaR95
+    25 first quadratic 6.83 / 29.6 linear 9.42 / 31.4 equal 4.71 / 93.8 twap 5.84 / 53.7
+    25 last quadratic 7.38 / 39.3 linear 9.14 / 43.1 equal 4.79 / 94.3 twap 6.06 / 54.3
+    100 first quadratic 8.83 / 47.5 linear 8.93 / 66.7 equal 5.71 / 95.2 twap 8.88 / 58.1
+    100 last quadratic 9.12 / 57.4 linear 10.94 / 69.7 equal 5.87 / 95.8 twap 9.35 / 58.9
+
+=== EXTRA 2026-05-11: ['2026-05-11']
+MAIN COMPARISONS: other rule minus quadratic, bps
+   linear   25 first +0.60  weekly t [nan, nan]  days [0.14, 1.03]  weeks +0.60  positive 1/1  tail +4.5
+   linear   25 last  +0.37  weekly t [nan, nan]  days [-0.04, 0.78]  weeks +0.37  positive 1/1  tail +4.1
+   linear  100 first +1.92  weekly t [nan, nan]  days [1.34, 2.40]  weeks +1.92  positive 1/1  tail -5.5
+   linear  100 last  +1.91  weekly t [nan, nan]  days [1.34, 2.40]  weeks +1.91  positive 1/1  tail -5.3
+   equal    25 first -0.10  weekly t [nan, nan]  days [-0.39, 0.12]  weeks -0.10  positive 0/1  tail +24.1
+   equal    25 last  -0.48  weekly t [nan, nan]  days [-0.79, -0.20]  weeks -0.48  positive 0/1  tail +23.4
+   equal   100 first -0.44  weekly t [nan, nan]  days [-0.84, -0.05]  weeks -0.44  positive 0/1  tail +13.1
+   equal   100 last  -0.54  weekly t [nan, nan]  days [-0.94, -0.15]  weeks -0.54  positive 0/1  tail +12.8
+   twap     25 first +0.44  weekly t [nan, nan]  days [0.23, 0.65]  weeks +0.44  positive 1/1  tail +5.8
+   twap     25 last  +0.17  weekly t [nan, nan]  days [-0.08, 0.40]  weeks +0.17  positive 1/1  tail +5.0
+   twap    100 first +1.58  weekly t [nan, nan]  days [1.33, 1.87]  weeks +1.58  positive 1/1  tail -3.6
+   twap    100 last  +1.61  weekly t [nan, nan]  days [1.32, 1.94]  weeks +1.61  positive 1/1  tail -8.9
+   mean cost / CVaR95
+    25 first quadratic 3.67 / 27.3 linear 4.26 / 31.7 equal 3.57 / 51.4 twap 4.11 / 33.1
+    25 last quadratic 5.16 / 30.6 linear 5.53 / 34.7 equal 4.68 / 54.1 twap 5.33 / 35.6
+    100 first quadratic 4.78 / 39.1 linear 6.70 / 33.6 equal 4.35 / 52.2 twap 6.37 / 35.5
+    100 last quadratic 5.98 / 42.0 linear 7.90 / 36.7 equal 5.44 / 54.8 twap 7.59 / 33.1
+TUNED FOR MEAN AND TAIL: other rule minus quadratic, bps
+   linear   25 first +2.43  weekly t [nan, nan]  days [1.81, 3.15]  weeks +2.43  positive 1/1  tail +5.9
+   linear   25 last  +1.44  weekly t [nan, nan]  days [1.03, 1.92]  weeks +1.44  positive 1/1  tail +3.4
+   linear  100 first -0.62  weekly t [nan, nan]  days [-0.84, -0.38]  weeks -0.62  positive 0/1  tail +1.5
+   linear  100 last  +0.71  weekly t [nan, nan]  days [0.54, 0.88]  weeks +0.71  positive 1/1  tail +0.5
+   equal    25 first -4.08  weekly t [nan, nan]  days [-4.55, -3.68]  weeks -4.08  positive 0/1  tail +35.1
+   equal    25 last  -3.65  weekly t [nan, nan]  days [-4.09, -3.19]  weeks -3.65  positive 0/1  tail +34.0
+   equal   100 first -5.21  weekly t [nan, nan]  days [-6.16, -4.40]  weeks -5.21  positive 0/1  tail +27.7
+   equal   100 last  -3.99  weekly t [nan, nan]  days [-4.67, -3.32]  weeks -3.99  positive 0/1  tail +27.5
+   twap     25 first -3.53  weekly t [nan, nan]  days [-3.99, -3.14]  weeks -3.53  positive 0/1  tail +9.4
+   twap     25 last  -3.01  weekly t [nan, nan]  days [-3.43, -2.60]  weeks -3.01  positive 0/1  tail +7.9
+   twap    100 first -3.23  weekly t [nan, nan]  days [-4.11, -2.49]  weeks -3.23  positive 0/1  tail +3.6
+   twap    100 last  -1.84  weekly t [nan, nan]  days [-2.47, -1.26]  weeks -1.84  positive 0/1  tail +3.0
+   mean cost / CVaR95
+    25 first quadratic 7.64 / 16.2 linear 10.08 / 22.2 equal 3.57 / 51.4 twap 4.12 / 25.6
+    25 last quadratic 8.33 / 20.1 linear 9.77 / 23.5 equal 4.68 / 54.1 twap 5.32 / 28.0
+    100 first quadratic 9.56 / 24.5 linear 8.94 / 26.0 equal 4.35 / 52.2 twap 6.33 / 28.1
+    100 last quadratic 9.43 / 27.3 linear 10.14 / 27.8 equal 5.44 / 54.8 twap 7.59 / 30.3
+
+=== EXTRA 2026-05-25: ['2026-05-25']
+MAIN COMPARISONS: other rule minus quadratic, bps
+   linear   25 first +0.38  weekly t [nan, nan]  days [0.09, 0.63]  weeks +0.38  positive 1/1  tail +4.8
+   linear   25 last  +0.20  weekly t [nan, nan]  days [-0.05, 0.44]  weeks +0.20  positive 1/1  tail +4.3
+   linear  100 first +1.57  weekly t [nan, nan]  days [1.34, 1.79]  weeks +1.57  positive 1/1  tail -3.1
+   linear  100 last  +1.50  weekly t [nan, nan]  days [1.26, 1.71]  weeks +1.50  positive 1/1  tail -3.4
+   equal    25 first -0.30  weekly t [nan, nan]  days [-0.52, -0.06]  weeks -0.30  positive 0/1  tail +24.7
+   equal    25 last  -0.54  weekly t [nan, nan]  days [-0.83, -0.23]  weeks -0.54  positive 0/1  tail +24.2
+   equal   100 first -0.49  weekly t [nan, nan]  days [-0.70, -0.29]  weeks -0.49  positive 0/1  tail +16.0
+   equal   100 last  -0.51  weekly t [nan, nan]  days [-0.74, -0.29]  weeks -0.51  positive 0/1  tail +15.9
+   twap     25 first +0.32  weekly t [nan, nan]  days [0.11, 0.55]  weeks +0.32  positive 1/1  tail +4.9
+   twap     25 last  +0.14  weekly t [nan, nan]  days [-0.16, 0.44]  weeks +0.14  positive 1/1  tail +4.1
+   twap    100 first +1.76  weekly t [nan, nan]  days [1.51, 2.04]  weeks +1.76  positive 1/1  tail -2.3
+   twap    100 last  +1.86  weekly t [nan, nan]  days [1.54, 2.16]  weeks +1.86  positive 1/1  tail -7.0
+   mean cost / CVaR95
+    25 first quadratic 3.55 / 26.1 linear 3.93 / 30.9 equal 3.26 / 50.8 twap 3.88 / 31.0
+    25 last quadratic 5.18 / 30.4 linear 5.38 / 34.7 equal 4.64 / 54.6 twap 5.32 / 34.4
+    100 first quadratic 4.59 / 35.8 linear 6.16 / 32.7 equal 4.11 / 51.8 twap 6.36 / 33.5
+    100 last quadratic 5.96 / 39.6 linear 7.45 / 36.2 equal 5.45 / 55.5 twap 7.82 / 32.6
+TUNED FOR MEAN AND TAIL: other rule minus quadratic, bps
+   linear   25 first +2.16  weekly t [nan, nan]  days [1.82, 2.52]  weeks +2.16  positive 1/1  tail +3.3
+   linear   25 last  +1.11  weekly t [nan, nan]  days [0.87, 1.38]  weeks +1.11  positive 1/1  tail +1.3
+   linear  100 first -0.68  weekly t [nan, nan]  days [-0.88, -0.48]  weeks -0.68  positive 0/1  tail +4.4
+   linear  100 last  +0.66  weekly t [nan, nan]  days [0.48, 0.85]  weeks +0.66  positive 1/1  tail +2.8
+   equal    25 first -4.02  weekly t [nan, nan]  days [-4.25, -3.78]  weeks -4.02  positive 0/1  tail +35.2
+   equal    25 last  -3.40  weekly t [nan, nan]  days [-3.69, -3.12]  weeks -3.40  positive 0/1  tail +34.0
+   equal   100 first -4.71  weekly t [nan, nan]  days [-5.15, -4.26]  weeks -4.71  positive 0/1  tail +29.0
+   equal   100 last  -3.55  weekly t [nan, nan]  days [-3.86, -3.26]  weeks -3.55  positive 0/1  tail +27.8
+   twap     25 first -3.43  weekly t [nan, nan]  days [-3.69, -3.17]  weeks -3.43  positive 0/1  tail +8.8
+   twap     25 last  -2.73  weekly t [nan, nan]  days [-2.99, -2.51]  weeks -2.73  positive 0/1  tail +7.2
+   twap    100 first -2.54  weekly t [nan, nan]  days [-3.00, -2.06]  weeks -2.54  positive 0/1  tail +4.1
+   twap    100 last  -1.21  weekly t [nan, nan]  days [-1.58, -0.81]  weeks -1.21  positive 0/1  tail +2.6
+   mean cost / CVaR95
+    25 first quadratic 7.27 / 15.6 linear 9.44 / 18.9 equal 3.26 / 50.8 twap 3.85 / 24.5
+    25 last quadratic 8.04 / 20.6 linear 9.15 / 21.9 equal 4.64 / 54.6 twap 5.31 / 27.8
+    100 first quadratic 8.82 / 22.8 linear 8.15 / 27.3 equal 4.11 / 51.8 twap 6.28 / 26.9
+    100 last quadratic 9.00 / 27.7 linear 9.67 / 30.5 equal 5.45 / 55.5 twap 7.79 / 30.3
+
+STABILITY CRITERION: same sign under no, immediate and estimated reaction, and every difference above the error
+   linear  mean      seen 25 first -0.14 +0.88 +0.87 | 25 last +0.24 +0.99 +1.04 | 100 first -0.07 +1.29 +1.43 | 100 last +1.18 +1.86 +1.60  fail
+   linear  mean      prev 25 first +0.22 +1.00 +1.06 | 25 last +1.15 +1.25 +1.33 | 100 first +1.13 +1.59 +1.78 | 100 last +4.80 +1.98 +2.05  fail
+   -> linear mean: NOT STABLE
+   linear  mean-tail seen 25 first -0.36 +1.27 +1.34 | 25 last +0.24 +1.00 +2.43 | 100 first +0.04 +1.36 +1.41 | 100 last +1.36 +1.34 +1.37  fail
+   linear  mean-tail prev 25 first +0.00 +2.90 +2.94 | 25 last +1.15 +1.84 +1.85 | 100 first +1.11 -0.14 -0.10 | 100 last +4.96 +1.76 +1.75  fail
+   -> linear mean-tail: NOT STABLE
+   equal   mean      seen 25 first +15.78 +2.77 +2.76 | 25 last +12.41 +0.35 +0.35 | 100 first +54.12 +1.66 +1.63 | 100 last +41.06 -0.37 -0.41  fail
+   equal   mean      prev 25 first +15.56 +1.35 +1.32 | 25 last +12.26 +0.36 +0.33 | 100 first +53.18 +0.33 +0.24 | 100 last +40.31 -0.60 -0.67  fail
+   -> equal mean: NOT STABLE
+   equal   mean-tail seen 25 first +15.65 -1.01 -0.98 | 25 last +12.41 -1.69 -1.67 | 100 first +54.09 -2.54 -2.48 | 100 last +40.61 -3.27 -3.21  fail
+   equal   mean-tail prev 25 first +15.35 -2.87 -2.85 | 25 last +12.26 -2.89 -2.86 | 100 first +53.13 -4.13 -4.07 | 100 last +40.47 -3.71 -3.61  fail
+   -> equal mean-tail: NOT STABLE
+   twap    mean      seen 25 first +3.30 +3.81 +3.80 | 25 last +2.16 +1.50 +1.50 | 100 first +10.00 +4.74 +4.71 | 100 last +4.31 +2.94 +2.88  pass
+   twap    mean      prev 25 first +2.80 +2.34 +2.32 | 25 last +1.90 +1.46 +1.43 | 100 first +8.17 +3.29 +3.21 | 100 last +3.24 +2.62 +2.54  pass
+   -> twap mean: STABLE
+   twap    mean-tail seen 25 first +3.17 +0.04 +0.10 | 25 last +2.16 -0.54 -0.48 | 100 first +9.96 +0.55 +0.61 | 100 last +3.86 +0.04 +0.11  fail
+   twap    mean-tail prev 25 first +2.58 -1.87 -1.82 | 25 last +1.90 -1.79 -1.72 | 100 first +8.12 -1.16 -1.07 | 100 last +3.40 -0.49 -0.37  fail
+   -> twap mean-tail: NOT STABLE
+
+GAS $0.20, tuned for mean
+   linear   25 first +1.08  weekly t [0.57, 1.59]  days [0.77, 1.39]  weeks +1.42 +1.16 +0.50 +1.49 +0.84  positive 5/5  tail +16.9
+   linear   25 last  +1.35  weekly t [0.54, 2.16]  days [0.98, 1.72]  weeks +1.54 +2.14 +0.66 +1.70 +0.70  positive 5/5  tail +18.1
+   linear  100 first +1.74  weekly t [0.29, 3.19]  days [1.18, 2.23]  weeks +0.35 +0.85 +1.71 +3.01 +2.79  positive 5/5  tail -10.0
+   linear  100 last  +2.01  weekly t [0.60, 3.42]  days [1.45, 2.49]  weeks +0.39 +1.63 +2.01 +3.45 +2.59  positive 5/5  tail -9.6
+   equal    25 first +1.46  weekly t [0.27, 2.64]  days [1.04, 1.89]  weeks +2.71 +1.78 +0.95 +1.68 +0.16  positive 5/5  tail +6.1
+   equal    25 last  +0.43  weekly t [-0.39, 1.26]  days [0.09, 0.80]  weeks +1.47 +0.31 +0.37 +0.39 -0.37  positive 4/5  tail +3.6
+   equal   100 first +0.27  weekly t [-0.56, 1.09]  days [-0.06, 0.60]  weeks +1.05 +0.69 +0.11 +0.20 -0.72  positive 4/5  tail -3.0
+   equal   100 last  -0.65  weekly t [-1.21, -0.10]  days [-0.98, -0.30]  weeks +0.06 -0.85 -0.48 -1.02 -0.97  positive 1/5  tail -5.3
+   twap     25 first +2.35  weekly t [0.88, 3.83]  days [1.88, 2.83]  weeks +3.67 +3.20 +1.69 +2.51 +0.70  positive 5/5  tail -20.2
+   twap     25 last  +1.43  weekly t [0.37, 2.49]  days [1.05, 1.82]  weeks +2.48 +1.90 +1.25 +1.33 +0.18  positive 5/5  tail -22.6
+   twap    100 first +3.18  weekly t [1.64, 4.72]  days [2.74, 3.62]  weeks +3.95 +4.77 +2.33 +3.21 +1.66  positive 5/5  tail -26.3
+   twap    100 last  +2.52  weekly t [1.43, 3.61]  days [2.15, 2.88]  weeks +3.05 +3.68 +2.10 +2.34 +1.41  positive 5/5  tail -28.2
+
+GAS $0.20, tuned for mean-tail
+   linear   25 first +2.92  weekly t [1.17, 4.67]  days [2.46, 3.39]  weeks +1.59 +1.72 +2.45 +4.48 +4.36  positive 5/5  tail +2.8
+   linear   25 last  +1.81  weekly t [0.66, 2.96]  days [1.43, 2.19]  weeks +1.13 +0.73 +1.91 +3.11 +2.16  positive 5/5  tail +3.5
+   linear  100 first -0.10  weekly t [-0.84, 0.65]  days [-0.50, 0.31]  weeks -0.37 -0.01 +0.06 +0.73 -0.90  positive 2/5  tail +17.2
+   linear  100 last  +1.74  weekly t [0.89, 2.60]  days [1.35, 2.18]  weeks +0.92 +1.73 +1.81 +2.81 +1.45  positive 5/5  tail +10.7
+   equal    25 first -2.67  weekly t [-4.90, -0.44]  days [-3.23, -2.13]  weeks -0.95 -1.26 -2.92 -2.73 -5.48  positive 0/5  tail +60.1
+   equal    25 last  -2.70  weekly t [-4.18, -1.21]  days [-3.19, -2.21]  weeks -0.74 -2.39 -3.31 -3.34 -3.70  positive 0/5  tail +51.7
+   equal   100 first -4.01  weekly t [-7.57, -0.44]  days [-4.92, -3.12]  weeks -1.10 -1.34 -4.06 -5.75 -7.80  positive 0/5  tail +45.0
+   equal   100 last  -3.56  weekly t [-6.00, -1.12]  days [-4.30, -2.83]  weeks -0.69 -2.55 -4.02 -5.54 -5.00  positive 0/5  tail +36.4
+   twap     25 first -1.66  weekly t [-4.24, 0.92]  days [-2.31, -1.03]  weeks +0.11 +0.25 -2.07 -1.70 -4.87  positive 2/5  tail +22.6
+   twap     25 last  -1.59  weekly t [-3.32, 0.15]  days [-2.11, -1.05]  weeks +0.36 -0.68 -2.35 -2.18 -3.09  positive 1/5  tail +14.3
+   twap    100 first -1.04  weekly t [-5.28, 3.19]  days [-2.12, 0.02]  weeks +1.87 +2.82 -1.70 -2.69 -5.51  positive 2/5  tail +10.3
+   twap    100 last  -0.35  weekly t [-3.36, 2.65]  days [-1.19, 0.49]  weeks +2.40 +2.08 -1.37 -2.13 -2.74  positive 2/5  tail +1.9
+
+EXCHANGE PRICE ONE BLOCK OLDER, tuned for mean
+   linear   25 first +1.21  weekly t [0.61, 1.81]  days [0.91, 1.51]  weeks +1.16 +0.65 +1.23 +1.97 +1.02  positive 5/5  tail +4.5
+   linear   25 last  +1.37  weekly t [0.74, 1.99]  days [1.05, 1.70]  weeks +1.16 +1.21 +1.42 +2.19 +0.84  positive 5/5  tail +5.2
+   linear  100 first +1.66  weekly t [0.25, 3.07]  days [1.10, 2.16]  weeks +0.28 +0.85 +1.61 +3.00 +2.56  positive 5/5  tail -10.4
+   linear  100 last  +1.96  weekly t [0.54, 3.39]  days [1.37, 2.45]  weeks +0.28 +1.68 +1.93 +3.40 +2.53  positive 5/5  tail -9.8
+   equal    25 first +0.87  weekly t [-0.42, 2.17]  days [0.47, 1.29]  weeks +2.20 +1.23 +0.79 +0.83 -0.69  positive 4/5  tail +3.9
+   equal    25 last  +0.33  weekly t [-0.53, 1.18]  days [0.01, 0.67]  weeks +1.32 +0.44 +0.34 +0.16 -0.61  positive 4/5  tail +2.3
+   equal   100 first -0.10  weekly t [-0.92, 0.72]  days [-0.40, 0.22]  weeks +0.67 +0.21 +0.04 -0.33 -1.09  positive 3/5  tail -4.7
+   equal   100 last  -0.69  weekly t [-1.22, -0.15]  days [-0.99, -0.36]  weeks -0.04 -0.85 -0.47 -1.10 -0.96  positive 0/5  tail -6.3
+   twap     25 first +1.87  weekly t [0.33, 3.42]  days [1.42, 2.35]  weeks +3.23 +2.71 +1.57 +1.86 -0.01  positive 4/5  tail -22.2
+   twap     25 last  +1.43  weekly t [0.32, 2.54]  days [1.06, 1.82]  weeks +2.39 +2.10 +1.26 +1.31 +0.09  positive 5/5  tail -23.8
+   twap    100 first +2.88  weekly t [1.45, 4.30]  days [2.47, 3.28]  weeks +3.60 +4.33 +2.28 +2.81 +1.37  positive 5/5  tail -27.8
+   twap    100 last  +2.52  weekly t [1.42, 3.63]  days [2.17, 2.89]  weeks +3.02 +3.72 +2.15 +2.36 +1.37  positive 5/5  tail -36.7
+
+EXCHANGE PRICE ONE BLOCK OLDER, tuned for mean-tail
+   linear   25 first +2.85  weekly t [1.18, 4.52]  days [2.42, 3.30]  weeks +1.63 +1.58 +2.51 +4.23 +4.31  positive 5/5  tail +2.6
+   linear   25 last  +1.94  weekly t [0.96, 2.93]  days [1.56, 2.31]  weeks +1.30 +1.21 +1.85 +3.16 +2.19  positive 5/5  tail +3.7
+   linear  100 first -0.09  weekly t [-0.85, 0.66]  days [-0.47, 0.30]  weeks -0.21 +0.07 +0.03 +0.66 -1.02  positive 3/5  tail +16.6
+   linear  100 last  -0.27  weekly t [-0.33, -0.20]  days [-0.71, 0.17]  weeks -0.19 -0.24 -0.28 -0.27 -0.33  positive 0/5  tail +13.2
+   equal    25 first -2.97  weekly t [-5.23, -0.71]  days [-3.54, -2.44]  weeks -1.32 -1.54 -2.89 -3.26 -5.87  positive 0/5  tail +59.8
+   equal    25 last  -2.84  weekly t [-4.30, -1.37]  days [-3.33, -2.38]  weeks -1.00 -2.41 -3.19 -3.63 -3.96  positive 0/5  tail +51.7
+   equal   100 first -4.23  weekly t [-7.80, -0.65]  days [-5.14, -3.35]  weeks -1.32 -1.62 -4.05 -6.16 -8.00  positive 0/5  tail +44.6
+   equal   100 last  -5.67  weekly t [-8.75, -2.59]  days [-6.67, -4.74]  weeks -2.09 -4.69 -6.03 -8.74 -6.81  positive 0/5  tail +39.4
+   twap     25 first -1.94  weekly t [-4.54, 0.67]  days [-2.59, -1.31]  weeks -0.24 -0.00 -2.02 -2.19 -5.24  positive 0/5  tail +22.3
+   twap     25 last  -1.70  weekly t [-3.44, 0.04]  days [-2.22, -1.19]  weeks +0.13 -0.68 -2.21 -2.43 -3.33  positive 1/5  tail +14.2
+   twap    100 first -1.23  weekly t [-5.43, 2.97]  days [-2.30, -0.17]  weeks +1.67 +2.55 -1.68 -3.02 -5.67  positive 2/5  tail +10.0
+   twap    100 last  -2.43  weekly t [-5.88, 1.02]  days [-3.45, -1.43]  weeks +1.02 -0.03 -3.37 -5.25 -4.50  positive 1/5  tail +5.0
+
+NO EXCHANGE PRICE, tuned for mean
+   linear   25 first +1.11  weekly t [0.56, 1.66]  days [0.87, 1.37]  weeks +1.06 +1.22 +0.55 +1.77 +0.96  positive 5/5  tail +9.7
+   linear   25 last  +1.43  weekly t [0.65, 2.21]  days [1.14, 1.73]  weeks +1.22 +1.90 +0.77 +2.25 +0.99  positive 5/5  tail +10.3
+   linear  100 first +1.73  weekly t [0.81, 2.65]  days [1.42, 2.07]  weeks +1.12 +1.63 +1.23 +2.97 +1.69  positive 5/5  tail +8.2
+   linear  100 last  +2.22  weekly t [1.05, 3.39]  days [1.85, 2.61]  weeks +1.28 +2.63 +1.63 +3.66 +1.90  positive 5/5  tail +9.0
+   equal    25 first -0.52  weekly t [-1.64, 0.60]  days [-0.85, -0.19]  weeks +0.04 +0.08 -0.44 -0.18 -2.09  positive 2/5  tail +0.3
+   equal    25 last  -0.49  weekly t [-1.26, 0.27]  days [-0.74, -0.23]  weeks -0.00 -0.16 -0.53 -0.23 -1.54  positive 0/5  tail +0.4
+   equal   100 first -0.72  weekly t [-2.01, 0.56]  days [-1.08, -0.39]  weeks +0.03 -0.04 -0.54 -0.57 -2.51  positive 1/5  tail +5.0
+   equal   100 last  -0.89  weekly t [-1.81, 0.03]  days [-1.17, -0.62]  weeks -0.11 -0.58 -0.82 -0.83 -2.10  positive 0/5  tail +4.7
+   twap     25 first +0.48  weekly t [-0.94, 1.90]  days [0.07, 0.89]  weeks +1.06 +1.56 +0.33 +0.85 -1.40  positive 4/5  tail -25.8
+   twap     25 last  +0.61  weekly t [-0.51, 1.73]  days [0.27, 0.97]  weeks +1.08 +1.50 +0.39 +0.93 -0.84  positive 4/5  tail -25.7
+   twap    100 first +2.25  weekly t [0.33, 4.17]  days [1.72, 2.80]  weeks +2.96 +4.08 +1.69 +2.57 -0.06  positive 4/5  tail -18.2
+   twap    100 last  +2.32  weekly t [0.57, 4.07]  days [1.84, 2.82]  weeks +2.95 +3.99 +1.80 +2.63 +0.23  positive 5/5  tail -25.7
+
+NO EXCHANGE PRICE, tuned for mean-tail
+   linear   25 first +1.60  weekly t [-0.16, 3.37]  days [1.16, 2.06]  weeks +0.22 +0.40 +1.18 +2.95 +3.26  positive 5/5  tail +3.1
+   linear   25 last  +0.39  weekly t [-0.59, 1.38]  days [0.04, 0.73]  weeks -0.17 -0.49 +0.19 +1.31 +1.13  positive 3/5  tail +0.6
+   linear  100 first +2.02  weekly t [0.37, 3.67]  days [1.55, 2.56]  weeks +1.06 +1.08 +1.93 +4.29 +1.73  positive 5/5  tail +8.3
+   linear  100 last  -0.59  weekly t [-0.98, -0.20]  days [-1.05, -0.16]  weeks -0.91 -0.41 -0.33 -0.95 -0.34  positive 0/5  tail +12.1
+   equal    25 first -4.48  weekly t [-6.55, -2.40]  days [-5.01, -3.99]  weeks -3.02 -3.05 -4.32 -4.90 -7.09  positive 0/5  tail +60.7
+   equal    25 last  -4.50  weekly t [-5.99, -3.01]  days [-5.08, -3.98]  weeks -2.49 -4.41 -4.93 -5.60 -5.07  positive 0/5  tail +51.0
+   equal   100 first -4.73  weekly t [-8.12, -1.34]  days [-5.59, -3.90]  weeks -2.18 -2.15 -4.43 -6.52 -8.38  positive 0/5  tail +43.3
+   equal   100 last  -5.98  weekly t [-8.87, -3.08]  days [-6.92, -5.11]  weeks -2.67 -4.96 -6.29 -8.87 -7.10  positive 0/5  tail +38.7
+   twap     25 first -3.44  weekly t [-5.87, -1.02]  days [-4.05, -2.86]  weeks -1.94 -1.52 -3.45 -3.83 -6.47  positive 0/5  tail +23.1
+   twap     25 last  -3.36  weekly t [-5.01, -1.72]  days [-3.94, -2.83]  weeks -1.36 -2.68 -3.95 -4.40 -4.44  positive 0/5  tail +13.6
+   twap    100 first -1.73  weekly t [-5.76, 2.30]  days [-2.75, -0.71]  weeks +0.81 +2.02 -2.06 -3.38 -6.06  positive 2/5  tail +8.7
+   twap    100 last  -2.73  weekly t [-6.02, 0.56]  days [-3.69, -1.79]  weeks +0.44 -0.30 -3.63 -5.38 -4.79  positive 1/5  tail +4.3
+
+MOMENT OF THE TRADE (version 1), tuned for mean
+   linear   25 first +0.87  weekly t [0.66, 1.09]  days [0.58, 1.16]  weeks +0.77 +0.83 +0.93 +0.69 +1.14  positive 5/5  tail +3.2
+   linear   25 last  +1.04  weekly t [0.68, 1.40]  days [0.76, 1.33]  weeks +0.63 +1.29 +0.84 +1.27 +1.17  positive 5/5  tail +14.2
+   linear  100 first +1.43  weekly t [0.98, 1.88]  days [1.12, 1.72]  weeks +1.67 +1.59 +1.05 +1.80 +1.03  positive 5/5  tail +17.3
+   linear  100 last  +1.60  weekly t [1.04, 2.16]  days [1.28, 1.89]  weeks +1.04 +2.14 +1.32 +1.96 +1.53  positive 5/5  tail +3.4
+   equal    25 first +2.76  weekly t [1.86, 3.66]  days [2.28, 3.27]  weeks +3.14 +3.14 +1.48 +2.87 +3.18  positive 5/5  tail +9.4
+   equal    25 last  +0.35  weekly t [-0.52, 1.22]  days [-0.09, 0.81]  weeks +1.11 +0.29 +0.25 +0.83 -0.72  positive 4/5  tail +15.3
+   equal   100 first +1.63  weekly t [0.85, 2.42]  days [1.26, 2.00]  weeks +2.07 +1.87 +0.54 +1.65 +2.04  positive 5/5  tail +8.7
+   equal   100 last  -0.41  weekly t [-1.26, 0.44]  days [-0.78, -0.02]  weeks +0.63 -0.75 -0.30 -0.40 -1.23  positive 1/5  tail +5.0
+   twap     25 first +3.80  weekly t [2.69, 4.91]  days [3.29, 4.33]  weeks +4.16 +4.60 +2.27 +3.93 +4.05  positive 5/5  tail -16.8
+   twap     25 last  +1.50  weekly t [0.47, 2.54]  days [1.03, 1.97]  weeks +2.18 +1.95 +1.18 +2.02 +0.18  positive 5/5  tail -10.6
+   twap    100 first +4.71  weekly t [3.27, 6.15]  days [4.19, 5.20]  weeks +4.99 +5.98 +2.80 +4.91 +4.85  positive 5/5  tail -14.5
+   twap    100 last  +2.88  weekly t [1.61, 4.15]  days [2.43, 3.33]  weeks +3.69 +3.82 +2.36 +3.18 +1.35  positive 5/5  tail -25.3
+
+MOMENT OF THE TRADE (version 1), tuned for mean-tail
+   linear   25 first +1.34  weekly t [1.02, 1.66]  days [1.17, 1.53]  weeks +1.80 +1.29 +1.17 +1.26 +1.21  positive 5/5  tail +0.7
+   linear   25 last  +2.43  weekly t [2.00, 2.86]  days [2.20, 2.67]  weeks +2.64 +2.72 +2.44 +2.51 +1.84  positive 5/5  tail -2.0
+   linear  100 first +1.41  weekly t [0.87, 1.95]  days [1.18, 1.71]  weeks +2.12 +1.13 +1.54 +1.06 +1.21  positive 5/5  tail +4.8
+   linear  100 last  +1.37  weekly t [1.12, 1.63]  days [1.12, 1.65]  weeks +1.61 +1.13 +1.54 +1.37 +1.21  positive 5/5  tail +8.3
+   equal    25 first -0.98  weekly t [-1.64, -0.33]  days [-1.22, -0.74]  weeks -0.67 -0.68 -1.64 -0.46 -1.45  positive 0/5  tail +59.6
+   equal    25 last  -1.67  weekly t [-2.49, -0.84]  days [-1.98, -1.34]  weeks -0.77 -2.17 -2.12 -1.12 -2.15  positive 0/5  tail +51.5
+   equal   100 first -2.48  weekly t [-3.19, -1.77]  days [-2.74, -2.22]  weeks -2.28 -1.93 -3.31 -2.08 -2.80  positive 0/5  tail +48.8
+   equal   100 last  -3.21  weekly t [-4.24, -2.18]  days [-3.61, -2.80]  weeks -1.94 -4.08 -3.75 -2.93 -3.35  positive 0/5  tail +39.7
+   twap     25 first +0.10  weekly t [-0.81, 1.01]  days [-0.19, 0.41]  weeks +0.40 +0.83 -0.77 +0.63 -0.60  positive 3/5  tail +22.0
+   twap     25 last  -0.48  weekly t [-1.38, 0.43]  days [-0.80, -0.13]  weeks +0.36 -0.43 -1.14 +0.11 -1.28  positive 2/5  tail +14.1
+   twap    100 first +0.61  weekly t [-0.88, 2.10]  days [0.14, 1.09]  weeks +0.71 +2.21 -0.92 +1.18 -0.13  positive 3/5  tail +14.2
+   twap    100 last  +0.11  weekly t [-1.10, 1.33]  days [-0.31, 0.56]  weeks +1.17 +0.57 -1.05 +0.68 -0.80  positive 3/5  tail +5.4
+
+IMMEDIATE ARBITRAGE, tuned for mean
+   linear   25 first +1.00  weekly t [0.53, 1.48]  days [0.69, 1.32]  weeks +1.33 +1.00 +0.51 +1.43 +0.76  positive 5/5  tail +16.6
+   linear   25 last  +1.25  weekly t [0.58, 1.93]  days [0.90, 1.62]  weeks +1.48 +1.78 +0.69 +1.67 +0.66  positive 5/5  tail +17.7
+   linear  100 first +1.59  weekly t [0.80, 2.38]  days [1.28, 1.92]  weeks +1.13 +1.42 +1.19 +2.69 +1.51  positive 5/5  tail +6.7
+   linear  100 last  +1.98  weekly t [0.97, 2.99]  days [1.62, 2.35]  weeks +1.22 +2.55 +1.53 +3.11 +1.47  positive 5/5  tail +7.7
+   equal    25 first +1.35  weekly t [0.05, 2.66]  days [0.92, 1.80]  weeks +2.67 +1.79 +0.90 +1.53 -0.14  positive 4/5  tail +7.7
+   equal    25 last  +0.36  weekly t [-0.54, 1.26]  days [0.00, 0.73]  weeks +1.45 +0.34 +0.32 +0.29 -0.60  positive 4/5  tail +5.2
+   equal   100 first +0.33  weekly t [-0.59, 1.24]  days [-0.02, 0.68]  weeks +1.18 +0.81 +0.17 +0.24 -0.76  positive 4/5  tail -1.2
+   equal   100 last  -0.60  weekly t [-1.21, 0.01]  days [-0.94, -0.24]  weeks +0.18 -0.72 -0.44 -1.01 -1.00  positive 1/5  tail -3.4
+   twap     25 first +2.34  weekly t [0.75, 3.94]  days [1.85, 2.84]  weeks +3.69 +3.30 +1.70 +2.55 +0.48  positive 5/5  tail -29.9
+   twap     25 last  +1.46  weekly t [0.29, 2.62]  days [1.05, 1.86]  weeks +2.52 +2.04 +1.24 +1.44 +0.04  positive 5/5  tail -32.2
+   twap    100 first +3.29  weekly t [1.64, 4.95]  days [2.81, 3.76]  weeks +4.11 +4.97 +2.48 +3.33 +1.58  positive 5/5  tail -35.9
+   twap    100 last  +2.62  weekly t [1.38, 3.86]  days [2.22, 3.01]  weeks +3.23 +3.93 +2.17 +2.44 +1.32  positive 5/5  tail -37.8
+
+IMMEDIATE ARBITRAGE, tuned for mean-tail
+   linear   25 first +2.90  weekly t [1.11, 4.69]  days [2.43, 3.38]  weeks +1.55 +1.66 +2.41 +4.53 +4.35  positive 5/5  tail +3.3
+   linear   25 last  +1.84  weekly t [0.67, 3.01]  days [1.45, 2.22]  weeks +1.18 +0.77 +1.86 +3.21 +2.18  positive 5/5  tail +3.9
+   linear  100 first -0.14  weekly t [-0.91, 0.63]  days [-0.52, 0.26]  weeks -0.38 -0.11 -0.04 +0.77 -0.94  positive 1/5  tail +17.0
+   linear  100 last  +1.76  weekly t [0.79, 2.73]  days [1.36, 2.20]  weeks +0.92 +1.62 +1.79 +3.02 +1.43  positive 5/5  tail +10.9
+   equal    25 first -2.87  weekly t [-5.17, -0.57]  days [-3.45, -2.31]  weeks -1.05 -1.40 -3.00 -3.14 -5.73  positive 0/5  tail +60.4
+   equal    25 last  -2.89  weekly t [-4.45, -1.32]  days [-3.40, -2.39]  weeks -0.85 -2.52 -3.42 -3.73 -3.93  positive 0/5  tail +52.2
+   equal   100 first -4.13  weekly t [-7.72, -0.54]  days [-5.04, -3.24]  weeks -1.18 -1.41 -4.17 -6.04 -7.84  positive 0/5  tail +45.2
+   equal   100 last  -3.71  weekly t [-6.19, -1.23]  days [-4.46, -2.97]  weeks -0.82 -2.68 -4.16 -5.86 -5.02  positive 0/5  tail +36.8
+   twap     25 first -1.87  weekly t [-4.50, 0.75]  days [-2.53, -1.24]  weeks -0.04 +0.10 -2.19 -2.12 -5.11  positive 1/5  tail +22.8
+   twap     25 last  -1.79  weekly t [-3.59, 0.00]  days [-2.33, -1.25]  weeks +0.22 -0.82 -2.49 -2.58 -3.29  positive 1/5  tail +14.7
+   twap    100 first -1.16  weekly t [-5.38, 3.06]  days [-2.23, -0.09]  weeks +1.75 +2.74 -1.86 -2.94 -5.50  positive 2/5  tail +10.5
+   twap    100 last  -0.49  weekly t [-3.48, 2.50]  days [-1.33, 0.35]  weeks +2.24 +1.96 -1.55 -2.41 -2.70  positive 2/5  tail +2.4
+
+NO REACTION, tuned for mean
+   linear   25 first +0.22  weekly t [-0.60, 1.04]  days [0.01, 0.43]  weeks -0.20 -0.63 +0.24 +0.69 +1.00  positive 3/5  tail -6.7
+   linear   25 last  +1.15  weekly t [0.24, 2.06]  days [0.77, 1.64]  weeks +0.09 +1.48 +1.02 +2.10 +1.04  positive 5/5  tail +10.8
+   linear  100 first +1.13  weekly t [-0.55, 2.82]  days [0.69, 1.56]  weeks -0.23 -0.43 +1.80 +2.09 +2.44  positive 3/5  tail +2.9
+   linear  100 last  +4.80  weekly t [1.16, 8.44]  days [3.48, 6.33]  weeks +1.68 +8.07 +4.11 +7.65 +2.49  positive 5/5  tail +35.7
+   equal    25 first +15.56  weekly t [1.45, 29.68]  days [11.58, 19.85]  weeks +15.00 +33.68 +12.59 +14.36 +2.20  positive 5/5  tail +139.2
+   equal    25 last  +12.26  weekly t [1.74, 22.78]  days [8.91, 15.93]  weeks +13.92 +25.63 +9.35 +9.66 +2.74  positive 5/5  tail +83.7
+   equal   100 first +53.18  weekly t [5.09, 101.27]  days [39.66, 67.93]  weeks +52.13 +114.39 +51.80 +40.01 +7.58  positive 5/5  tail +443.7
+   equal   100 last  +40.31  weekly t [7.28, 73.34]  days [29.78, 51.65]  weeks +46.80 +81.47 +36.99 +25.28 +11.02  positive 5/5  tail +224.5
+   twap     25 first +2.80  weekly t [0.66, 4.93]  days [2.11, 3.53]  weeks +3.00 +4.87 +3.09 +2.95 +0.08  positive 5/5  tail +48.8
+   twap     25 last  +1.90  weekly t [0.70, 3.10]  days [1.28, 2.55]  weeks +2.69 +3.00 +1.80 +1.37 +0.63  positive 5/5  tail +15.8
+   twap    100 first +8.17  weekly t [-0.56, 16.90]  days [5.70, 10.83]  weeks +8.68 +18.55 +8.50 +6.24 -1.11  positive 4/5  tail +86.6
+   twap    100 last  +3.24  weekly t [-0.31, 6.79]  days [1.38, 5.21]  weeks +5.86 +6.83 +1.35 +1.15 +1.01  positive 5/5  tail -23.7
+
+NO REACTION, tuned for mean-tail
+   linear   25 first +0.00  weekly t [-0.26, 0.27]  days [-0.09, 0.10]  weeks -0.24 -0.20 +0.09 +0.12 +0.26  positive 3/5  tail +1.0
+   linear   25 last  +1.15  weekly t [0.24, 2.06]  days [0.77, 1.64]  weeks +0.09 +1.48 +1.02 +2.10 +1.04  positive 5/5  tail +10.8
+   linear  100 first +1.11  weekly t [-0.17, 2.40]  days [0.78, 1.44]  weeks +0.16 -0.18 +1.75 +1.89 +1.94  positive 4/5  tail +2.7
+   linear  100 last  +4.96  weekly t [0.88, 9.04]  days [3.46, 6.71]  weeks +0.65 +7.22 +5.33 +8.80 +2.80  positive 5/5  tail +51.3
+   equal    25 first +15.35  weekly t [0.72, 29.98]  days [11.26, 19.75]  weeks +14.96 +34.10 +12.44 +13.79 +1.45  positive 5/5  tail +146.9
+   equal    25 last  +12.26  weekly t [1.74, 22.78]  days [8.91, 15.93]  weeks +13.92 +25.63 +9.35 +9.66 +2.74  positive 5/5  tail +83.7
+   equal   100 first +53.13  weekly t [4.61, 101.66]  days [39.52, 67.98]  weeks +52.28 +114.88 +51.68 +39.66 +7.15  positive 5/5  tail +444.2
+   equal   100 last  +40.47  weekly t [8.27, 72.67]  days [30.27, 51.51]  weeks +45.77 +80.61 +38.21 +26.42 +11.33  positive 5/5  tail +240.1
+   twap     25 first +2.58  weekly t [-0.06, 5.23]  days [1.78, 3.42]  weeks +2.97 +5.29 +2.93 +2.39 -0.66  positive 4/5  tail +56.5
+   twap     25 last  +1.90  weekly t [0.70, 3.10]  days [1.28, 2.55]  weeks +2.69 +3.00 +1.80 +1.37 +0.63  positive 5/5  tail +15.8
+   twap    100 first +8.12  weekly t [-1.05, 17.29]  days [5.54, 10.90]  weeks +8.83 +19.04 +8.39 +5.90 -1.55  positive 4/5  tail +87.2
+   twap    100 last  +3.40  weekly t [1.00, 5.79]  days [1.96, 4.93]  weeks +4.83 +5.97 +2.58 +2.29 +1.32  positive 5/5  tail -8.1
+
+EXPLORATORY: recovery strength 0.75, frozen coefficients, tuned for mean
+   linear   25 first +0.58  weekly t [-0.17, 1.34]  days [0.25, 0.93]  weeks +0.86 +0.21 +0.59 +1.42 -0.16  positive 4/5  tail +14.2
+   linear   25 last  +1.08  weekly t [0.51, 1.65]  days [0.74, 1.44]  weeks +1.25 +0.99 +1.11 +1.65 +0.38  positive 5/5  tail +15.6
+   linear  100 first -3.18  weekly t [-6.47, 0.12]  days [-4.21, -2.20]  weeks -3.47 -7.32 -3.10 -1.82 -0.17  positive 0/5  tail -27.0
+   linear  100 last  -2.86  weekly t [-6.20, 0.47]  days [-3.88, -1.91]  weeks -3.18 -7.10 -2.75 -1.32 +0.04  positive 1/5  tail -26.2
+   equal    25 first +0.94  weekly t [0.40, 1.47]  days [0.51, 1.37]  weeks +1.24 +1.52 +0.54 +0.55 +0.85  positive 5/5  tail -18.9
+   equal    25 last  -0.51  weekly t [-1.17, 0.14]  days [-0.98, -0.04]  weeks -0.18 -1.26 -0.23 -0.86 -0.02  positive 0/5  tail -25.3
+   equal   100 first -4.20  weekly t [-7.33, -1.06]  days [-5.94, -2.61]  weeks -5.10 -6.91 -3.76 -5.06 -0.15  positive 0/5  tail -84.6
+   equal   100 last  -7.90  weekly t [-14.98, -0.83]  days [-10.41, -5.57]  weeks -8.11 -16.58 -6.54 -7.66 -0.63  positive 0/5  tail -115.3
+   twap     25 first +1.45  weekly t [0.75, 2.15]  days [1.01, 1.90]  weeks +1.66 +2.27 +0.77 +1.16 +1.41  positive 5/5  tail -46.1
+   twap     25 last  +0.23  weekly t [-0.14, 0.60]  days [-0.23, 0.68]  weeks +0.37 -0.18 +0.35 +0.05 +0.56  positive 4/5  tail -52.2
+   twap    100 first -2.10  weekly t [-5.33, 1.14]  days [-3.81, -0.55]  weeks -2.68 -4.75 -2.70 -2.63 +2.27  positive 1/5  tail -102.3
+   twap    100 last  -5.12  weekly t [-11.62, 1.38]  days [-7.43, -3.00]  weeks -5.21 -13.16 -4.33 -4.43 +1.51  positive 1/5  tail -132.4
+
+EXPLORATORY: recovery strength 0.75, frozen coefficients, tuned for mean-tail
+   linear   25 first +1.97  weekly t [0.03, 3.91]  days [1.48, 2.47]  weeks +0.65 +0.39 +1.70 +3.09 +4.03  positive 5/5  tail -6.5
+   linear   25 last  +0.91  weekly t [-0.04, 1.86]  days [0.59, 1.23]  weeks +0.03 +0.40 +0.73 +1.79 +1.60  positive 5/5  tail +1.4
+   linear  100 first +0.27  weekly t [-1.81, 2.36]  days [-0.36, 0.91]  weeks +0.27 +2.19 +0.00 +1.22 -2.31  positive 4/5  tail +30.0
+   linear  100 last  +0.76  weekly t [-0.34, 1.85]  days [0.32, 1.22]  weeks +0.64 +1.86 +0.33 +1.36 -0.40  positive 4/5  tail +17.2
+   equal    25 first +0.88  weekly t [-2.38, 4.13]  days [-0.00, 1.79]  weeks +2.27 +4.01 +0.27 +0.89 -3.04  positive 4/5  tail +52.2
+   equal    25 last  -0.07  weekly t [-1.89, 1.75]  days [-0.74, 0.60]  weeks +1.75 +1.12 -0.74 -0.65 -1.83  positive 2/5  tail +32.7
+   equal   100 first +3.09  weekly t [-2.76, 8.94]  days [1.53, 4.70]  weeks +4.77 +9.88 +2.11 +1.68 -2.99  positive 4/5  tail +32.0
+   equal   100 last  +0.14  weekly t [-2.04, 2.32]  days [-0.87, 1.12]  weeks +2.46 +1.49 -0.59 -1.70 -0.96  positive 2/5  tail -6.9
+   twap     25 first +1.42  weekly t [-1.91, 4.74]  days [0.54, 2.33]  weeks +2.86 +4.63 +0.72 +1.43 -2.55  positive 4/5  tail +13.7
+   twap     25 last  +0.73  weekly t [-1.30, 2.77]  days [0.06, 1.42]  weeks +2.49 +2.31 -0.04 +0.26 -1.35  positive 3/5  tail -5.3
+   twap    100 first +5.07  weekly t [-0.78, 10.92]  days [3.50, 6.73]  weeks +7.18 +11.83 +3.15 +3.91 -0.73  positive 4/5  tail +6.7
+   twap    100 last  +2.89  weekly t [0.36, 5.41]  days [1.90, 3.90]  weeks +5.28 +4.92 +1.51 +1.59 +1.14  positive 5/5  tail -27.0
+
+COST SPLIT AND TRADING PATTERN, estimated reaction; share of orders moving a pool by more than twice the target size; share with a trade that starts where under 5% of the recorded active liquidity is left
+   mean       25 first quadratic cost 3.38; market move 0.07; existing gap -2.56; own earlier moves 0.09; impact 1.58; fee 4.18; gas 0.01; trades 30.83; mean share left 0.37; share in last step 0.02; moved >2x 0.008 thin 0.001
+   mean       25 first linear    cost 4.44; market move 0.01; existing gap -2.38; own earlier moves 0.15; impact 2.43; fee 4.23; gas 0.01; trades 21.06; mean share left 0.41; share in last step 0.00; moved >2x 0.017 thin 0.001
+   mean       25 first equal     cost 4.70; market move 0.00; existing gap -0.14; own earlier moves 0.07; impact 0.54; fee 4.20; gas 0.03; trades 64.39; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean       25 first twap      cost 5.70; market move 0.00; existing gap -0.07; own earlier moves 0.05; impact 1.57; fee 4.14; gas 0.01; trades 31.05; mean share left 0.27; share in last step 0.00; moved >2x 0.010 thin 0.000
+   mean       25 last  quadratic cost 4.60; market move 0.07; existing gap -1.81; own earlier moves 0.09; impact 1.91; fee 4.33; gas 0.01; trades 30.83; mean share left 0.38; share in last step 0.02; moved >2x 0.014 thin 0.001
+   mean       25 last  linear    cost 5.94; market move 0.00; existing gap -1.69; own earlier moves 0.13; impact 3.14; fee 4.34; gas 0.01; trades 21.07; mean share left 0.41; share in last step 0.00; moved >2x 0.047 thin 0.001
+   mean       25 last  equal     cost 4.93; market move 0.00; existing gap -0.11; own earlier moves 0.07; impact 0.59; fee 4.36; gas 0.03; trades 64.47; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean       25 last  twap      cost 6.03; market move 0.00; existing gap -0.05; own earlier moves 0.05; impact 1.72; fee 4.30; gas 0.01; trades 31.05; mean share left 0.27; share in last step 0.00; moved >2x 0.011 thin 0.000
+   mean      100 first quadratic cost 5.44; market move 0.07; existing gap -1.87; own earlier moves 0.17; impact 2.85; fee 4.21; gas 0.01; trades 47.07; mean share left 0.43; share in last step 0.03; moved >2x 0.005 thin 0.001
+   mean      100 first linear    cost 7.22; market move -0.00; existing gap -1.43; own earlier moves 0.25; impact 4.16; fee 4.23; gas 0.00; trades 28.97; mean share left 0.28; share in last step 0.00; moved >2x 0.003 thin 0.001
+   mean      100 first equal     cost 5.68; market move 0.00; existing gap -0.09; own earlier moves 0.14; impact 1.41; fee 4.21; gas 0.01; trades 72.68; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean      100 first twap      cost 8.65; market move 0.00; existing gap -0.03; own earlier moves 0.08; impact 4.47; fee 4.13; gas 0.00; trades 31.15; mean share left 0.27; share in last step 0.00; moved >2x 0.001 thin 0.000
+   mean      100 last  quadratic cost 6.63; market move 0.06; existing gap -1.37; own earlier moves 0.16; impact 3.44; fee 4.33; gas 0.01; trades 47.12; mean share left 0.44; share in last step 0.03; moved >2x 0.006 thin 0.001
+   mean      100 last  linear    cost 8.69; market move -0.01; existing gap -1.07; own earlier moves 0.23; impact 5.21; fee 4.32; gas 0.00; trades 29.00; mean share left 0.28; share in last step 0.00; moved >2x 0.005 thin 0.001
+   mean      100 last  equal     cost 5.96; market move 0.00; existing gap -0.08; own earlier moves 0.13; impact 1.53; fee 4.37; gas 0.01; trades 72.74; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean      100 last  twap      cost 9.17; market move 0.00; existing gap -0.03; own earlier moves 0.13; impact 4.78; fee 4.29; gas 0.01; trades 41.05; mean share left 0.21; share in last step 0.00; moved >2x 0.002 thin 0.001
+   mean-tail  25 first quadratic cost 7.55; market move 0.08; existing gap -1.03; own earlier moves 0.10; impact 4.17; fee 4.22; gas 0.01; trades 19.46; mean share left 0.06; share in last step 0.00; moved >2x 0.004 thin 0.000
+   mean-tail  25 first linear    cost 10.49; market move 0.16; existing gap -0.59; own earlier moves 0.16; impact 6.50; fee 4.26; gas 0.00; trades 7.02; mean share left 0.02; share in last step 0.00; moved >2x 0.019 thin 0.000
+   mean-tail  25 first equal     cost 4.70; market move 0.00; existing gap -0.14; own earlier moves 0.07; impact 0.54; fee 4.20; gas 0.03; trades 64.39; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean-tail  25 first twap      cost 5.73; market move 0.00; existing gap -0.08; own earlier moves 0.11; impact 1.55; fee 4.13; gas 0.02; trades 50.00; mean share left 0.18; share in last step 0.00; moved >2x 0.011 thin 0.001
+   mean-tail  25 last  quadratic cost 7.79; market move 0.09; existing gap -0.94; own earlier moves 0.10; impact 4.22; fee 4.30; gas 0.01; trades 22.01; mean share left 0.09; share in last step 0.00; moved >2x 0.051 thin 0.001
+   mean-tail  25 last  linear    cost 9.64; market move 0.05; existing gap -0.67; own earlier moves 0.17; impact 5.80; fee 4.28; gas 0.00; trades 9.37; mean share left 0.04; share in last step 0.00; moved >2x 0.065 thin 0.000
+   mean-tail  25 last  equal     cost 4.93; market move 0.00; existing gap -0.11; own earlier moves 0.07; impact 0.59; fee 4.36; gas 0.03; trades 64.47; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean-tail  25 last  twap      cost 6.07; market move 0.00; existing gap -0.06; own earlier moves 0.10; impact 1.70; fee 4.30; gas 0.02; trades 50.00; mean share left 0.18; share in last step 0.00; moved >2x 0.012 thin 0.001
+   mean-tail 100 first quadratic cost 9.75; market move 0.06; existing gap -0.98; own earlier moves 0.18; impact 6.27; fee 4.22; gas 0.00; trades 34.03; mean share left 0.12; share in last step 0.00; moved >2x 0.000 thin 0.001
+   mean-tail 100 first linear    cost 9.65; market move 0.09; existing gap -0.88; own earlier moves 0.27; impact 5.94; fee 4.22; gas 0.00; trades 21.08; mean share left 0.12; share in last step 0.00; moved >2x 0.000 thin 0.001
+   mean-tail 100 first equal     cost 5.68; market move 0.00; existing gap -0.09; own earlier moves 0.14; impact 1.41; fee 4.21; gas 0.01; trades 72.68; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean-tail 100 first twap      cost 8.68; market move 0.00; existing gap -0.04; own earlier moves 0.17; impact 4.42; fee 4.12; gas 0.01; trades 50.03; mean share left 0.18; share in last step 0.00; moved >2x 0.002 thin 0.001
+   mean-tail 100 last  quadratic cost 9.58; market move 0.04; existing gap -0.86; own earlier moves 0.17; impact 5.91; fee 4.31; gas 0.00; trades 38.26; mean share left 0.16; share in last step 0.00; moved >2x 0.004 thin 0.001
+   mean-tail 100 last  linear    cost 11.33; market move 0.08; existing gap -0.64; own earlier moves 0.25; impact 7.33; fee 4.30; gas 0.00; trades 21.12; mean share left 0.12; share in last step 0.00; moved >2x 0.002 thin 0.001
+   mean-tail 100 last  equal     cost 5.96; market move 0.00; existing gap -0.08; own earlier moves 0.13; impact 1.53; fee 4.37; gas 0.01; trades 72.74; mean share left 0.49; share in last step 0.02; moved >2x 0.000 thin 0.002
+   mean-tail 100 last  twap      cost 9.20; market move 0.00; existing gap -0.03; own earlier moves 0.16; impact 4.78; fee 4.29; gas 0.01; trades 50.02; mean share left 0.18; share in last step 0.00; moved >2x 0.002 thin 0.001
+
+Orders: 1680 per cell in the main weeks; every hour has a state and a price (the programs stop otherwise)

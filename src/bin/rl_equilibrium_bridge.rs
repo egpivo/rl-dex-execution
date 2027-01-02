@@ -86,6 +86,11 @@ fn main() {
                 if let Some(sigma) = req["sigma"].as_f64() {
                     cfg.sigma = sigma;
                 }
+                if let Some(p) = req["prices"].as_array() {
+                    cfg.price_path = Some(std::sync::Arc::new(
+                        p.iter().map(|x| x.as_f64().unwrap()).collect(),
+                    ));
+                }
                 if let Some(speed) = req["arb_speed"].as_f64() {
                     cfg.arb.speed = speed;
                 }

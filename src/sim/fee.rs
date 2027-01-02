@@ -88,9 +88,72 @@ impl FeeRule for LinearDynamicFee {
     }
 }
 
+/// Fee of the observed form (Task 015 B): a minimum plus a slope times the
+/// distance, in ticks, between the pool's price now and its average over the
+/// last ten one-minute steps, capped. The same for buys and sells. In ppm.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct ObservedFormFee {
+    pub min_ppm: f64,
+    pub ppm_per_tick: f64,
+    pub cap_ppm: f64,
+}
+
+/// One pool's ticks before the trades of the last ten steps, the current one
+/// included. Steps before the start hold the starting tick.
+#[derive(Debug, Clone)]
+pub struct TickHistory(std::collections::VecDeque<f64>);
+
+impl TickHistory {
+    pub fn new(price: f64) -> Self {
+        Self([Self::tick(price); 10].into())
+    }
+    fn tick(price: f64) -> f64 {
+        price.ln() / 1.0001f64.ln()
+    }
+    pub fn push(&mut self, price: f64) {
+        self.0.pop_front();
+        self.0.push_back(Self::tick(price));
+    }
+    pub fn fee(&self, f: &ObservedFormFee) -> f64 {
+        let d = (self.0[9] - self.0.iter().sum::<f64>() / 10.0).abs();
+        (f.min_ppm + f.ppm_per_tick * d).min(f.cap_ppm) / 1e6
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Ticks 0, 20, 20, ... then a jump to 120 and back. Averages by hand.
+    #[test]
+    fn observed_form_by_hand() {
+        let f = ObservedFormFee {
+            min_ppm: 325.0,
+            ppm_per_tick: 3.0,
+            cap_ppm: 550.0,
+        };
+        let p = |tick: i32| 1000.0 * 1.0001f64.powi(tick);
+        let mut h = TickHistory::new(p(0));
+        let near = |h: &TickHistory, ppm: f64| assert!((h.fee(&f) * 1e6 - ppm).abs() < 1e-6);
+        near(&h, 325.0);
+        // the k-th step at 20: the average is 2k, the distance 20 - 2k
+        for k in 1..=10 {
+            h.push(p(20));
+            near(&h, 325.0 + 3.0 * (20.0 - 2.0 * k as f64));
+        }
+        h.push(p(120)); // average 30, distance 90: 595 without the cap
+        near(&h, 550.0);
+        h.push(p(20)); // average 30, distance 10
+        near(&h, 355.0);
+        for _ in 0..8 {
+            h.push(p(20));
+            near(&h, 355.0);
+        }
+        h.push(p(20)); // the jump has left the window
+        near(&h, 325.0);
+        h.push(p(0)); // average 18, below it by 18: the sign does not matter
+        near(&h, 379.0);
+    }
 
     #[test]
     fn misalignment_tilts_fees_asymmetrically() {

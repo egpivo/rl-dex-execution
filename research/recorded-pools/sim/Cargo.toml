@@ -1,0 +1,6 @@
+[package]
+name = "final"
+version = "0.3.0"
+edition = "2021"
+[profile.release]
+opt-level = 3

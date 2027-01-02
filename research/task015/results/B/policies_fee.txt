@@ -1,0 +1,15 @@
+quad:before:CL:0:1700.1974
+lin:before:LI:15.45634:0
+fquad:before:FL:0:1870.2172
+flin:before:FL:12.773835:0
+slices:before:SL:C:11
+quad:random:CL:0:1055.6888
+lin:random:LI:10.556888:0
+fquad:random:FL:0:1870.2172
+flin:random:FL:12.773835:0
+slices:random:SL:C:11
+quad:after:CL:0:872.47011
+lin:after:LI:9.5971712:0
+fquad:after:FL:0:2057.2389
+flin:after:FL:12.773835:0
+slices:after:SL:C:11

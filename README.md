@@ -1,10 +1,19 @@
-# Inventory-Based Execution in AMMs
+# A quadratic execution benchmark for AMMs
 
 [![arXiv](https://img.shields.io/badge/arXiv-2607.10960-b31b1b.svg)](https://arxiv.org/abs/2607.10960)
 
-Code and results for *Inventory-Based Execution and Reinforcement Learning in Automated Market Makers* by Wen-Ting Wang ([arXiv:2607.10960](https://arxiv.org/abs/2607.10960)).
+Code and results for *Execution in Automated Market Makers: A Quadratic Benchmark for Reinforcement Learning* by Wen-Ting Wang ([arXiv:2607.10960](https://arxiv.org/abs/2607.10960); this code goes with version 3; versions 1 and 2 had other titles).
 
-**All results come from a simulated market.** They are not evidence of savings or profit in a live market.
+How much does reinforcement learning add beyond a simple execution policy with an economic interpretation? The paper studies a rule that charges for unbought inventory by a quadratic term with one empirically tuned coefficient, and measures what trained networks add to the tuned rule.
+
+| Setting | Result (implementation shortfall, tuned for the mean) |
+|---|---|
+| Simulated markets, eight actions | 7 to 20 bps below linear urgency in all 51 combinations of market and ordering in which fees are constant or reward trades toward the outside price |
+| The same, free trade sizes and routes | A further 5 to 15 bps lower at baseline; equal slices become a strong rival in the mean, and are ahead when the trader acts last |
+| Two recorded pools on Base, five held-out weeks, modeled recovery | 1.1 to 2.1 bps below linear urgency; no consistent difference from equal slices |
+| Deep Q-networks, same eight actions, simulated | 3.5 bps ahead of the rule on average when the trader acts last in a step, behind it in the other two orderings |
+
+No order was sent to a live market. In the recorded-pool experiment the history is real, and the market's recovery from the trader's own purchases and sales is a model.
 
 ## Method
 
@@ -55,13 +64,19 @@ The quadratic rule has one coefficient, $`\chi`$, and needs no training.
 
 ### Why quadratic
 
-Measure the order in shares, and let buying a share $`u`$ in one step cost $`\alpha u + \beta u^2`$. The cheapest way to buy a share $`r`$ in $`\ell`$ steps is to split it equally, at a total cost of
+Measure the order in shares, and let buying a share $`u`$ in step $`j`$ cost $`b_j u + \beta u^2`$, with quotes $`b_j`$ that vary independently around a mean $`\alpha`$. The Bellman equation then has a classical closed-form solution: the least expected cost of buying a share $`r`$ in $`\ell`$ steps is
 
 ```math
-V_\ell(r) = \alpha r + \beta \, \frac{r^2}{\ell}
+V_\ell(r) = \alpha r + \beta \, \frac{r^2}{\ell} - k_\ell
 ```
 
-The proposed charge has the form of the quadratic term. In code it is `QuadraticInverse` in [src/sim/charge_forms.rs](src/sim/charge_forms.rs).
+where $`k_\ell`$ does not depend on $`r`$, and the optimal purchase with $`\ell`$ steps to follow is an even pace plus a reaction to the quote $`b`$:
+
+```math
+u^* = \frac{r}{\ell + 1} + \frac{\ell}{\ell + 1} \, \frac{\alpha - b}{2 \beta}
+```
+
+The proposed charge has the form of the quadratic term only. It leaves out $`\alpha r`$, and its coefficient $`\chi`$ is tuned rather than set to $`\beta`$. The rule was selected by tuning among four forms, not derived from this solution, and it is not claimed to be optimal. Section 3.3 and Supplement S8.3 of the paper compare the two policies. In code it is `QuadraticInverse` in [src/sim/charge_forms.rs](src/sim/charge_forms.rs).
 
 The paper compares these rules with scheduled trading and a deep Q-network.
 
@@ -81,14 +96,26 @@ uv venv --python 3.10 .venv && uv pip install --python .venv/bin/python -r resea
 export PY=.venv/bin/python
 JOBS=4 scripts/reproduce_rules.sh 008 out/008 base const_30   # two of 17 markets
 JOBS=4 scripts/reproduce_rules.sh 009 out/009                 # every market except the baseline
-JOBS=2 scripts/reproduce_rules.sh 011 out/011                 # evaluation under reversed fees (Tables A18 and A19)
+JOBS=2 scripts/reproduce_rules.sh 011 out/011                 # evaluation under reversed fees (Tables S20 and S21)
+mkdir -p out/A out/B
+bash research/task015/run.sh A dev out/A                      # other horizons, short test on development seeds
+bash research/task015/run.sh B dev out/B                      # fee of the observed form, same
 ```
 
 Trained networks and data are on [Hugging Face](https://huggingface.co/datasets/egpivo/rl-dex-execution):
 
 ```bash
-uv run --with huggingface_hub python scripts/fetch_artifacts.py   # about 280 MB into data/
+uv run --with huggingface_hub python scripts/fetch_artifacts.py   # about 580 MB into data/
 ```
+
+The main numbers on the recorded pools can be recomputed from the downloaded result file:
+
+```bash
+gunzip -k data/recorded-pools/res_test.bin.gz
+$PY research/recorded-pools/recheck.py data/recorded-pools/res_test.bin data/recorded-pools/jobs.json
+```
+
+What can and cannot be repeated from public files is listed in [research/README.md](research/README.md#what-can-be-repeated).
 
 ## Documentation
 
@@ -100,9 +127,9 @@ uv run --with huggingface_hub python scripts/fetch_artifacts.py   # about 280 MB
 ## Citation
 
 ```bibtex
-@misc{wang2026inventory,
+@misc{wang2026execution,
   author = {Wang, Wen-Ting},
-  title  = {Inventory-Based Execution and Reinforcement Learning in Automated Market Makers},
+  title  = {Execution in Automated Market Makers: A Quadratic Benchmark for Reinforcement Learning},
   year   = {2026},
   eprint = {2607.10960},
   archivePrefix = {arXiv}

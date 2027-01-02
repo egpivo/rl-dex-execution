@@ -1,0 +1,74 @@
+{
+ "fee": {
+  "before": {
+   "quad": {
+    "coef": 1700.1974,
+    "tuning_mean": 54.563001655
+   },
+   "lin": {
+    "coef": 15.45634,
+    "tuning_mean": 63.14815111
+   },
+   "fquad": {
+    "coef": 1870.2172,
+    "tuning_mean": 48.018892484
+   },
+   "flin": {
+    "coef": 12.773835,
+    "tuning_mean": 50.992836431
+   },
+   "slices": {
+    "route": "C",
+    "n": 11,
+    "tuning_mean": 52.023991877
+   }
+  },
+  "random": {
+   "quad": {
+    "coef": 1055.6888,
+    "tuning_mean": 58.932996355
+   },
+   "lin": {
+    "coef": 10.556888,
+    "tuning_mean": 65.648972617
+   },
+   "fquad": {
+    "coef": 1870.2172,
+    "tuning_mean": 50.224869659
+   },
+   "flin": {
+    "coef": 12.773835,
+    "tuning_mean": 52.537802395
+   },
+   "slices": {
+    "route": "C",
+    "n": 11,
+    "tuning_mean": 52.18061809
+   }
+  },
+  "after": {
+   "quad": {
+    "coef": 872.47011,
+    "tuning_mean": 65.981545323
+   },
+   "lin": {
+    "coef": 9.5971712,
+    "tuning_mean": 72.243630723
+   },
+   "fquad": {
+    "coef": 2057.2389,
+    "tuning_mean": 53.753137495
+   },
+   "flin": {
+    "coef": 12.773835,
+    "tuning_mean": 54.021636633
+   },
+   "slices": {
+    "route": "C",
+    "n": 11,
+    "tuning_mean": 52.203143514
+   }
+  },
+  "still_at_upper_edge": []
+ }
+}
