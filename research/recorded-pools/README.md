@@ -4,6 +4,8 @@ Quadratic urgency, linear urgency, equal slices and tuned TWAP on the recorded h
 
 Swaps and liquidity changes are replayed; the outside price comes from Binance. No order was sent. The recovery of the pools from our own trades is a model, estimated on the tuning weeks.
 
+**The test weeks were opened once, on 2027-01-01, after the freeze and a second authorization: see [EXECUTION_RECORD.md](EXECUTION_RECORD.md).** `PLAN.md` and `FREEZE_CANDIDATE.json` show the state before that and are kept unchanged.
+
 ## Result
 
 Mean cost of the alternative minus that of quadratic urgency, in bps, with 95% t intervals from five weekly means. Rules tuned for the mean.
@@ -23,14 +25,16 @@ Outside prices from the test weeks had already been used in the experiment with 
 
 | File | Use |
 |---|---|
+| `EXECUTION_RECORD.md` | Freeze, authorization, run, and checks, in order |
 | `PLAN.md` | Plan fixed before the test weeks were opened |
+| `frozen-run/` | Original versions of the seven programs that were changed for publication |
 | `FREEZE_CANDIDATE.json`, `PARTA_FREEZE.json` | Coefficients and recovery model |
 | `week_params.py`, `extract.py`, `export.py`, `trades.py`, `replay.py` | Data steps (`data.sh`) |
 | `prep.py`, `sim/`, `jobs.py`, `evaluate.py` | Pool states, simulator, report (`run.sh`) |
 | `recheck.py` | Second computation of the main numbers, from the result file alone |
 | `ticks.py`, `verify_est.py` | Checks |
 
-`FREEZE_SHA256SUMS` lists the files as they were when the test was run. Seven differ here, only in paths and, in `weeks.py`, in the lock on the test weeks: `data.sh`, `run.sh`, `weeks.py`, `extract.py`, `export.py`, `trades.py`, `replay.py`. All others, among them the coefficients, the simulator and the evaluation, have the listed hashes. `PLAN.md` mentions working notes that are not in this repository.
+`FREEZE_SHA256SUMS` lists the files as they were when the test was run. Sixteen are in this folder unchanged, among them the coefficients, the simulator and the evaluation. The other seven were changed here so that they run elsewhere (`data.sh`, `run.sh`, `weeks.py`, `extract.py`, `export.py`, `trades.py`, `replay.py`); the originals and the differences are in [frozen-run/](frozen-run/README.md). `PLAN.md` mentions working notes that are not in this repository.
 
 ## Run
 
