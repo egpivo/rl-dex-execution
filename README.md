@@ -4,7 +4,7 @@
 
 Code and results for *Execution in Automated Market Makers: A Quadratic Benchmark for Reinforcement Learning* by Wen-Ting Wang ([arXiv:2607.10960](https://arxiv.org/abs/2607.10960); this code goes with version 3; versions 1 and 2 had other titles).
 
-How much does reinforcement learning add beyond a simple execution policy with an economic interpretation? The paper studies a rule that charges for unbought inventory by a quadratic term with one empirically tuned coefficient, and measures what trained networks add to the tuned rule.
+How much does reinforcement learning add beyond a simple execution policy with an economic interpretation? The paper studies an empirically selected rule that charges for unbought inventory by a quadratic term with one tuned coefficient, and measures what trained networks add to the tuned rule.
 
 | Setting | Result (implementation shortfall, tuned for the mean) |
 |---|---|
@@ -76,7 +76,7 @@ where $`k_\ell`$ does not depend on $`r`$, and the optimal purchase with $`\ell`
 u^* = \frac{r}{\ell + 1} + \frac{\ell}{\ell + 1} \, \frac{\alpha - b}{2 \beta}
 ```
 
-The proposed charge has the form of the quadratic term only. It leaves out $`\alpha r`$, and its coefficient $`\chi`$ is tuned rather than set to $`\beta`$. The rule was selected by tuning among four forms, not derived from this solution, and it is not claimed to be optimal. Section 3.3 and Supplement S8.3 of the paper compare the two policies. In code it is `QuadraticInverse` in [src/sim/charge_forms.rs](src/sim/charge_forms.rs).
+The proposed charge has the form of the quadratic term only. It leaves out $`\alpha r`$, and its coefficient $`\chi`$ is tuned rather than set to $`\beta`$. The form was selected empirically among four, with evaluation paths contributing to the choice (the tuning paths rank it first as well), and not derived from this solution, and it is not claimed to be optimal. Section 3.3 and Supplement S8.3 of the paper compare the two policies. In code it is `QuadraticInverse` in [src/sim/charge_forms.rs](src/sim/charge_forms.rs).
 
 The paper compares these rules with scheduled trading and a deep Q-network.
 
